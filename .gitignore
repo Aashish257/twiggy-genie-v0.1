@@ -28,3 +28,25 @@ logs/
 
 # Office lock files
 ~$*
+
+# Database dumps and local databases
+*.sql
+*.dump
+*.sqlite3
+*.db
+
+# Local notes and duplicates: the dataset is in data/, unpacked
+/top
+/data.zip
+/*.docx
+
+# Evaluations: raw logs of the language models, blind copies for the evaluator, and copies of the
+# code that was measured. Scenarios, results and verdicts are kept
+evals/**/*.log.jsonl
+evals/**/requests.jsonl
+evals/**/*.blind.json
+evals/llm/results_7/holdout_code/
+evals/llm/results_7_1/code/
+evals/llm/results_7_2/before/
+evals/llm/results_7_2/code/
+evals/llm/results_7_2/code2/
