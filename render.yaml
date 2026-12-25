@@ -1,0 +1,48 @@
+# Render Blueprint: one free web service with the web app, the API and MCP on one HTTPS address.
+# PostgreSQL is at Neon. Steps: DEPLOYMENT.md. Do not add a payment method to stay on free plans.
+services:
+  - type: web
+    name: twiggy-genie
+    runtime: docker
+    plan: free
+    region: singapore # The closest to India. Create the Neon project there as well
+    autoDeployTrigger: "off" # Every release is started by hand
+    # Not /api/health: that asks the database, and would keep Neon awake all the time
+    healthCheckPath: /api/live
+    envVars:
+      # Secrets. Render asks for them once. They are never in this file.
+      - key: DATABASE_URL # Neon: the direct address, without "-pooler"
+        sync: false
+      - key: GEMINI_API_KEY # From a Google project without billing
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+
+      - key: SESSION_COOKIE_SECURE
+        value: "true"
+      - key: DEMO_EMAILS_ONLY
+        value: "true"
+      - key: CLIENT_IP_HEADER # Set by Cloudflare, in front of Render. Checked in DEPLOYMENT.md, step 5
+        value: CF-Connecting-IP
+
+      # There is no local model on this host, so there is no fallback.
+      - key: LLM_PROVIDER
+        value: gemini
+      - key: LLM_FALLBACKS
+        value: ""
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash-lite
+      - key: GEMINI_REASONING_EFFORT
+        value: minimal
+      - key: GEMINI_REQUESTS_PER_MINUTE
+        value: "10"
+      - key: GEMINI_TOKENS_PER_MINUTE
+        value: "200000"
+      - key: GEMINI_REQUESTS_PER_DAY
+        value: "400"
+      - key: GEMINI_MAX_WAIT_SECONDS # Longer than the default, because nobody takes over
+        value: "20"
+      - key: GEMINI_USAGE_IN_DATABASE # The host's files are lost at every restart
+        value: "true"
+      - key: CHAT_MESSAGES_PER_DAY # For each user
+        value: "30"

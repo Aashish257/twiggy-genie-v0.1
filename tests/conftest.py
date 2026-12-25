@@ -21,6 +21,11 @@ os.environ.update(
     SESSION_COOKIE_SECURE="true",
     GEMINI_API_KEY="",
     GROQ_API_KEY="",
+    WEB_DIR="",
+    CLIENT_IP_HEADER="",
+    DEMO_EMAILS_ONLY="false",
+    GEMINI_USAGE_IN_DATABASE="false",
+    CHAT_MESSAGES_PER_DAY="0",
 )
 
 from alembic import command

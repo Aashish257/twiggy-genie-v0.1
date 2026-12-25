@@ -1,0 +1,10 @@
+# Only what the image needs. Secrets come from the host's settings, never from a file.
+*
+!backend
+!data
+!frontend
+!scripts/seed.py
+**/__pycache__
+**/.env*
+**/node_modules
+frontend/dist

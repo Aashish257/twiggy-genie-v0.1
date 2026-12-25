@@ -20,7 +20,8 @@ from app.schemas.user import Input
 from app.services import cart, catalog, orders, users
 
 INSTRUCTIONS = """\
-Twiggy is a food delivery app. These tools act for the signed-in user.
+Twiggy is a food delivery app. These tools act for the signed-in user. This is a demonstration: \
+orders are simulated, no food is delivered and nothing is paid. Use invented details only.
 
 - The user's diet and allergens are always enforced. If something is refused, explain why \
 and offer a safe alternative. Never try to work around a refusal.

@@ -182,7 +182,7 @@ class _McpEndpoint:
     """Passes /mcp requests to the MCP app started with this server process."""
 
     async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
-        await scope["state"]["mcp_app"](scope, receive, send)
+        await scope["state"]["mcp_app"](scope | {"path": "/mcp", "raw_path": b"/mcp"}, receive, send)
 
 
 mcp_endpoint = _McpEndpoint()

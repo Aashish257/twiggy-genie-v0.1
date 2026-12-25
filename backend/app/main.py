@@ -24,6 +24,7 @@ from app.models import Restaurant
 from app.order_feed import order_feed
 from app.protection import BodyLimit, SecurityHeaders
 from app.services.errors import NotFound, Refused
+from app.web import WebApp
 
 logger = logging.getLogger(__name__)
 
@@ -71,6 +72,7 @@ async def lifespan(_: FastAPI) -> AsyncIterator[dict[str, Any]]:
 
 app = FastAPI(title="Twiggy Genie API", lifespan=lifespan)
 app.add_middleware(BodyLimit)
+app.add_middleware(WebApp)
 app.add_middleware(SecurityHeaders)  # Added last, so it also covers refusals by BodyLimit.
 app.include_router(auth.router)
 app.include_router(profile.router)
@@ -80,7 +82,8 @@ app.include_router(orders.router)
 app.include_router(memory.router)
 app.include_router(chat.router)
 app.include_router(session.router)
-app.router.routes.append(Route("/mcp", endpoint=mcp_endpoint))
+# Both spellings. A redirect from one to the other would lose the token behind an HTTPS proxy.
+app.router.routes += [Route(path, endpoint=mcp_endpoint) for path in ("/mcp", "/mcp/")]
 
 
 @app.exception_handler(NotFound)
