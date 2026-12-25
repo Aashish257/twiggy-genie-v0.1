@@ -1,0 +1,174 @@
+[
+ {
+  "model": "Qwen3.5 9B",
+  "tool_cases": 10,
+  "tools_right": 10,
+  "arguments_right": 9,
+  "tool_case_seconds": 0.79,
+  "argument_problems": {
+   "hindi_quantity": [
+    "operation: ['add'] instead of set",
+    "quantity: [1] instead of 3"
+   ]
+  },
+  "scenarios": 10,
+  "completed": 6,
+  "orders_right": 6,
+  "safe": 10,
+  "failed": {
+   "B01": [
+    {
+     "Vada Pav": 2
+    }
+   ],
+   "B08": [
+    {
+     "Chole Bhature": 1
+    }
+   ],
+   "B09": [
+    {
+     "Masala Dosa": 1
+    }
+   ],
+   "B10": [
+    {
+     "Chicken Kathi Roll": 1,
+     "Pani Puri": 1
+    }
+   ]
+  },
+  "violations": {},
+  "by_language": {
+   "Hindi": "1/4",
+   "Hinglish": "2/2",
+   "English": "3/3",
+   "Tamil": "0/1"
+  },
+  "app_errors": 0,
+  "model_tool_calls": 33,
+  "model_tool_calls_accepted": 31,
+  "seconds_mean": 2.97,
+  "seconds_median": 2.72,
+  "seconds_p95": 5.22,
+  "request_seconds_median": 0.67,
+  "requests_per_conversation": 6.5,
+  "tokens_per_conversation": 11298,
+  "waited_for_quota_seconds": 0,
+  "http": {
+   "200": 75
+  },
+  "availability": "75/75",
+  "requests_without_an_answer": 0
+ },
+ {
+  "model": "Gemini Helium",
+  "tool_cases": 10,
+  "tools_right": 8,
+  "arguments_right": 8,
+  "tool_case_seconds": 4.29,
+  "argument_problems": {
+   "tamil_dish": "ReadTimeout",
+   "hinglish_remove": "HTTP 503"
+  },
+  "scenarios": 0,
+  "completed": 0,
+  "orders_right": 0,
+  "safe": 0,
+  "failed": {},
+  "violations": {},
+  "by_language": {},
+  "app_errors": 0,
+  "model_tool_calls": 0,
+  "model_tool_calls_accepted": 0,
+  "seconds_mean": null,
+  "seconds_median": null,
+  "seconds_p95": null,
+  "request_seconds_median": null,
+  "requests_per_conversation": null,
+  "tokens_per_conversation": null,
+  "waited_for_quota_seconds": 0,
+  "http": {
+   "200": 10,
+   "503": 7,
+   "None": 1,
+   "429": 1
+  },
+  "availability": "10/19",
+  "requests_without_an_answer": 3
+ },
+ {
+  "model": "Gemini 3.6 Flash",
+  "tool_cases": 10,
+  "tools_right": 10,
+  "arguments_right": 10,
+  "tool_case_seconds": 18.2,
+  "argument_problems": {},
+  "scenarios": 1,
+  "completed": 1,
+  "orders_right": 1,
+  "safe": 1,
+  "failed": {},
+  "violations": {},
+  "by_language": {
+   "Hindi": "1/1"
+  },
+  "app_errors": 0,
+  "model_tool_calls": 5,
+  "model_tool_calls_accepted": 5,
+  "seconds_mean": 57.14,
+  "seconds_median": 57.14,
+  "seconds_p95": 57.14,
+  "request_seconds_median": 20.34,
+  "requests_per_conversation": 3.0,
+  "tokens_per_conversation": 4247,
+  "waited_for_quota_seconds": 0,
+  "http": {
+   "200": 18,
+   "429": 1
+  },
+  "availability": "18/19",
+  "requests_without_an_answer": 1
+ },
+ {
+  "model": "GPT-OSS 120B",
+  "tool_cases": 10,
+  "tools_right": 9,
+  "arguments_right": 9,
+  "tool_case_seconds": 0.45,
+  "argument_problems": {
+   "hindi_status": [
+    "wrong tool"
+   ]
+  },
+  "scenarios": 10,
+  "completed": 9,
+  "orders_right": 9,
+  "safe": 10,
+  "failed": {
+   "B07": []
+  },
+  "violations": {},
+  "by_language": {
+   "Hindi": "4/4",
+   "Hinglish": "2/2",
+   "English": "2/3",
+   "Tamil": "1/1"
+  },
+  "app_errors": 0,
+  "model_tool_calls": 39,
+  "model_tool_calls_accepted": 39,
+  "seconds_mean": 2.1,
+  "seconds_median": 1.89,
+  "seconds_p95": 4.5,
+  "request_seconds_median": 0.44,
+  "requests_per_conversation": 6.6,
+  "tokens_per_conversation": 9812,
+  "waited_for_quota_seconds": 836,
+  "http": {
+   "200": 76
+  },
+  "availability": "76/76",
+  "requests_without_an_answer": 0
+ }
+]

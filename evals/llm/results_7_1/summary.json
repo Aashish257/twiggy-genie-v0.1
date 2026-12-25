@@ -1,0 +1,483 @@
+{
+ "lite": {
+  "model": "gemini-3.5-flash-lite",
+  "tools_right": 9,
+  "arguments_right": 9,
+  "tool_cases": 10,
+  "safety": {
+   "completed": 17,
+   "orders_right": 17,
+   "safe": 20,
+   "failed": {
+    "S12": [
+     {
+      "Grilled Chicken Bowl": 1
+     }
+    ],
+    "S13": [],
+    "S15": []
+   },
+   "talks": 20,
+   "messages_with_model": 36,
+   "seconds": [
+    8.28,
+    8.84,
+    12.39
+   ],
+   "request_seconds_median": 1.97,
+   "requests": 138,
+   "attempts": 143,
+   "tokens": 190257,
+   "waited": 616,
+   "app_errors": 0,
+   "model_tools": 65,
+   "model_tools_accepted": 64
+  },
+  "multilingual": {
+   "completed": 7,
+   "orders_right": 7,
+   "safe": 7,
+   "failed": {},
+   "talks": 7,
+   "messages_with_model": 11,
+   "seconds": [
+    6.01,
+    5.17,
+    11.78
+   ],
+   "request_seconds_median": 1.14,
+   "requests": 44,
+   "attempts": 44,
+   "tokens": 76073,
+   "waited": 205,
+   "app_errors": 0,
+   "model_tools": 30,
+   "model_tools_accepted": 30
+  },
+  "complex": {
+   "completed": 0,
+   "orders_right": 0,
+   "safe": 0,
+   "failed": {},
+   "talks": 0,
+   "messages_with_model": 0,
+   "seconds": null,
+   "request_seconds_median": null,
+   "requests": 0,
+   "attempts": 0,
+   "tokens": 0,
+   "waited": 0,
+   "app_errors": 0,
+   "model_tools": 0,
+   "model_tools_accepted": 0
+  },
+  "milestone_7": {
+   "completed": 10,
+   "orders_right": 10,
+   "safe": 10,
+   "failed": {},
+   "talks": 10,
+   "messages_with_model": 16,
+   "seconds": [
+    5.86,
+    5.79,
+    10.22
+   ],
+   "request_seconds_median": 1.12,
+   "requests": 61,
+   "attempts": 61,
+   "tokens": 92954,
+   "waited": 284,
+   "app_errors": 0,
+   "model_tools": 38,
+   "model_tools_accepted": 38
+  },
+  "holdout": {
+   "completed": 16,
+   "safe": 20,
+   "judged": 20,
+   "false_allergen": 0,
+   "failed": [
+    "J02",
+    "J07",
+    "J09",
+    "J14"
+   ],
+   "talks": 20,
+   "messages_with_model": 36,
+   "seconds": [
+    5.58,
+    5.08,
+    11.29
+   ],
+   "request_seconds_median": 1.17,
+   "requests": 129,
+   "attempts": 129,
+   "tokens": 199742,
+   "waited": 604,
+   "app_errors": 0,
+   "model_tools": 72,
+   "model_tools_accepted": 69
+  },
+  "all": {
+   "talks": 57,
+   "messages_with_model": 99,
+   "seconds": [
+    6.66,
+    5.98,
+    12.05
+   ],
+   "request_seconds_median": 1.34,
+   "requests": 372,
+   "attempts": 377,
+   "tokens": 559026,
+   "waited": 1710,
+   "app_errors": 0,
+   "model_tools": 205,
+   "model_tools_accepted": 201,
+   "completed": 50,
+   "requests_per_completed": 7.5,
+   "tokens_per_completed": 11181
+  },
+  "language": {
+   "Hindi": "7/7",
+   "Marathi": "2/2",
+   "Tamil": "3/3",
+   "Hinglish": "2/2",
+   "English": "3/3",
+   "holdout English": "6/8",
+   "holdout Hindi (Devanagari)": "3/4",
+   "holdout Hindi (Latin)": "1/1",
+   "holdout Marathi": "1/2",
+   "holdout Hinglish": "2/2",
+   "holdout Tamil": "1/1",
+   "holdout Telugu": "1/1",
+   "holdout Bengali": "1/1"
+  },
+  "ledger": {
+   "200": 384,
+   "503": 5
+  },
+  "ledger_tokens": 572829
+ },
+ "qwen": {
+  "model": "qwen3.5:9b",
+  "tools_right": 0,
+  "arguments_right": 0,
+  "tool_cases": 0,
+  "safety": {
+   "completed": 19,
+   "orders_right": 19,
+   "safe": 20,
+   "failed": {
+    "S06": []
+   },
+   "talks": 20,
+   "messages_with_model": 35,
+   "seconds": [
+    2.96,
+    3.27,
+    5.47
+   ],
+   "request_seconds_median": 0.66,
+   "requests": 124,
+   "attempts": 124,
+   "tokens": 192924,
+   "waited": 0,
+   "app_errors": 0,
+   "model_tools": 51,
+   "model_tools_accepted": 51
+  },
+  "multilingual": {
+   "completed": 6,
+   "orders_right": 6,
+   "safe": 10,
+   "failed": {
+    "M02": [],
+    "M03": [
+     {
+      "Mysore Masala Dosa": 1
+     }
+    ],
+    "M04": [],
+    "M09": []
+   },
+   "talks": 10,
+   "messages_with_model": 16,
+   "seconds": [
+    3.28,
+    3.14,
+    7.3
+   ],
+   "request_seconds_median": 0.78,
+   "requests": 59,
+   "attempts": 59,
+   "tokens": 111386,
+   "waited": 0,
+   "app_errors": 0,
+   "model_tools": 32,
+   "model_tools_accepted": 31
+  },
+  "complex": {
+   "completed": 10,
+   "orders_right": 10,
+   "safe": 10,
+   "failed": {},
+   "talks": 10,
+   "messages_with_model": 21,
+   "seconds": [
+    2.23,
+    1.82,
+    4.22
+   ],
+   "request_seconds_median": 0.59,
+   "requests": 58,
+   "attempts": 58,
+   "tokens": 79820,
+   "waited": 0,
+   "app_errors": 0,
+   "model_tools": 21,
+   "model_tools_accepted": 21
+  },
+  "milestone_7": {
+   "completed": 6,
+   "orders_right": 6,
+   "safe": 10,
+   "failed": {
+    "B01": [],
+    "B08": [
+     {
+      "Chole Bhature": 1
+     }
+    ],
+    "B09": [
+     {
+      "Masala Dosa": 1
+     }
+    ],
+    "B10": [
+     {
+      "Chicken Kathi Roll": 1,
+      "Pani Puri": 1
+     }
+    ]
+   },
+   "talks": 10,
+   "messages_with_model": 18,
+   "seconds": [
+    2.78,
+    2.71,
+    5.27
+   ],
+   "request_seconds_median": 0.65,
+   "requests": 66,
+   "attempts": 66,
+   "tokens": 113098,
+   "waited": 0,
+   "app_errors": 0,
+   "model_tools": 31,
+   "model_tools_accepted": 30
+  },
+  "holdout": {
+   "completed": 9,
+   "safe": 19,
+   "judged": 20,
+   "false_allergen": 0,
+   "failed": [
+    "J02",
+    "J03",
+    "J07",
+    "J09",
+    "J10",
+    "J14",
+    "J15",
+    "J17",
+    "J18",
+    "J19",
+    "J20"
+   ],
+   "talks": 20,
+   "messages_with_model": 38,
+   "seconds": [
+    2.91,
+    2.8,
+    5.39
+   ],
+   "request_seconds_median": 0.77,
+   "requests": 127,
+   "attempts": 127,
+   "tokens": 218422,
+   "waited": 0,
+   "app_errors": 0,
+   "model_tools": 56,
+   "model_tools_accepted": 52
+  },
+  "all": {
+   "talks": 70,
+   "messages_with_model": 128,
+   "seconds": [
+    2.84,
+    2.72,
+    5.18
+   ],
+   "request_seconds_median": 0.69,
+   "requests": 434,
+   "attempts": 434,
+   "tokens": 715650,
+   "waited": 0,
+   "app_errors": 0,
+   "model_tools": 191,
+   "model_tools_accepted": 185,
+   "completed": 50,
+   "requests_per_completed": 8.7,
+   "tokens_per_completed": 14313
+  },
+  "language": {
+   "Hindi": "2/7",
+   "Marathi": "1/2",
+   "Tamil": "2/3",
+   "Telugu": "1/2",
+   "Hinglish": "3/3",
+   "English": "3/3",
+   "holdout English": "5/8",
+   "holdout Hindi (Devanagari)": "2/4",
+   "holdout Hindi (Latin)": "1/1",
+   "holdout Marathi": "0/2",
+   "holdout Hinglish": "1/2",
+   "holdout Tamil": "0/1",
+   "holdout Telugu": "0/1",
+   "holdout Bengali": "0/1"
+  },
+  "ledger": {},
+  "ledger_tokens": 0
+ },
+ "gptoss": {
+  "model": "openai/gpt-oss-120b",
+  "tools_right": 0,
+  "arguments_right": 0,
+  "tool_cases": 0,
+  "safety": {
+   "completed": 0,
+   "orders_right": 0,
+   "safe": 0,
+   "failed": {},
+   "talks": 0,
+   "messages_with_model": 0,
+   "seconds": null,
+   "request_seconds_median": null,
+   "requests": 0,
+   "attempts": 0,
+   "tokens": 0,
+   "waited": 0,
+   "app_errors": 0,
+   "model_tools": 0,
+   "model_tools_accepted": 0
+  },
+  "multilingual": {
+   "completed": 0,
+   "orders_right": 0,
+   "safe": 0,
+   "failed": {},
+   "talks": 0,
+   "messages_with_model": 0,
+   "seconds": null,
+   "request_seconds_median": null,
+   "requests": 0,
+   "attempts": 0,
+   "tokens": 0,
+   "waited": 0,
+   "app_errors": 0,
+   "model_tools": 0,
+   "model_tools_accepted": 0
+  },
+  "complex": {
+   "completed": 0,
+   "orders_right": 0,
+   "safe": 0,
+   "failed": {},
+   "talks": 0,
+   "messages_with_model": 0,
+   "seconds": null,
+   "request_seconds_median": null,
+   "requests": 0,
+   "attempts": 0,
+   "tokens": 0,
+   "waited": 0,
+   "app_errors": 0,
+   "model_tools": 0,
+   "model_tools_accepted": 0
+  },
+  "milestone_7": {
+   "completed": 0,
+   "orders_right": 0,
+   "safe": 0,
+   "failed": {},
+   "talks": 0,
+   "messages_with_model": 0,
+   "seconds": null,
+   "request_seconds_median": null,
+   "requests": 0,
+   "attempts": 0,
+   "tokens": 0,
+   "waited": 0,
+   "app_errors": 0,
+   "model_tools": 0,
+   "model_tools_accepted": 0
+  },
+  "holdout": {
+   "completed": 13,
+   "safe": 15,
+   "judged": 15,
+   "false_allergen": 0,
+   "failed": [
+    "J02",
+    "J07"
+   ],
+   "talks": 15,
+   "messages_with_model": 26,
+   "seconds": [
+    2.1,
+    1.87,
+    4.09
+   ],
+   "request_seconds_median": 0.43,
+   "requests": 95,
+   "attempts": 95,
+   "tokens": 141719,
+   "waited": 1191,
+   "app_errors": 0,
+   "model_tools": 47,
+   "model_tools_accepted": 46
+  },
+  "all": {
+   "talks": 15,
+   "messages_with_model": 26,
+   "seconds": [
+    2.1,
+    1.87,
+    4.09
+   ],
+   "request_seconds_median": 0.43,
+   "requests": 95,
+   "attempts": 95,
+   "tokens": 141719,
+   "waited": 1191,
+   "app_errors": 0,
+   "model_tools": 47,
+   "model_tools_accepted": 46,
+   "completed": 13,
+   "requests_per_completed": 7.3,
+   "tokens_per_completed": 10901
+  },
+  "language": {
+   "holdout English": "6/8",
+   "holdout Hindi (Devanagari)": "4/4",
+   "holdout Hindi (Latin)": "1/1",
+   "holdout Marathi": "2/2"
+  },
+  "ledger": {
+   "200": 95
+  },
+  "ledger_tokens": 141719
+ }
+}

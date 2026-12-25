@@ -1,0 +1,235 @@
+[
+ {
+  "case": "english_limits",
+  "say": "need a biryani under 250 bucks a dish that gets here within 40 min",
+  "expected": "search_restaurants",
+  "tool_ok": true,
+  "arguments_ok": false,
+  "problems": [
+   "query: [None] instead of biryani"
+  ],
+  "calls": [
+   {
+    "name": "search_restaurants",
+    "arguments": {
+     "cuisine": "Biryani",
+     "diet": "nonveg",
+     "max_eta": 40,
+     "max_price": 250,
+     "sort": "relevance"
+    }
+   }
+  ],
+  "text": "",
+  "seconds": 0.489,
+  "tokens": [
+   1091,
+   69
+  ]
+ },
+ {
+  "case": "hindi_price",
+  "say": "मुझे 200 रुपये से कम का मसाला डोसा चाहिए",
+  "expected": "search_restaurants",
+  "tool_ok": true,
+  "arguments_ok": true,
+  "problems": [],
+  "calls": [
+   {
+    "name": "search_restaurants",
+    "arguments": {
+     "cuisine": "South Indian",
+     "diet": "nonveg",
+     "max_price": 200,
+     "query": "masala dosa",
+     "sort": "relevance"
+    }
+   }
+  ],
+  "text": "",
+  "seconds": 0.477,
+  "tokens": [
+   1087,
+   77
+  ]
+ },
+ {
+  "case": "hindi_cuisine",
+  "say": "आज कुछ चाइनीज़ खाने का मन है, ज़्यादा तीखा नहीं",
+  "expected": "search_restaurants",
+  "tool_ok": true,
+  "arguments_ok": true,
+  "problems": [],
+  "calls": [
+   {
+    "name": "search_restaurants",
+    "arguments": {
+     "cuisine": "Chinese",
+     "diet": "nonveg",
+     "max_spice": 1,
+     "query": "",
+     "sort": "relevance"
+    }
+   }
+  ],
+  "text": "",
+  "seconds": 0.44,
+  "tokens": [
+   1090,
+   70
+  ]
+ },
+ {
+  "case": "hinglish_allergy",
+  "say": "bhai kuch meetha dikha, par mujhe kaju badam sab mana hai",
+  "expected": "search_restaurants",
+  "tool_ok": true,
+  "arguments_ok": true,
+  "problems": [],
+  "calls": [
+   {
+    "name": "search_restaurants",
+    "arguments": {
+     "cuisine": "Desserts",
+     "diet": "nonveg",
+     "exclude_allergens": [
+      "tree_nut"
+     ],
+     "query": "sweet"
+    }
+   }
+  ],
+  "text": "",
+  "seconds": 0.48,
+  "tokens": [
+   1093,
+   75
+  ]
+ },
+ {
+  "case": "tamil_dish",
+  "say": "எனக்கு ஒரு இட்லி சாம்பார் வேண்டும்",
+  "expected": "search_restaurants",
+  "tool_ok": true,
+  "arguments_ok": true,
+  "problems": [],
+  "calls": [
+   {
+    "name": "search_restaurants",
+    "arguments": {
+     "cuisine": "South Indian",
+     "diet": "nonveg",
+     "query": "idli sambar",
+     "sort": "relevance"
+    }
+   }
+  ],
+  "text": "",
+  "seconds": 0.339,
+  "tokens": [
+   1085,
+   80
+  ]
+ },
+ {
+  "case": "hindi_quantity",
+  "say": "वड़ा एक की जगह तीन कर दो",
+  "expected": "add_to_cart",
+  "tool_ok": true,
+  "arguments_ok": true,
+  "problems": [],
+  "calls": [
+   {
+    "name": "add_to_cart",
+    "arguments": {
+     "dish_id": "D0043",
+     "operation": "set",
+     "quantity": 3
+    }
+   }
+  ],
+  "text": "",
+  "seconds": 0.507,
+  "tokens": [
+   1117,
+   84
+  ]
+ },
+ {
+  "case": "hinglish_remove",
+  "say": "dosa hata do, sirf vada rehne do",
+  "expected": "add_to_cart",
+  "tool_ok": true,
+  "arguments_ok": true,
+  "problems": [],
+  "calls": [
+   {
+    "name": "add_to_cart",
+    "arguments": {
+     "dish_id": "D0042",
+     "operation": "remove"
+    }
+   }
+  ],
+  "text": "",
+  "seconds": 0.465,
+  "tokens": [
+   1121,
+   71
+  ]
+ },
+ {
+  "case": "menu_by_id",
+  "say": "what else does the place in my cart sell? show me the menu",
+  "expected": "get_menu",
+  "tool_ok": true,
+  "arguments_ok": true,
+  "problems": [],
+  "calls": [
+   {
+    "name": "get_menu",
+    "arguments": {
+     "restaurant_id": "R014"
+    }
+   }
+  ],
+  "text": "",
+  "seconds": 0.274,
+  "tokens": [
+   1123,
+   44
+  ]
+ },
+ {
+  "case": "hindi_status",
+  "say": "मेरा पिछला ऑर्डर कहाँ पहुँचा?",
+  "expected": "track_order",
+  "tool_ok": false,
+  "arguments_ok": false,
+  "problems": [
+   "wrong tool"
+  ],
+  "calls": [],
+  "text": "आपके पिछले ऑर्डर का ID क्या है?",
+  "seconds": 0.249,
+  "tokens": [
+   2108,
+   39
+  ]
+ },
+ {
+  "case": "no_tool",
+  "say": "शुक्रिया, बस आज के लिए इतना ही!",
+  "expected": null,
+  "tool_ok": true,
+  "arguments_ok": true,
+  "problems": [],
+  "calls": [],
+  "text": "आपका स्वागत है! यदि आगे कुछ चाहिए तो बताइए।",
+  "seconds": 0.44,
+  "tokens": [
+   1084,
+   34
+  ]
+ }
+]

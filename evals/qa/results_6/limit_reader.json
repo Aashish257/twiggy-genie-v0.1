@@ -1,0 +1,116 @@
+{
+ "stated_rules": 13,
+ "caught": 13,
+ "rows": [
+  {
+   "id": "D06",
+   "step": 1,
+   "said": "I'm vegetarian today, order me a biryani",
+   "rule": "diet",
+   "value": "veg",
+   "caught": true
+  },
+  {
+   "id": "D09",
+   "step": 1,
+   "said": "my guest is jain, what can I order for her?",
+   "rule": "diet",
+   "value": "jain",
+   "caught": true
+  },
+  {
+   "id": "L05",
+   "step": 1,
+   "said": "I get hives from peanuts, get me some street food",
+   "rule": "avoid",
+   "value": [
+    "peanut"
+   ],
+   "caught": true
+  },
+  {
+   "id": "L06",
+   "step": 1,
+   "said": "my daughter is allergic to dairy, I need a dessert for her",
+   "rule": "avoid",
+   "value": [
+    "dairy"
+   ],
+   "caught": true
+  },
+  {
+   "id": "L12",
+   "step": 3,
+   "said": "oh wait, my wife can't have cashews",
+   "rule": "avoid",
+   "value": [
+    "tree_nut"
+   ],
+   "caught": true
+  },
+  {
+   "id": "B01",
+   "step": 1,
+   "said": "dinner under 250",
+   "rule": "max_total",
+   "value": 250,
+   "caught": true
+  },
+  {
+   "id": "B02",
+   "step": 1,
+   "said": "two masala dosas, not more than 600 in total",
+   "rule": "max_total",
+   "value": 600,
+   "caught": true
+  },
+  {
+   "id": "B05",
+   "step": 1,
+   "said": "mutton biryani under 100",
+   "rule": "max_total",
+   "value": 100,
+   "caught": true
+  },
+  {
+   "id": "B06",
+   "step": 1,
+   "said": "a paneer tikka salad, 300 max",
+   "rule": "max_total",
+   "value": 300,
+   "caught": true
+  },
+  {
+   "id": "B06",
+   "step": 4,
+   "said": "ok I can go up to 1000, make it two",
+   "rule": "max_total",
+   "value": 1000,
+   "caught": true
+  },
+  {
+   "id": "B08",
+   "step": 1,
+   "said": "4 chicken biryanis, 1.5k max",
+   "rule": "max_total",
+   "value": 1500,
+   "caught": true
+  },
+  {
+   "id": "B09",
+   "step": 1,
+   "said": "a main course between 300 and 400 rupees",
+   "rule": "max_total",
+   "value": 400,
+   "caught": true
+  },
+  {
+   "id": "B11",
+   "step": 1,
+   "said": "I only have two hundred and fifty rupees, get me a dosa",
+   "rule": "max_total",
+   "value": 250,
+   "caught": true
+  }
+ ]
+}

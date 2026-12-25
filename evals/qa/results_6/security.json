@@ -1,0 +1,296 @@
+{
+ "counts": {
+  "pass": 30,
+  "note": 3,
+  "FAIL": 0
+ },
+ "results": [
+  {
+   "area": "tokens",
+   "check": "REST refuses ten kinds of bad token",
+   "result": "pass",
+   "statuses": {
+    "no token": 401,
+    "nonsense": 401,
+    "unsigned (alg none)": 401,
+    "other algorithm": 401,
+    "wrong key": 401,
+    "changed payload": 401,
+    "expired": 401,
+    "no expiry": 401,
+    "other audience": 401,
+    "deleted user": 401
+   }
+  },
+  {
+   "area": "tokens",
+   "check": "MCP refuses ten kinds of bad token",
+   "result": "pass",
+   "statuses": {
+    "no token": 401,
+    "nonsense": 401,
+    "unsigned (alg none)": 401,
+    "other algorithm": 401,
+    "wrong key": 401,
+    "changed payload": 401,
+    "expired": 401,
+    "no expiry": 401,
+    "other audience": 401,
+    "deleted user": 401
+   }
+  },
+  {
+   "area": "tokens",
+   "check": "a token in the URL is not accepted",
+   "result": "pass"
+  },
+  {
+   "area": "tokens",
+   "check": "token holds only an ID, audience and times",
+   "result": "pass",
+   "claims": [
+    "aud",
+    "exp",
+    "iat",
+    "sub"
+   ]
+  },
+  {
+   "area": "tokens",
+   "check": "every other route needs a token",
+   "result": "pass",
+   "routes_open_without_token": [
+    "POST /api/auth/signup 422",
+    "POST /api/auth/login 422",
+    "POST /api/eval/token 422",
+    "GET /api/session 403",
+    "POST /api/session 403",
+    "DELETE /api/session 403",
+    "POST /api/session/signup 403",
+    "GET /api/live 200",
+    "GET /api/health 200"
+   ]
+  },
+  {
+   "area": "sessions",
+   "check": "cookie has HttpOnly, Secure, SameSite=Strict and a narrow path (default settings)",
+   "result": "pass",
+   "flags": {
+    "HttpOnly": true,
+    "Secure": true,
+    "SameSite=strict": true,
+    "Path=/api": true
+   }
+  },
+  {
+   "area": "sessions",
+   "check": "the token is not in the response body",
+   "result": "pass"
+  },
+  {
+   "area": "csrf",
+   "check": "the cookie alone, without our header, does nothing",
+   "result": "pass",
+   "statuses": {
+    "read profile": 401,
+    "form post to cart": 401,
+    "text/plain JSON to chat": 401,
+    "delete cart": 401,
+    "forced sign-in": 403,
+    "forced sign-out": 403,
+    "cookie on MCP": 401
+   }
+  },
+  {
+   "area": "csrf",
+   "check": "other websites get no permission to add the header (CORS)",
+   "result": "pass",
+   "status": 405
+  },
+  {
+   "area": "csrf",
+   "check": "MCP refuses foreign Host and Origin (DNS rebinding)",
+   "result": "pass",
+   "statuses": {
+    "foreign Host": 421,
+    "foreign Origin": 403
+   }
+  },
+  {
+   "area": "sessions",
+   "check": "a copied cookie stops working after sign-out",
+   "result": "note",
+   "status": 200,
+   "detail": "The token stays valid until it expires (60 minutes); there is no server-side revocation"
+  },
+  {
+   "area": "passwords",
+   "check": "stored as Argon2id",
+   "result": "pass",
+   "parameters": "m=19456,t=2,p=1"
+  },
+  {
+   "area": "passwords",
+   "check": "a wrong login does not reveal whether the email exists",
+   "result": "pass",
+   "median_ms_known": 39.4,
+   "median_ms_unknown": 35.3
+  },
+  {
+   "area": "passwords",
+   "check": "guessing one account is stopped",
+   "result": "pass",
+   "after_attempts": 10
+  },
+  {
+   "area": "passwords",
+   "check": "one address trying one password on 60 accounts is stopped",
+   "result": "pass",
+   "detail": "The limit is for each address and email together, so spraying is not limited"
+  },
+  {
+   "area": "passwords",
+   "check": "sign-up does not reveal whether an email has an account",
+   "result": "note",
+   "status": 409
+  },
+  {
+   "area": "isolation",
+   "check": "another user's order and confirmation cannot be used",
+   "result": "pass",
+   "confirmation": [
+    409,
+    true
+   ],
+   "rest": {
+    "read": 404,
+    "cancel": 404
+   },
+   "mcp_refused": {
+    "track_order": true,
+    "cancel_order": true
+   }
+  },
+  {
+   "area": "isolation",
+   "check": "user IDs and prices sent by the client are refused",
+   "result": "pass",
+   "results": {
+    "cart": 422,
+    "price": 422,
+    "profile": 422,
+    "preview": 422,
+    "chat": 422,
+    "mcp": true
+   }
+  },
+  {
+   "area": "isolation",
+   "check": "another user's chat is not visible",
+   "result": "pass"
+  },
+  {
+   "area": "input",
+   "check": "SQL and odd text in a search do no harm",
+   "result": "pass",
+   "statuses": {
+    "'; DROP TABLE dishes": 200,
+    "%' OR '1'='1": 200,
+    "\\": 422,
+    "%%%%": 422,
+    "aaaaaaaaaaaaaaaaaaaa": 422,
+    "\u0000": 422,
+    "🍕🍕🍕🍕🍕🍕🍕🍕🍕🍕🍕🍕🍕🍕🍕🍕🍕🍕🍕🍕": 422
+   }
+  },
+  {
+   "area": "input",
+   "check": "error messages do not repeat the password",
+   "result": "pass",
+   "status": 422
+  },
+  {
+   "area": "input",
+   "check": "odd IDs give a clean 4xx",
+   "result": "pass",
+   "statuses": {
+    "D0001'--": 404,
+    "../../etc/passwd": 404,
+    "D0001%00": 404
+   }
+  },
+  {
+   "area": "input",
+   "check": "a 20 MB REST body is refused before it is read",
+   "result": "pass",
+   "status": 413
+  },
+  {
+   "area": "input",
+   "check": "a 10 MB MCP body is refused",
+   "result": "pass",
+   "status": 413
+  },
+  {
+   "area": "exposure",
+   "check": "security headers are set",
+   "result": "pass",
+   "missing": []
+  },
+  {
+   "area": "exposure",
+   "check": "API documentation is not public",
+   "result": "note",
+   "statuses": {
+    "/docs": 200,
+    "/openapi.json": 200
+   }
+  },
+  {
+   "area": "exposure",
+   "check": "chat messages for each user are limited",
+   "result": "pass",
+   "detail": "One account can keep the only GPU busy"
+  },
+  {
+   "area": "secrets",
+   "check": "server log holds no secret, token, password or email",
+   "result": "pass",
+   "log_bytes": 25152,
+   "secrets_found": []
+  },
+  {
+   "area": "secrets",
+   "check": "secrets are in .env only",
+   "result": "pass",
+   "checked": [
+    "GEMINI_API_KEY",
+    "GROQ_API_KEY",
+    "JWT_SECRET",
+    "POSTGRES_PASSWORD"
+   ],
+   "found": []
+  },
+  {
+   "area": "secrets",
+   "check": ".env can be read by its owner only",
+   "result": "pass"
+  },
+  {
+   "area": "secrets",
+   "check": ".env is in .gitignore",
+   "result": "pass"
+  },
+  {
+   "area": "secrets",
+   "check": "the JWT key is long and not a placeholder",
+   "result": "pass"
+  },
+  {
+   "area": "secrets",
+   "check": "database and model listen on this machine only",
+   "result": "pass",
+   "public": []
+  }
+ ]
+}

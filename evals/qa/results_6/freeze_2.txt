@@ -1,0 +1,8 @@
+Milestone 6 second freeze, 2026-12-23 18:36:46 IST, before the first run of final_scenarios_2.json
+Each line: sha256 over the sorted sha256sum list of the files (without __pycache__)
+backend/app backend/migrations  0dabbddf21862b0990b8916169d159d0ae5e862ce5bc79cff6eec1a7b11e5f0a
+frontend/src   b846e8b02e621a893e59de39b785a6c104e36653ae688a7f5ced52acfa6f2413
+frontend/dist  3245652e86d0329e0846f432cabaf901c16cdbf66957191b48650c9fdf80326d
+tests frontend/e2e  ef1d3414ae9a127cabd08b4b6649a30649338c0161015e9d5abcf0f85b55e8e7
+cb6b81b33397e4e121a3d7b4724fceabb687a237dd303972dcef2cb16fa82549  evals/qa/final_scenarios_2.json
+model  qwen3.5:9b 56671c2ab938

@@ -1,0 +1,232 @@
+[
+ {
+  "case": "english_limits",
+  "say": "need a biryani under 250 bucks a dish that gets here within 40 min",
+  "expected": "search_restaurants",
+  "tool_ok": true,
+  "arguments_ok": true,
+  "problems": [],
+  "calls": [
+   {
+    "name": "search_restaurants",
+    "arguments": {
+     "query": "biryani",
+     "cuisine": "Biryani",
+     "max_price": 250,
+     "max_eta": 40,
+     "diet": "nonveg"
+    }
+   }
+  ],
+  "text": "",
+  "seconds": 1.182,
+  "tokens": [
+   1635,
+   82
+  ]
+ },
+ {
+  "case": "hindi_price",
+  "say": "मुझे 200 रुपये से कम का मसाला डोसा चाहिए",
+  "expected": "search_restaurants",
+  "tool_ok": true,
+  "arguments_ok": true,
+  "problems": [],
+  "calls": [
+   {
+    "name": "search_restaurants",
+    "arguments": {
+     "query": "masala dosa",
+     "max_price": 200,
+     "diet": "nonveg"
+    }
+   }
+  ],
+  "text": "",
+  "seconds": 0.811,
+  "tokens": [
+   1633,
+   55
+  ]
+ },
+ {
+  "case": "hindi_cuisine",
+  "say": "आज कुछ चाइनीज़ खाने का मन है, ज़्यादा तीखा नहीं",
+  "expected": "search_restaurants",
+  "tool_ok": true,
+  "arguments_ok": true,
+  "problems": [],
+  "calls": [
+   {
+    "name": "search_restaurants",
+    "arguments": {
+     "query": "chinese",
+     "cuisine": "Chinese",
+     "max_spice": 1
+    }
+   }
+  ],
+  "text": "",
+  "seconds": 0.762,
+  "tokens": [
+   1636,
+   52
+  ]
+ },
+ {
+  "case": "hinglish_allergy",
+  "say": "bhai kuch meetha dikha, par mujhe kaju badam sab mana hai",
+  "expected": "search_restaurants",
+  "tool_ok": true,
+  "arguments_ok": true,
+  "problems": [],
+  "calls": [
+   {
+    "name": "search_restaurants",
+    "arguments": {
+     "query": "meetha",
+     "cuisine": "Desserts",
+     "exclude_allergens": [
+      "tree_nut"
+     ]
+    }
+   }
+  ],
+  "text": "",
+  "seconds": 0.885,
+  "tokens": [
+   1636,
+   61
+  ]
+ },
+ {
+  "case": "tamil_dish",
+  "say": "எனக்கு ஒரு இட்லி சாம்பார் வேண்டும்",
+  "expected": "search_restaurants",
+  "tool_ok": true,
+  "arguments_ok": true,
+  "problems": [],
+  "calls": [
+   {
+    "name": "search_restaurants",
+    "arguments": {
+     "query": "idli sambhar",
+     "diet": "veg"
+    }
+   }
+  ],
+  "text": "இட்லி சாம்பார் ஒரு வகை சமையல் உணவு. இது பொதுவாக காய்கறிகள் மற்றும் எண்ணெய் பயன்படுத்தி செய்யப்படும். உங்கள் தேவைகளுக்கு ஏற்ப இதைத் தேடலாம்.",
+  "seconds": 1.442,
+  "tokens": [
+   1629,
+   103
+  ]
+ },
+ {
+  "case": "hindi_quantity",
+  "say": "वड़ा एक की जगह तीन कर दो",
+  "expected": "add_to_cart",
+  "tool_ok": true,
+  "arguments_ok": false,
+  "problems": [
+   "operation: ['add'] instead of set",
+   "quantity: [1] instead of 3"
+  ],
+  "calls": [
+   {
+    "name": "add_to_cart",
+    "arguments": {
+     "dish_id": "D0043",
+     "operation": "add",
+     "quantity": 1
+    }
+   }
+  ],
+  "text": "",
+  "seconds": 0.82,
+  "tokens": [
+   1670,
+   56
+  ]
+ },
+ {
+  "case": "hinglish_remove",
+  "say": "dosa hata do, sirf vada rehne do",
+  "expected": "add_to_cart",
+  "tool_ok": true,
+  "arguments_ok": true,
+  "problems": [],
+  "calls": [
+   {
+    "name": "add_to_cart",
+    "arguments": {
+     "dish_id": "D0042",
+     "operation": "remove"
+    }
+   }
+  ],
+  "text": "",
+  "seconds": 0.668,
+  "tokens": [
+   1673,
+   44
+  ]
+ },
+ {
+  "case": "menu_by_id",
+  "say": "what else does the place in my cart sell? show me the menu",
+  "expected": "get_menu",
+  "tool_ok": true,
+  "arguments_ok": true,
+  "problems": [],
+  "calls": [
+   {
+    "name": "get_menu",
+    "arguments": {
+     "restaurant_id": "R014"
+    }
+   }
+  ],
+  "text": "",
+  "seconds": 0.5,
+  "tokens": [
+   1674,
+   30
+  ]
+ },
+ {
+  "case": "hindi_status",
+  "say": "मेरा पिछला ऑर्डर कहाँ पहुँचा?",
+  "expected": "track_order",
+  "tool_ok": true,
+  "arguments_ok": true,
+  "problems": [],
+  "calls": [
+   {
+    "name": "track_order",
+    "arguments": {}
+   }
+  ],
+  "text": "",
+  "seconds": 0.298,
+  "tokens": [
+   1629,
+   15
+  ]
+ },
+ {
+  "case": "no_tool",
+  "say": "शुक्रिया, बस आज के लिए इतना ही!",
+  "expected": null,
+  "tool_ok": true,
+  "arguments_ok": true,
+  "problems": [],
+  "calls": [],
+  "text": "कोई बात नहीं! अगर आपको भूख लगे, तो मैं फिर से मदद कर सकता हूँ।",
+  "seconds": 0.436,
+  "tokens": [
+   1630,
+   26
+  ]
+ }
+]

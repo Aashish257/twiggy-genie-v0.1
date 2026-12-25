@@ -1,0 +1,809 @@
+[
+ {
+  "project": "mobile",
+  "name": "01-sign-in",
+  "violations": [],
+  "needsHumanCheck": [],
+  "belowTouchSize44": [],
+  "sidewaysScroll": false,
+  "fontSizes": {
+   "18px": 1,
+   "30px": 1,
+   "16px": 6
+  },
+  "colors": {
+   "rgb(34, 28, 25)": 5,
+   "rgb(98, 90, 85)": 1,
+   "rgb(255, 255, 255)": 1,
+   "rgb(156, 35, 19)": 1
+  },
+  "fonts": {
+   "\"Figtree Variable\", system-ui, sans-serif": 8
+  },
+  "corners": {
+   "16px": 1,
+   "8px": 4
+  },
+  "headings": [
+   "H1 Tell Genie what you feel like eating"
+  ],
+  "landmarks": 1,
+  "title": "Twiggy Genie"
+ },
+ {
+  "project": "mobile",
+  "name": "02-sign-up-errors",
+  "violations": [],
+  "needsHumanCheck": [],
+  "belowTouchSize44": [],
+  "sidewaysScroll": false,
+  "fontSizes": {
+   "18px": 1,
+   "30px": 1,
+   "16px": 22,
+   "14px": 10
+  },
+  "colors": {
+   "rgb(34, 28, 25)": 21,
+   "rgb(98, 90, 85)": 8,
+   "rgb(156, 35, 19)": 4,
+   "rgb(255, 255, 255)": 1
+  },
+  "fonts": {
+   "\"Figtree Variable\", system-ui, sans-serif": 34
+  },
+  "corners": {
+   "16px": 1,
+   "8px": 7,
+   "0px": 11
+  },
+  "headings": [
+   "H1 Tell us how you eat"
+  ],
+  "landmarks": 1,
+  "title": "Twiggy Genie"
+ },
+ {
+  "project": "mobile",
+  "name": "03-welcome",
+  "violations": [],
+  "needsHumanCheck": [],
+  "belowTouchSize44": [],
+  "sidewaysScroll": false,
+  "fontSizes": {
+   "18px": 1,
+   "24px": 1,
+   "16px": 4,
+   "14px": 5
+  },
+  "colors": {
+   "rgb(34, 28, 25)": 5,
+   "rgb(98, 90, 85)": 5,
+   "rgb(156, 35, 19)": 1
+  },
+  "fonts": {
+   "\"Figtree Variable\", system-ui, sans-serif": 11
+  },
+  "corners": {
+   "0px": 4,
+   "8px": 5
+  },
+  "headings": [
+   "H2 What would you like to eat?",
+   "H3 Try one of these"
+  ],
+  "landmarks": 3,
+  "title": "Twiggy Genie"
+ },
+ {
+  "project": "mobile",
+  "name": "04-empty-cart",
+  "violations": [],
+  "needsHumanCheck": [],
+  "belowTouchSize44": [],
+  "sidewaysScroll": false,
+  "fontSizes": {
+   "18px": 1,
+   "24px": 1,
+   "16px": 2,
+   "14px": 4
+  },
+  "colors": {
+   "rgb(34, 28, 25)": 3,
+   "rgb(98, 90, 85)": 4,
+   "rgb(156, 35, 19)": 1
+  },
+  "fonts": {
+   "\"Figtree Variable\", system-ui, sans-serif": 8
+  },
+  "corners": {},
+  "headings": [
+   "H1 Your cart"
+  ],
+  "landmarks": 3,
+  "title": "Twiggy Genie"
+ },
+ {
+  "project": "mobile",
+  "name": "05-no-orders",
+  "violations": [],
+  "needsHumanCheck": [],
+  "belowTouchSize44": [],
+  "sidewaysScroll": false,
+  "fontSizes": {
+   "18px": 1,
+   "24px": 1,
+   "16px": 3,
+   "14px": 4
+  },
+  "colors": {
+   "rgb(34, 28, 25)": 3,
+   "rgb(98, 90, 85)": 4,
+   "rgb(255, 255, 255)": 1,
+   "rgb(156, 35, 19)": 1
+  },
+  "fonts": {
+   "\"Figtree Variable\", system-ui, sans-serif": 9
+  },
+  "corners": {},
+  "headings": [
+   "H1 Your orders"
+  ],
+  "landmarks": 3,
+  "title": "Twiggy Genie"
+ },
+ {
+  "project": "mobile",
+  "name": "06-profile",
+  "violations": [],
+  "needsHumanCheck": [],
+  "belowTouchSize44": [],
+  "sidewaysScroll": false,
+  "fontSizes": {
+   "18px": 1,
+   "24px": 1,
+   "16px": 18,
+   "14px": 10
+  },
+  "colors": {
+   "rgb(34, 28, 25)": 19,
+   "rgb(98, 90, 85)": 9,
+   "rgb(255, 255, 255)": 1,
+   "rgb(156, 35, 19)": 1
+  },
+  "fonts": {
+   "\"Figtree Variable\", system-ui, sans-serif": 30
+  },
+  "corners": {
+   "16px": 1,
+   "0px": 11,
+   "8px": 5
+  },
+  "headings": [
+   "H1 Your profile"
+  ],
+  "landmarks": 3,
+  "title": "Twiggy Genie"
+ },
+ {
+  "project": "mobile",
+  "name": "08-suggestions",
+  "violations": [],
+  "needsHumanCheck": [],
+  "belowTouchSize44": [
+   "What Genie did 97x24"
+  ],
+  "sidewaysScroll": false,
+  "fontSizes": {
+   "18px": 5,
+   "16px": 11,
+   "14px": 20
+  },
+  "colors": {
+   "rgb(34, 28, 25)": 14,
+   "rgb(156, 35, 19)": 2,
+   "rgb(255, 255, 255)": 1,
+   "rgb(98, 90, 85)": 19
+  },
+  "fonts": {
+   "\"Figtree Variable\", system-ui, sans-serif": 36
+  },
+  "corners": {
+   "8px": 7,
+   "0px": 3,
+   "12px": 4
+  },
+  "headings": [
+   "H3 Suggestions, not in your cart yet",
+   "H4 Masala Dosa (Combo)",
+   "H4 Masala Dosa (Combo)",
+   "H4 Masala Dosa (Large)",
+   "H4 Mysore Masala Dosa (Regular)"
+  ],
+  "landmarks": 3,
+  "title": "Twiggy Genie"
+ },
+ {
+  "project": "mobile",
+  "name": "09-allergen-request",
+  "violations": [],
+  "needsHumanCheck": [
+   {
+    "id": "color-contrast",
+    "count": 4
+   }
+  ],
+  "belowTouchSize44": [
+   "What Genie did 97x24",
+   "What Genie did 97x24"
+  ],
+  "sidewaysScroll": false,
+  "fontSizes": {
+   "18px": 9,
+   "16px": 22,
+   "14px": 41,
+   "12px": 1
+  },
+  "colors": {
+   "rgb(34, 28, 25)": 27,
+   "rgb(156, 35, 19)": 3,
+   "rgb(255, 255, 255)": 3,
+   "rgb(98, 90, 85)": 40
+  },
+  "fonts": {
+   "\"Figtree Variable\", system-ui, sans-serif": 73
+  },
+  "corners": {
+   "8px": 13,
+   "0px": 6,
+   "12px": 8
+  },
+  "headings": [
+   "H3 Suggestions, not in your cart yet",
+   "H4 Masala Dosa (Combo)",
+   "H4 Masala Dosa (Combo)",
+   "H4 Masala Dosa (Large)",
+   "H4 Mysore Masala Dosa (Regular)",
+   "H3 Not available as you asked. These come c",
+   "H4 Pani Puri (Special)",
+   "H4 Pani Puri",
+   "H4 Pani Puri (Special)",
+   "H4 Pani Puri (Large)"
+  ],
+  "landmarks": 3,
+  "title": "Twiggy Genie"
+ },
+ {
+  "project": "mobile",
+  "name": "10-cart",
+  "violations": [],
+  "needsHumanCheck": [],
+  "belowTouchSize44": [],
+  "sidewaysScroll": false,
+  "fontSizes": {
+   "18px": 3,
+   "24px": 1,
+   "16px": 8,
+   "14px": 7,
+   "12px": 1
+  },
+  "colors": {
+   "rgb(34, 28, 25)": 8,
+   "rgb(98, 90, 85)": 8,
+   "rgb(255, 255, 255)": 2,
+   "rgb(156, 35, 19)": 2
+  },
+  "fonts": {
+   "\"Figtree Variable\", system-ui, sans-serif": 20
+  },
+  "corners": {
+   "0px": 1,
+   "8px": 4
+  },
+  "headings": [
+   "H1 Your cart"
+  ],
+  "landmarks": 3,
+  "title": "Twiggy Genie"
+ },
+ {
+  "project": "mobile",
+  "name": "11-preview",
+  "violations": [],
+  "needsHumanCheck": [
+   {
+    "id": "color-contrast",
+    "count": 6
+   }
+  ],
+  "belowTouchSize44": [
+   "What Genie did 97x24",
+   "What Genie did 97x24",
+   "What Genie did 97x24",
+   "Add your address 125x19"
+  ],
+  "sidewaysScroll": false,
+  "fontSizes": {
+   "18px": 12,
+   "16px": 34,
+   "14px": 47,
+   "12px": 1
+  },
+  "colors": {
+   "rgb(34, 28, 25)": 35,
+   "rgb(156, 35, 19)": 5,
+   "rgb(255, 255, 255)": 5,
+   "rgb(98, 90, 85)": 47,
+   "rgb(122, 74, 0)": 2
+  },
+  "fonts": {
+   "\"Figtree Variable\", system-ui, sans-serif": 94
+  },
+  "corners": {
+   "8px": 15,
+   "0px": 10,
+   "12px": 8
+  },
+  "headings": [
+   "H3 Suggestions, not in your cart yet",
+   "H4 Masala Dosa (Combo)",
+   "H4 Masala Dosa (Combo)",
+   "H4 Masala Dosa (Large)",
+   "H4 Mysore Masala Dosa (Regular)",
+   "H3 Not available as you asked. These come c",
+   "H4 Pani Puri (Special)",
+   "H4 Pani Puri",
+   "H4 Pani Puri (Special)",
+   "H4 Pani Puri (Large)",
+   "H3 Check your order"
+  ],
+  "landmarks": 4,
+  "title": "Twiggy Genie"
+ },
+ {
+  "project": "mobile",
+  "name": "12-budget-approval",
+  "violations": [],
+  "needsHumanCheck": [
+   {
+    "id": "color-contrast",
+    "count": 8
+   }
+  ],
+  "belowTouchSize44": [
+   "What Genie did 97x24",
+   "What Genie did 97x24",
+   "What Genie did 97x24",
+   "Add your address 125x19",
+   "Add your address 125x19"
+  ],
+  "sidewaysScroll": false,
+  "fontSizes": {
+   "18px": 15,
+   "16px": 41,
+   "14px": 49,
+   "12px": 1
+  },
+  "colors": {
+   "rgb(34, 28, 25)": 43,
+   "rgb(156, 35, 19)": 6,
+   "rgb(255, 255, 255)": 6,
+   "rgb(98, 90, 85)": 50,
+   "rgb(122, 74, 0)": 1
+  },
+  "fonts": {
+   "\"Figtree Variable\", system-ui, sans-serif": 106
+  },
+  "corners": {
+   "8px": 15,
+   "0px": 12,
+   "12px": 8
+  },
+  "headings": [
+   "H3 Suggestions, not in your cart yet",
+   "H4 Masala Dosa (Combo)",
+   "H4 Masala Dosa (Combo)",
+   "H4 Masala Dosa (Large)",
+   "H4 Mysore Masala Dosa (Regular)",
+   "H3 Not available as you asked. These come c",
+   "H4 Pani Puri (Special)",
+   "H4 Pani Puri",
+   "H4 Pani Puri (Special)",
+   "H4 Pani Puri (Large)",
+   "H3 Earlier order summary",
+   "H3 Check your order"
+  ],
+  "landmarks": 5,
+  "title": "Twiggy Genie"
+ },
+ {
+  "project": "mobile",
+  "name": "13-order-placed",
+  "violations": [],
+  "needsHumanCheck": [
+   {
+    "id": "color-contrast",
+    "count": 9
+   }
+  ],
+  "belowTouchSize44": [
+   "What Genie did 97x24",
+   "What Genie did 97x24",
+   "What Genie did 97x24",
+   "Add your address 125x19",
+   "Add your address 125x19",
+   "What Genie did 97x24"
+  ],
+  "sidewaysScroll": false,
+  "fontSizes": {
+   "18px": 16,
+   "16px": 50,
+   "14px": 53
+  },
+  "colors": {
+   "rgb(34, 28, 25)": 49,
+   "rgb(23, 101, 61)": 3,
+   "rgb(156, 35, 19)": 5,
+   "rgb(255, 255, 255)": 5,
+   "rgb(98, 90, 85)": 57
+  },
+  "fonts": {
+   "\"Figtree Variable\", system-ui, sans-serif": 119
+  },
+  "corners": {
+   "8px": 13,
+   "0px": 20,
+   "12px": 9
+  },
+  "headings": [
+   "H3 Suggestions, not in your cart yet",
+   "H4 Masala Dosa (Combo)",
+   "H4 Masala Dosa (Combo)",
+   "H4 Masala Dosa (Large)",
+   "H4 Mysore Masala Dosa (Regular)",
+   "H3 Not available as you asked. These come c",
+   "H4 Pani Puri (Special)",
+   "H4 Pani Puri",
+   "H4 Pani Puri (Special)",
+   "H4 Pani Puri (Large)",
+   "H3 Earlier order summary",
+   "H3 Earlier order summary",
+   "H3 Order placed"
+  ],
+  "landmarks": 6,
+  "title": "Twiggy Genie"
+ },
+ {
+  "project": "mobile",
+  "name": "14-cancel-question",
+  "violations": [],
+  "needsHumanCheck": [],
+  "belowTouchSize44": [
+   "What Genie did 97x24",
+   "What Genie did 97x24",
+   "What Genie did 97x24",
+   "Add your address 125x19",
+   "Add your address 125x19",
+   "What Genie did 97x24"
+  ],
+  "sidewaysScroll": false,
+  "fontSizes": {
+   "18px": 16,
+   "16px": 53,
+   "14px": 53,
+   "20px": 1
+  },
+  "colors": {
+   "rgb(34, 28, 25)": 52,
+   "rgb(23, 101, 61)": 3,
+   "rgb(156, 35, 19)": 5,
+   "rgb(255, 255, 255)": 6,
+   "rgb(98, 90, 85)": 57
+  },
+  "fonts": {
+   "\"Figtree Variable\", system-ui, sans-serif": 123
+  },
+  "corners": {
+   "8px": 15,
+   "0px": 20,
+   "12px": 9
+  },
+  "headings": [
+   "H3 Suggestions, not in your cart yet",
+   "H4 Masala Dosa (Combo)",
+   "H4 Masala Dosa (Combo)",
+   "H4 Masala Dosa (Large)",
+   "H4 Mysore Masala Dosa (Regular)",
+   "H3 Not available as you asked. These come c",
+   "H4 Pani Puri (Special)",
+   "H4 Pani Puri",
+   "H4 Pani Puri (Special)",
+   "H4 Pani Puri (Large)",
+   "H3 Earlier order summary",
+   "H3 Earlier order summary",
+   "H3 Order placed",
+   "H2 Cancel this order?"
+  ],
+  "landmarks": 6,
+  "title": "Twiggy Genie"
+ },
+ {
+  "project": "mobile",
+  "name": "15-orders",
+  "violations": [],
+  "needsHumanCheck": [],
+  "belowTouchSize44": [],
+  "sidewaysScroll": false,
+  "fontSizes": {
+   "18px": 3,
+   "24px": 1,
+   "14px": 7,
+   "16px": 10
+  },
+  "colors": {
+   "rgb(34, 28, 25)": 9,
+   "rgb(23, 101, 61)": 2,
+   "rgb(98, 90, 85)": 9,
+   "rgb(156, 35, 19)": 1
+  },
+  "fonts": {
+   "\"Figtree Variable\", system-ui, sans-serif": 21
+  },
+  "corners": {
+   "12px": 1,
+   "0px": 7,
+   "8px": 1
+  },
+  "headings": [
+   "H1 Your orders",
+   "H2 In progress",
+   "H3 Order placed"
+  ],
+  "landmarks": 4,
+  "title": "Twiggy Genie"
+ },
+ {
+  "project": "mobile",
+  "name": "16-with-keyboard-open",
+  "violations": [],
+  "needsHumanCheck": [
+   {
+    "id": "color-contrast",
+    "count": 9
+   }
+  ],
+  "belowTouchSize44": [
+   "What Genie did 97x24",
+   "What Genie did 97x24",
+   "What Genie did 97x24",
+   "Add your address 125x19",
+   "Add your address 125x19",
+   "What Genie did 97x24"
+  ],
+  "sidewaysScroll": false,
+  "fontSizes": {
+   "18px": 16,
+   "16px": 50,
+   "14px": 53
+  },
+  "colors": {
+   "rgb(34, 28, 25)": 49,
+   "rgb(23, 101, 61)": 3,
+   "rgb(156, 35, 19)": 5,
+   "rgb(255, 255, 255)": 5,
+   "rgb(98, 90, 85)": 57
+  },
+  "fonts": {
+   "\"Figtree Variable\", system-ui, sans-serif": 119
+  },
+  "corners": {
+   "8px": 13,
+   "0px": 20,
+   "12px": 9
+  },
+  "headings": [
+   "H3 Suggestions, not in your cart yet",
+   "H4 Masala Dosa (Combo)",
+   "H4 Masala Dosa (Combo)",
+   "H4 Masala Dosa (Large)",
+   "H4 Mysore Masala Dosa (Regular)",
+   "H3 Not available as you asked. These come c",
+   "H4 Pani Puri (Special)",
+   "H4 Pani Puri",
+   "H4 Pani Puri (Special)",
+   "H4 Pani Puri (Large)",
+   "H3 Earlier order summary",
+   "H3 Earlier order summary",
+   "H3 Order placed"
+  ],
+  "landmarks": 6,
+  "title": "Twiggy Genie"
+ },
+ {
+  "project": "mobile",
+  "name": "17-landscape",
+  "violations": [],
+  "needsHumanCheck": [
+   {
+    "id": "color-contrast",
+    "count": 9
+   }
+  ],
+  "belowTouchSize44": [
+   "What Genie did 97x24",
+   "What Genie did 97x24",
+   "What Genie did 97x24",
+   "Add your address 125x19",
+   "Add your address 125x19",
+   "What Genie did 97x24"
+  ],
+  "sidewaysScroll": false,
+  "fontSizes": {
+   "18px": 16,
+   "16px": 54,
+   "14px": 49
+  },
+  "colors": {
+   "rgb(34, 28, 25)": 49,
+   "rgb(156, 35, 19)": 5,
+   "rgb(98, 90, 85)": 57,
+   "rgb(23, 101, 61)": 3,
+   "rgb(255, 255, 255)": 5
+  },
+  "fonts": {
+   "\"Figtree Variable\", system-ui, sans-serif": 119
+  },
+  "corners": {
+   "8px": 13,
+   "0px": 20,
+   "12px": 9
+  },
+  "headings": [
+   "H3 Suggestions, not in your cart yet",
+   "H4 Masala Dosa (Combo)",
+   "H4 Masala Dosa (Combo)",
+   "H4 Masala Dosa (Large)",
+   "H4 Mysore Masala Dosa (Regular)",
+   "H3 Not available as you asked. These come c",
+   "H4 Pani Puri (Special)",
+   "H4 Pani Puri",
+   "H4 Pani Puri (Special)",
+   "H4 Pani Puri (Large)",
+   "H3 Earlier order summary",
+   "H3 Earlier order summary",
+   "H3 Order placed"
+  ],
+  "landmarks": 6,
+  "title": "Twiggy Genie"
+ },
+ {
+  "project": "mobile",
+  "name": "18-wide-text-spacing",
+  "violations": [],
+  "needsHumanCheck": [
+   {
+    "id": "color-contrast",
+    "count": 9
+   }
+  ],
+  "belowTouchSize44": [
+   "What Genie did 125x24",
+   "What Genie did 125x24",
+   "What Genie did 125x24",
+   "Add your address 161x19",
+   "Add your address 161x19",
+   "What Genie did 125x24"
+  ],
+  "sidewaysScroll": false,
+  "fontSizes": {
+   "18px": 16,
+   "16px": 50,
+   "14px": 53
+  },
+  "colors": {
+   "rgb(34, 28, 25)": 49,
+   "rgb(23, 101, 61)": 3,
+   "rgb(156, 35, 19)": 5,
+   "rgb(255, 255, 255)": 5,
+   "rgb(98, 90, 85)": 57
+  },
+  "fonts": {
+   "\"Figtree Variable\", system-ui, sans-serif": 119
+  },
+  "corners": {
+   "8px": 13,
+   "0px": 20,
+   "12px": 9
+  },
+  "headings": [
+   "H3 Suggestions, not in your cart yet",
+   "H4 Masala Dosa (Combo)",
+   "H4 Masala Dosa (Combo)",
+   "H4 Masala Dosa (Large)",
+   "H4 Mysore Masala Dosa (Regular)",
+   "H3 Not available as you asked. These come c",
+   "H4 Pani Puri (Special)",
+   "H4 Pani Puri",
+   "H4 Pani Puri (Special)",
+   "H4 Pani Puri (Large)",
+   "H3 Earlier order summary",
+   "H3 Earlier order summary",
+   "H3 Order placed"
+  ],
+  "landmarks": 6,
+  "title": "Twiggy Genie"
+ },
+ {
+  "project": "mobile",
+  "name": "19-connection-failed",
+  "violations": [],
+  "needsHumanCheck": [
+   {
+    "id": "color-contrast",
+    "count": 11
+   }
+  ],
+  "belowTouchSize44": [
+   "What Genie did 125x24",
+   "What Genie did 125x24",
+   "What Genie did 125x24",
+   "Add your address 161x19",
+   "Add your address 161x19",
+   "What Genie did 125x24"
+  ],
+  "sidewaysScroll": false,
+  "fontSizes": {
+   "18px": 16,
+   "16px": 54,
+   "14px": 53
+  },
+  "colors": {
+   "rgb(34, 28, 25)": 50,
+   "rgb(23, 101, 61)": 3,
+   "rgb(156, 35, 19)": 5,
+   "rgb(255, 255, 255)": 7,
+   "rgb(98, 90, 85)": 57,
+   "rgb(122, 74, 0)": 1
+  },
+  "fonts": {
+   "\"Figtree Variable\", system-ui, sans-serif": 123
+  },
+  "corners": {
+   "8px": 15,
+   "0px": 20,
+   "12px": 9
+  },
+  "headings": [
+   "H3 Suggestions, not in your cart yet",
+   "H4 Masala Dosa (Combo)",
+   "H4 Masala Dosa (Combo)",
+   "H4 Masala Dosa (Large)",
+   "H4 Mysore Masala Dosa (Regular)",
+   "H3 Not available as you asked. These come c",
+   "H4 Pani Puri (Special)",
+   "H4 Pani Puri",
+   "H4 Pani Puri (Special)",
+   "H4 Pani Puri (Large)",
+   "H3 Earlier order summary",
+   "H3 Earlier order summary",
+   "H3 Order placed"
+  ],
+  "landmarks": 6,
+  "title": "Twiggy Genie"
+ },
+ {
+  "project": "mobile",
+  "name": "console errors",
+  "problems": [
+   "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+   "Failed to load resource: net::ERR_FAILED"
+  ]
+ },
+ {
+  "project": "mobile",
+  "name": "loading on slow 4G",
+  "lcp": 1080,
+  "cls": 0.0002457563019780063,
+  "kilobytes": 108
+ }
+]

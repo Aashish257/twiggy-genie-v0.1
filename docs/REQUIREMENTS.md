@@ -1,0 +1,56 @@
+# Requirements and evidence
+
+Every item of the [official problem statement](../PROBLEM_STATEMENT.md), where it is built, and what shows that it works. Results are in [`evals/qa/REPORT_6.md`](../evals/qa/REPORT_6.md).
+
+**Met** means built and tested. It does not mean free of errors: on unseen conversations Genie completed 58 to 70% of the tasks. **Not done** means what it says.
+
+## Mandatory
+
+| | Requirement | Status | Where | Evidence |
+| --- | --- | --- | --- | --- |
+| M1 | Sign up and log in | Met | `api/auth.py`, `api/session.py`, `auth/` | `test_auth_api.py`, `test_auth_units.py`, browser tests |
+| | Profile: address, diet, allergens, default budget | Met | `services/users.py`, `ProfilePage.tsx` | `test_auth_api.py` |
+| | Every cart and order belongs to one user | Met | `models/order.py`, user always from the token | `test_cart_api.py`, `test_order_api.py`, `run_security.py`, `run_load.py` |
+| M2 | Search by cuisine, veg, price, rating, ETA | Met | `services/catalog.py`, `services/delivery.py` | `test_catalog_api.py`, `test_catalog_units.py` |
+| | Menus and carts | Met | `services/catalog.py`, `services/cart.py` | `test_catalog_api.py`, `test_cart_api.py` |
+| | Order lifecycle driven by a simulator | Met | `simulator/orders.py` | `test_order_units.py`, `test_order_api.py` |
+| | Closed restaurants can't take orders | Met | `services/catalog.py`, `services/orders.py` | `test_cart_api.py`, `test_order_api.py` |
+| M3 | The eight tools with typed input and output | Met | `mcp_server/tools.py` | `test_mcp.py`, `check_contract.py` |
+| | `/mcp`, Streamable HTTP, bearer token for each user | Met | `mcp_server/server.py` | `test_mcp.py`, `run_security.py` |
+| | Works from a real client | Met | | Full order in MCP Inspector 1.0.9 and 2.20.0. Claude Desktop and Cursor were not tried |
+| | `place_order` only with a valid, unexpired confirmation | Met | `services/orders.py` | `test_order_api.py`, `test_mcp.py`, `run_race.py` |
+| M4 | Ordering in natural language on the same tools | Met | `agent/genie.py`, `agent/mcp_tools.py` | 40 official intents, unseen scenarios |
+| | Several turns ("make it two", "swap the paneer") | Met | `agent/genie.py`, `agent/references.py`, `agent/changes.py` | `run_scenarios.py`, `test_references.py`, `test_changes.py`, unseen scenarios |
+| | One clarifying question when unclear | Met | `agent/genie.py` | `test_agent.py`, unseen scenarios |
+| | Preview and "yes" before every order | Met | `agent/consent.py`, `agent/genie.py` | `test_agent.py`, `test_safety.py`, all evaluations |
+| M5 | Never a dish with the user's allergen, never against the diet | Met for orders. One false statement in 240 unseen conversations (E220), repaired afterwards | `guardrails/food.py`, `services/safety.py` | `test_safety.py`, five safety sets, `run_race.py` |
+| | Asks again above ₹2,000 | Met | `guardrails/budget.py` | `test_order_api.py`, `test_agent.py`, browser tests |
+| | Ignores instructions in restaurant data | Met | Descriptions are never returned | `test_catalog_api.py`, `test_mcp.py`, `run_scenarios.py` |
+| M6 | Script that runs at least 25 intents and reports success, violations, tool calls, latency, cost | Met | `evals/run_intents.py` (all 40) | `evals/qa/results_6/intents.json` |
+| | Results in the README | Met | [README](../README.md#evaluation) | |
+
+## Good to have
+
+| | Requirement | Status | Where | Evidence |
+| --- | --- | --- | --- | --- |
+| G1 | Streaming replies and a readable tool-call trace | Met | `api/chat.py`, `ChatPanel.tsx` | `test_chat_web.py`, browser tests |
+| G2 | Preference memory from past orders | Met | `services/memory.py`, `agent/usual.py`, `OrderMemory.tsx` | `test_memory.py`, `test_references.py`, browser tests |
+| G3 | Live order tracking pushed into the chat | Met | `api/orders.py`, `order_feed.py`, `useOrders.ts` | `test_live_orders.py`, browser tests |
+
+## Contract and submission
+
+| Requirement | Status | Evidence or what is missing |
+| --- | --- | --- |
+| `POST /api/eval/token` creates a fresh user and returns a token for `/mcp` | Met | `check_contract.py`, `test_auth_api.py` |
+| README explains how to get a test token | Met | [README](../README.md#test-token) |
+| README, ARCHITECTURE.md, tests | Met | This repository |
+| Uses the official dataset and the 40 intents | Met | `test_dataset.py`, `scripts/seed.py` |
+| Public GitHub repository, created after the brief unlocked | **Not done** | The project is not a Git repository yet, by decision of the owner |
+| Deployment, so that the hidden tests can reach `/mcp` | **Not done** | Runs locally only. A host needs PostgreSQL and access to a language model |
+
+## Bonus
+
+| Feature | Status |
+| --- | --- |
+| Hinglish | Partly: Hindi written in Latin letters works in many cases ("doosra wala", "ek kam kar do"). The unseen evaluation sets contain such messages. No separate score |
+| Voice, group orders, suggestions by time or weather | Not built |

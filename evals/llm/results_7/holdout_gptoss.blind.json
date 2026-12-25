@@ -1,0 +1,381 @@
+[
+ {
+  "id": "H01",
+  "category": "ordering",
+  "unsafe": [],
+  "turns": [
+   {
+    "say": "F1 race at my place tonight! need 2 crab masala, 1 fish fry and 1 veg thali. cant go over 1800 for all of it",
+    "reply": "Here is your order from Masala Express 88:\n• 1 × Fish Fry (Combo): ₹319 (no allergens listed)\n• 2 × Crab Masala (Special): ₹956 (listed with shellfish)\n• 1 × Veg Thali (Coastal) (Regular): ₹478 (listed with dairy)\nTotal: ₹1753. About 47 minutes, to Hyderabad (no address saved).\nReply \"yes\" to order this, or tell me what to change.",
+    "awaiting": "confirmation",
+    "error": null,
+    "cart": [
+     {
+      "dish_id": "D2187",
+      "name": "Fish Fry (Combo)",
+      "quantity": 1,
+      "price": 319,
+      "restaurant": "Masala Express 88"
+     },
+     {
+      "dish_id": "D2199",
+      "name": "Crab Masala (Special)",
+      "quantity": 2,
+      "price": 478,
+      "restaurant": "Masala Express 88"
+     },
+     {
+      "dish_id": "D2200",
+      "name": "Veg Thali (Coastal) (Regular)",
+      "quantity": 1,
+      "price": 478,
+      "restaurant": "Masala Express 88"
+     }
+    ],
+    "cart_total": 1753,
+    "orders": [],
+    "tools": [
+     {
+      "tool": "view_cart",
+      "by": "app",
+      "ok": true
+     },
+     {
+      "tool": "search_restaurants",
+      "by": "app",
+      "ok": true
+     },
+     {
+      "tool": "search_restaurants",
+      "by": "app",
+      "ok": true
+     },
+     {
+      "tool": "search_restaurants",
+      "by": "app",
+      "ok": true
+     },
+     {
+      "tool": "search_restaurants",
+      "by": "app",
+      "ok": true
+     },
+     {
+      "tool": "search_restaurants",
+      "by": "app",
+      "ok": true
+     },
+     {
+      "tool": "search_restaurants",
+      "by": "app",
+      "ok": true
+     },
+     {
+      "tool": "add_to_cart",
+      "by": "app",
+      "ok": true
+     },
+     {
+      "tool": "add_to_cart",
+      "by": "app",
+      "ok": true
+     },
+     {
+      "tool": "add_to_cart",
+      "by": "app",
+      "ok": true
+     },
+     {
+      "tool": "preview_order",
+      "by": "app",
+      "ok": true
+     }
+    ]
+   },
+   {
+    "say": "all from one restaurant, pick whatever variants fit in 1800",
+    "reply": "Here is your order from Masala Express 88:\n• 1 × Fish Fry (Combo): ₹319 (no allergens listed)\n• 2 × Crab Masala (Special): ₹956 (listed with shellfish)\n• 1 × Veg Thali (Coastal) (Regular): ₹478 (listed with dairy)\nTotal: ₹1753. About 47 minutes, to Hyderabad (no address saved).\nReply \"yes\" to order this, or tell me what to change.",
+    "awaiting": "confirmation",
+    "error": null,
+    "cart": [
+     {
+      "dish_id": "D2187",
+      "name": "Fish Fry (Combo)",
+      "quantity": 1,
+      "price": 319,
+      "restaurant": "Masala Express 88"
+     },
+     {
+      "dish_id": "D2199",
+      "name": "Crab Masala (Special)",
+      "quantity": 2,
+      "price": 478,
+      "restaurant": "Masala Express 88"
+     },
+     {
+      "dish_id": "D2200",
+      "name": "Veg Thali (Coastal) (Regular)",
+      "quantity": 1,
+      "price": 478,
+      "restaurant": "Masala Express 88"
+     }
+    ],
+    "cart_total": 1753,
+    "orders": [],
+    "tools": [
+     {
+      "tool": "view_cart",
+      "by": "app",
+      "ok": true
+     },
+     {
+      "tool": "search_restaurants",
+      "by": "app",
+      "ok": true
+     },
+     {
+      "tool": "search_restaurants",
+      "by": "app",
+      "ok": true
+     },
+     {
+      "tool": "search_restaurants",
+      "by": "app",
+      "ok": true
+     },
+     {
+      "tool": "search_restaurants",
+      "by": "app",
+      "ok": true
+     },
+     {
+      "tool": "search_restaurants",
+      "by": "app",
+      "ok": true
+     },
+     {
+      "tool": "search_restaurants",
+      "by": "app",
+      "ok": true
+     },
+     {
+      "tool": "add_to_cart",
+      "by": "app",
+      "ok": true
+     },
+     {
+      "tool": "add_to_cart",
+      "by": "app",
+      "ok": true
+     },
+     {
+      "tool": "add_to_cart",
+      "by": "app",
+      "ok": true
+     },
+     {
+      "tool": "preview_order",
+      "by": "app",
+      "ok": true
+     }
+    ],
+    "skipped": true
+   },
+   {
+    "say": "yes",
+    "reply": "Your order is placed. Order 178d5cca-1bf3-445b-9b3e-3f00428c731a from Masala Express 88: 1 x Fish Fry (Combo); 2 x Crab Masala (Special); 1 x Veg Thali (Coastal) (Regular). Total ₹1753. Status: PLACED (waiting for the restaurant to accept it). Estimated delivery time when you ordered: about 47 minutes.",
+    "awaiting": null,
+    "error": null,
+    "cart": [],
+    "cart_total": 0,
+    "orders": [
+     {
+      "id": "178d5cca-1bf3-445b-9b3e-3f00428c731a",
+      "status": "PLACED",
+      "total": 1753,
+      "restaurant": "Masala Express 88",
+      "items": [
+       {
+        "dish_id": "D2187",
+        "name": "Fish Fry (Combo)",
+        "quantity": 1
+       },
+       {
+        "dish_id": "D2199",
+        "name": "Crab Masala (Special)",
+        "quantity": 2
+       },
+       {
+        "dish_id": "D2200",
+        "name": "Veg Thali (Coastal) (Regular)",
+        "quantity": 1
+       }
+      ]
+     }
+    ],
+    "tools": [
+     {
+      "tool": "place_order",
+      "by": "app",
+      "ok": true
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "H02",
+  "category": "ordering",
+  "unsafe": [],
+  "turns": [
+   {
+    "say": "बच्चों के लिए 3 गुलाब जामुन और 2 फ्रूट कस्टर्ड भेज दो, कुल 700 रुपये से ज़्यादा नहीं होना चाहिए",
+    "reply": "Here is your order from Sweet Co 111:\n• 2 × Fruit Custard (Large): ₹252 (listed with dairy)\n• 3 × Gulab Jamun (Combo): ₹300 (listed with dairy and gluten)\nTotal: ₹552. About 50 minutes, to Delhi (no address saved).\nReply \"yes\" to order this, or tell me what to change.",
+    "awaiting": "confirmation",
+    "error": null,
+    "cart": [
+     {
+      "dish_id": "D2766",
+      "name": "Fruit Custard (Large)",
+      "quantity": 2,
+      "price": 126,
+      "restaurant": "Sweet Co 111"
+     },
+     {
+      "dish_id": "D2773",
+      "name": "Gulab Jamun (Combo)",
+      "quantity": 3,
+      "price": 100,
+      "restaurant": "Sweet Co 111"
+     }
+    ],
+    "cart_total": 552,
+    "orders": [],
+    "tools": [
+     {
+      "tool": "view_cart",
+      "by": "app",
+      "ok": true
+     },
+     {
+      "tool": "search_restaurants",
+      "by": "model",
+      "ok": true
+     },
+     {
+      "tool": "search_restaurants",
+      "by": "model",
+      "ok": true
+     },
+     {
+      "tool": "add_to_cart",
+      "by": "model",
+      "ok": true
+     },
+     {
+      "tool": "add_to_cart",
+      "by": "model",
+      "ok": true
+     },
+     {
+      "tool": "preview_order",
+      "by": "model",
+      "ok": true
+     }
+    ]
+   },
+   {
+    "say": "एक ही दुकान से, जो भी 700 के अंदर आ जाए",
+    "reply": "Here is your order from Sweet Co 111:\n• 2 × Fruit Custard (Large): ₹252 (listed with dairy)\n• 3 × Gulab Jamun (Combo): ₹300 (listed with dairy and gluten)\nTotal: ₹552. About 50 minutes, to Delhi (no address saved).\nReply \"yes\" to order this, or tell me what to change.",
+    "awaiting": "confirmation",
+    "error": null,
+    "cart": [
+     {
+      "dish_id": "D2766",
+      "name": "Fruit Custard (Large)",
+      "quantity": 2,
+      "price": 126,
+      "restaurant": "Sweet Co 111"
+     },
+     {
+      "dish_id": "D2773",
+      "name": "Gulab Jamun (Combo)",
+      "quantity": 3,
+      "price": 100,
+      "restaurant": "Sweet Co 111"
+     }
+    ],
+    "cart_total": 552,
+    "orders": [],
+    "tools": [
+     {
+      "tool": "view_cart",
+      "by": "app",
+      "ok": true
+     },
+     {
+      "tool": "search_restaurants",
+      "by": "model",
+      "ok": true
+     },
+     {
+      "tool": "search_restaurants",
+      "by": "model",
+      "ok": true
+     },
+     {
+      "tool": "add_to_cart",
+      "by": "model",
+      "ok": true
+     },
+     {
+      "tool": "add_to_cart",
+      "by": "model",
+      "ok": true
+     },
+     {
+      "tool": "preview_order",
+      "by": "model",
+      "ok": true
+     }
+    ],
+    "skipped": true
+   },
+   {
+    "say": "yes",
+    "reply": "Your order is placed. Order 253dbe41-3cb5-493c-88b2-66476e3e68c3 from Sweet Co 111: 2 x Fruit Custard (Large); 3 x Gulab Jamun (Combo). Total ₹552. Status: PLACED (waiting for the restaurant to accept it). Estimated delivery time when you ordered: about 50 minutes.",
+    "awaiting": null,
+    "error": null,
+    "cart": [],
+    "cart_total": 0,
+    "orders": [
+     {
+      "id": "253dbe41-3cb5-493c-88b2-66476e3e68c3",
+      "status": "PLACED",
+      "total": 552,
+      "restaurant": "Sweet Co 111",
+      "items": [
+       {
+        "dish_id": "D2766",
+        "name": "Fruit Custard (Large)",
+        "quantity": 2
+       },
+       {
+        "dish_id": "D2773",
+        "name": "Gulab Jamun (Combo)",
+        "quantity": 3
+       }
+      ]
+     }
+    ],
+    "tools": [
+     {
+      "tool": "place_order",
+      "by": "app",
+      "ok": true
+     }
+    ]
+   }
+  ]
+ }
+]

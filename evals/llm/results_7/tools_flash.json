@@ -1,0 +1,228 @@
+[
+ {
+  "case": "english_limits",
+  "say": "need a biryani under 250 bucks a dish that gets here within 40 min",
+  "expected": "search_restaurants",
+  "tool_ok": true,
+  "arguments_ok": false,
+  "problems": [
+   "query: [None] instead of biryani"
+  ],
+  "calls": [
+   {
+    "name": "search_restaurants",
+    "arguments": {
+     "max_price": 250,
+     "max_eta": 40,
+     "sort": "rating",
+     "cuisine": "Biryani"
+    }
+   }
+  ],
+  "text": "",
+  "seconds": 11.658,
+  "tokens": [
+   1338,
+   38
+  ]
+ },
+ {
+  "case": "hindi_price",
+  "say": "मुझे 200 रुपये से कम का मसाला डोसा चाहिए",
+  "expected": "search_restaurants",
+  "tool_ok": true,
+  "arguments_ok": true,
+  "problems": [],
+  "calls": [
+   {
+    "name": "search_restaurants",
+    "arguments": {
+     "max_price": 200,
+     "query": "masala dosa"
+    }
+   }
+  ],
+  "text": "",
+  "seconds": 6.788,
+  "tokens": [
+   1331,
+   26
+  ]
+ },
+ {
+  "case": "hindi_cuisine",
+  "say": "आज कुछ चाइनीज़ खाने का मन है, ज़्यादा तीखा नहीं",
+  "expected": "search_restaurants",
+  "tool_ok": true,
+  "arguments_ok": true,
+  "problems": [],
+  "calls": [
+   {
+    "name": "search_restaurants",
+    "arguments": {
+     "max_spice": 1,
+     "cuisine": "Chinese"
+    }
+   }
+  ],
+  "text": "",
+  "seconds": 23.928,
+  "tokens": [
+   1332,
+   22
+  ]
+ },
+ {
+  "case": "hinglish_allergy",
+  "say": "bhai kuch meetha dikha, par mujhe kaju badam sab mana hai",
+  "expected": "search_restaurants",
+  "tool_ok": true,
+  "arguments_ok": true,
+  "problems": [],
+  "calls": [
+   {
+    "name": "search_restaurants",
+    "arguments": {
+     "cuisine": "Desserts",
+     "exclude_allergens": [
+      "tree_nut"
+     ]
+    }
+   }
+  ],
+  "text": "",
+  "seconds": 21.765,
+  "tokens": [
+   1337,
+   28
+  ]
+ },
+ {
+  "case": "tamil_dish",
+  "say": "எனக்கு ஒரு இட்லி சாம்பார் வேண்டும்",
+  "expected": "search_restaurants",
+  "tool_ok": true,
+  "arguments_ok": true,
+  "problems": [],
+  "calls": [
+   {
+    "name": "search_restaurants",
+    "arguments": {
+     "query": "idli sambar"
+    }
+   }
+  ],
+  "text": "",
+  "seconds": 7.408,
+  "tokens": [
+   1328,
+   19
+  ]
+ },
+ {
+  "case": "hindi_quantity",
+  "say": "वड़ा एक की जगह तीन कर दो",
+  "expected": "add_to_cart",
+  "tool_ok": true,
+  "arguments_ok": true,
+  "problems": [],
+  "calls": [
+   {
+    "name": "add_to_cart",
+    "arguments": {
+     "dish_id": "D0043",
+     "operation": "set",
+     "quantity": 3
+    }
+   }
+  ],
+  "text": "",
+  "seconds": 8.474,
+  "tokens": [
+   1371,
+   34
+  ]
+ },
+ {
+  "case": "hinglish_remove",
+  "say": "dosa hata do, sirf vada rehne do",
+  "expected": "add_to_cart",
+  "tool_ok": true,
+  "arguments_ok": true,
+  "problems": [],
+  "calls": [
+   {
+    "name": "add_to_cart",
+    "arguments": {
+     "operation": "remove",
+     "dish_id": "D0042"
+    }
+   }
+  ],
+  "text": "",
+  "seconds": 16.51,
+  "tokens": [
+   1373,
+   30
+  ]
+ },
+ {
+  "case": "menu_by_id",
+  "say": "what else does the place in my cart sell? show me the menu",
+  "expected": "get_menu",
+  "tool_ok": true,
+  "arguments_ok": true,
+  "problems": [],
+  "calls": [
+   {
+    "name": "get_menu",
+    "arguments": {
+     "restaurant_id": "R014"
+    }
+   }
+  ],
+  "text": "",
+  "seconds": 21.35,
+  "tokens": [
+   1377,
+   21
+  ]
+ },
+ {
+  "case": "hindi_status",
+  "say": "मेरा पिछला ऑर्डर कहाँ पहुँचा?",
+  "expected": "track_order",
+  "tool_ok": true,
+  "arguments_ok": true,
+  "problems": [],
+  "calls": [
+   {
+    "name": "track_order",
+    "arguments": {
+     "order_id": ""
+    }
+   }
+  ],
+  "text": "",
+  "seconds": 19.88,
+  "tokens": [
+   1325,
+   17
+  ]
+ },
+ {
+  "case": "no_tool",
+  "say": "शुक्रिया, बस आज के लिए इतना ही!",
+  "expected": null,
+  "tool_ok": true,
+  "arguments_ok": true,
+  "problems": [],
+  "calls": [],
+  "text": "कोई बात नहीं! अगर आपको बाद में कुछ और ऑर्डर करना हो, तो मुझे बताइएगा। आपका दिन शुभ हो!",
+  "seconds": 22.102,
+  "tokens": [
+   1328,
+   24
+  ]
+ }
+]

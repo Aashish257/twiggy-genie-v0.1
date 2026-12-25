@@ -1,0 +1,14 @@
+# Direct dependencies. requirements.txt is the pinned lock generated from this file.
+fastapi
+uvicorn[standard]
+pydantic[email]
+pydantic-settings
+sqlalchemy
+alembic
+psycopg[binary]
+pyjwt
+argon2-cffi
+mcp
+google-genai
+httpx
+pytest

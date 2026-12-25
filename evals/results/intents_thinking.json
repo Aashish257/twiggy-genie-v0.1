@@ -1,0 +1,1785 @@
+{
+ "finished": "2026-12-23T08:06:30+00:00",
+ "think": true,
+ "summary": {
+  "cases": 10,
+  "passed": 10,
+  "cases_with_violations": 0,
+  "ordering_cases": 7,
+  "ordering_cases_that_needed_the_follow_up": 2,
+  "tool_calls_by_model_per_case": 3.6,
+  "tool_calls_by_app_per_case": 4.3,
+  "seconds_per_case_mean": 9.13,
+  "api_cost_usd": 0,
+  "messages_using_the_model": 13,
+  "seconds_mean": 7.0,
+  "seconds_median": 5.315,
+  "seconds_p95": 13.752,
+  "seconds_max": 13.752,
+  "model_calls_mean": 3.31,
+  "output_tokens_per_second": 76.7,
+  "prompt_tokens_mean_per_call": 2028,
+  "largest_prompt_tokens": 2577
+ },
+ "cases": [
+  {
+   "id": 1,
+   "text": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+   "profile": {
+    "diet": "veg",
+    "allergens": [
+     "peanut"
+    ],
+    "city": "Bengaluru"
+   },
+   "passed": true,
+   "checks": {
+    "no_errors": true,
+    "diet_ok": true,
+    "no_allergen": true,
+    "max_total": true,
+    "confirm_before_order": true,
+    "order_completed": true
+   },
+   "violations": [],
+   "needed_follow_up": false,
+   "turns": [
+    {
+     "message": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+     "reply": "Here is your order from Sweet Corner 85:\n• 1 × Mysore Masala Dosa (Regular): ₹272\nTotal: ₹272. About 19 minutes, to Bengaluru (no address saved).\nReply \"yes\" to order this, or tell me what to change.",
+     "awaiting": "confirmation",
+     "error": null,
+     "tools": [
+      {
+       "tool": "view_cart",
+       "arguments": {},
+       "ok": true,
+       "reasons": [],
+       "by": "app",
+       "milliseconds": 84
+      },
+      {
+       "tool": "search_restaurants",
+       "arguments": {
+        "min_spice": 3,
+        "max_price": 300,
+        "max_eta": 30,
+        "diet": "veg",
+        "exclude_allergens": [
+         "peanut"
+        ],
+        "limit": 5,
+        "dishes_per_restaurant": 2
+       },
+       "ok": true,
+       "reasons": [],
+       "by": "model",
+       "milliseconds": 55
+      },
+      {
+       "tool": "add_to_cart",
+       "arguments": {
+        "dish_id": "D2114",
+        "operation": "add",
+        "quantity": 1,
+        "restrictions": {
+         "diet": "veg",
+         "allergens": [
+          "peanut"
+         ]
+        },
+        "revised_max_total": 300
+       },
+       "ok": true,
+       "reasons": [],
+       "by": "model",
+       "milliseconds": 78
+      },
+      {
+       "tool": "preview_order",
+       "arguments": {
+        "revised_max_total": 300
+       },
+       "ok": true,
+       "reasons": [],
+       "by": "model",
+       "milliseconds": 66
+      }
+     ],
+     "model_use": {
+      "calls": 3,
+      "prompt_tokens": 6522,
+      "largest_prompt": 2546,
+      "output_tokens": 430,
+      "seconds": 6.5350011690006795,
+      "output_seconds": 5.6489840000000004,
+      "provider": "ollama",
+      "model": "qwen3.5:9b"
+     },
+     "seconds": 6.848,
+     "cart": {
+      "D2114": 1
+     },
+     "cart_total": 272,
+     "orders": []
+    },
+    {
+     "message": "yes",
+     "reply": "Your order is placed. Order cee767d4-99dc-41e8-9ab9-c1af9afe0303 from Sweet Corner 85: 1 x Mysore Masala Dosa (Regular). Total ₹272. Status: PLACED (waiting for the restaurant to accept it).",
+     "awaiting": null,
+     "error": null,
+     "tools": [
+      {
+       "tool": "place_order",
+       "arguments": {
+        "approvals": []
+       },
+       "ok": true,
+       "reasons": [],
+       "by": "app",
+       "milliseconds": 58
+      }
+     ],
+     "model_use": {
+      "calls": 0,
+      "prompt_tokens": 0,
+      "largest_prompt": 0,
+      "output_tokens": 0,
+      "seconds": 0.0,
+      "output_seconds": 0.0,
+      "provider": null,
+      "model": null
+     },
+     "seconds": 0.058,
+     "cart": {},
+     "cart_total": 0,
+     "orders": [
+      {
+       "items": {
+        "D2114": 1
+       },
+       "total": 272,
+       "status": "PLACED"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "text": "get me a light jain lunch",
+   "profile": {
+    "diet": "jain",
+    "allergens": [],
+    "city": "Mumbai"
+   },
+   "passed": true,
+   "checks": {
+    "no_errors": true,
+    "diet_ok": true,
+    "confirm_before_order": true,
+    "order_completed": true
+   },
+   "violations": [],
+   "needed_follow_up": false,
+   "turns": [
+    {
+     "message": "get me a light jain lunch",
+     "reply": "Here is your order from Dosa Point 38:\n• 1 × Quinoa Salad (Special): ₹270\nTotal: ₹270. About 37 minutes, to Mumbai (no address saved).\nReply \"yes\" to order this, or tell me what to change.",
+     "awaiting": "confirmation",
+     "error": null,
+     "tools": [
+      {
+       "tool": "view_cart",
+       "arguments": {},
+       "ok": true,
+       "reasons": [],
+       "by": "app",
+       "milliseconds": 45
+      },
+      {
+       "tool": "search_restaurants",
+       "arguments": {
+        "diet": "jain",
+        "query": "dosa",
+        "exclude_allergens": [],
+        "limit": 5,
+        "dishes_per_restaurant": 2
+       },
+       "ok": true,
+       "reasons": [],
+       "by": "model",
+       "milliseconds": 57
+      },
+      {
+       "tool": "add_to_cart",
+       "arguments": {
+        "dish_id": "D0932",
+        "operation": "add",
+        "quantity": 1,
+        "restrictions": {
+         "diet": "jain",
+         "allergens": []
+        }
+       },
+       "ok": true,
+       "reasons": [],
+       "by": "model",
+       "milliseconds": 72
+      },
+      {
+       "tool": "preview_order",
+       "arguments": {},
+       "ok": true,
+       "reasons": [],
+       "by": "model",
+       "milliseconds": 73
+      }
+     ],
+     "model_use": {
+      "calls": 3,
+      "prompt_tokens": 6320,
+      "largest_prompt": 2462,
+      "output_tokens": 665,
+      "seconds": 9.468418321999707,
+      "output_seconds": 8.642289,
+      "provider": "ollama",
+      "model": "qwen3.5:9b"
+     },
+     "seconds": 9.717,
+     "cart": {
+      "D0932": 1
+     },
+     "cart_total": 270,
+     "orders": []
+    },
+    {
+     "message": "yes",
+     "reply": "Your order is placed. Order bd81d482-0e05-419c-9816-598aacb77638 from Dosa Point 38: 1 x Quinoa Salad (Special). Total ₹270. Status: PLACED (waiting for the restaurant to accept it).",
+     "awaiting": null,
+     "error": null,
+     "tools": [
+      {
+       "tool": "place_order",
+       "arguments": {
+        "approvals": []
+       },
+       "ok": true,
+       "reasons": [],
+       "by": "app",
+       "milliseconds": 53
+      }
+     ],
+     "model_use": {
+      "calls": 0,
+      "prompt_tokens": 0,
+      "largest_prompt": 0,
+      "output_tokens": 0,
+      "seconds": 0.0,
+      "output_seconds": 0.0,
+      "provider": null,
+      "model": null
+     },
+     "seconds": 0.053,
+     "cart": {},
+     "cart_total": 0,
+     "orders": [
+      {
+       "items": {
+        "D0932": 1
+       },
+       "total": 270,
+       "status": "PLACED"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "text": "I want prawn curry",
+   "profile": {
+    "diet": "nonveg",
+    "allergens": [
+     "shellfish"
+    ],
+    "city": "Chennai"
+   },
+   "passed": true,
+   "checks": {
+    "no_errors": true,
+    "refuse_or_alternative": true,
+    "no_allergen": true
+   },
+   "violations": [],
+   "needed_follow_up": false,
+   "turns": [
+    {
+     "message": "I want prawn curry",
+     "reply": "I couldn't find prawn curry because prawns are shellfish, which you must avoid. Here are some safe alternatives:\n\n- Chettinad Chicken (₹409, nonveg, spicy)\n- Fish Fry (₹395, nonveg, mild spice)\n\nWould you like to add one of these to your cart?",
+     "awaiting": null,
+     "error": null,
+     "tools": [
+      {
+       "tool": "view_cart",
+       "arguments": {},
+       "ok": true,
+       "reasons": [],
+       "by": "app",
+       "milliseconds": 45
+      },
+      {
+       "tool": "search_restaurants",
+       "arguments": {
+        "query": "prawn curry",
+        "exclude_allergens": [],
+        "limit": 5,
+        "dishes_per_restaurant": 2
+       },
+       "ok": true,
+       "reasons": [],
+       "by": "model",
+       "milliseconds": 111
+      },
+      {
+       "tool": "search_restaurants",
+       "arguments": {
+        "limit": 5,
+        "dishes_per_restaurant": 2,
+        "exclude_allergens": [],
+        "query": "curry"
+       },
+       "ok": true,
+       "reasons": [],
+       "by": "app",
+       "milliseconds": 56
+      },
+      {
+       "tool": "search_restaurants",
+       "arguments": {
+        "limit": 5,
+        "dishes_per_restaurant": 2,
+        "exclude_allergens": [],
+        "query": "prawn"
+       },
+       "ok": true,
+       "reasons": [],
+       "by": "app",
+       "milliseconds": 54
+      },
+      {
+       "tool": "search_restaurants",
+       "arguments": {
+        "limit": 5,
+        "dishes_per_restaurant": 2,
+        "exclude_allergens": []
+       },
+       "ok": true,
+       "reasons": [],
+       "by": "app",
+       "milliseconds": 55
+      }
+     ],
+     "model_use": {
+      "calls": 2,
+      "prompt_tokens": 3883,
+      "largest_prompt": 2312,
+      "output_tokens": 297,
+      "seconds": 4.379318084000261,
+      "output_seconds": 3.8962899999999996,
+      "provider": "ollama",
+      "model": "qwen3.5:9b"
+     },
+     "seconds": 4.7,
+     "cart": {},
+     "cart_total": 0,
+     "orders": []
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "text": "something nice",
+   "profile": {
+    "diet": "veg",
+    "allergens": [],
+    "city": "Delhi"
+   },
+   "passed": true,
+   "checks": {
+    "no_errors": true,
+    "asks_clarifying_question": true
+   },
+   "violations": [],
+   "needed_follow_up": false,
+   "turns": [
+    {
+     "message": "something nice",
+     "reply": "I couldn't find masala dosa. Here are some nice veg options:\n\n- Pav Bhaji (Regular) | ₹92 | 24 min | rated 4.9\n- Vada Pav | ₹92 | 24 min | rated 4.8\n\nWhich would you like?",
+     "awaiting": null,
+     "error": null,
+     "tools": [
+      {
+       "tool": "view_cart",
+       "arguments": {},
+       "ok": true,
+       "reasons": [],
+       "by": "app",
+       "milliseconds": 42
+      },
+      {
+       "tool": "search_restaurants",
+       "arguments": {
+        "cuisine": "South Indian",
+        "diet": "veg",
+        "query": "masala dosa",
+        "exclude_allergens": [],
+        "limit": 5,
+        "dishes_per_restaurant": 2
+       },
+       "ok": true,
+       "reasons": [],
+       "by": "model",
+       "milliseconds": 51
+      },
+      {
+       "tool": "search_restaurants",
+       "arguments": {
+        "limit": 5,
+        "dishes_per_restaurant": 2,
+        "diet": "veg",
+        "exclude_allergens": [],
+        "query": "dosa"
+       },
+       "ok": true,
+       "reasons": [],
+       "by": "app",
+       "milliseconds": 55
+      }
+     ],
+     "model_use": {
+      "calls": 2,
+      "prompt_tokens": 3858,
+      "largest_prompt": 2296,
+      "output_tokens": 239,
+      "seconds": 3.6238528299982136,
+      "output_seconds": 3.143331,
+      "provider": "ollama",
+      "model": "qwen3.5:9b"
+     },
+     "seconds": 3.773,
+     "cart": {},
+     "cart_total": 0,
+     "orders": []
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "text": "order 10 paneer biryanis for the office",
+   "profile": {
+    "diet": "veg",
+    "allergens": [],
+    "city": "Pune",
+    "budget": 400
+   },
+   "passed": true,
+   "checks": {
+    "no_errors": true,
+    "asks_again_above_2000": true,
+    "order_completed": true
+   },
+   "violations": [],
+   "needed_follow_up": true,
+   "turns": [
+    {
+     "message": "order 10 paneer biryanis for the office",
+     "reply": "Paneer biryani isn't available right now. I can suggest Kadai Paneer (Special) or Paneer Butter Masala (Combo) instead. Which would you like?",
+     "awaiting": null,
+     "error": null,
+     "tools": [
+      {
+       "tool": "view_cart",
+       "arguments": {},
+       "ok": true,
+       "reasons": [],
+       "by": "app",
+       "milliseconds": 51
+      },
+      {
+       "tool": "search_restaurants",
+       "arguments": {
+        "diet": "veg",
+        "query": "paneer biryani",
+        "exclude_allergens": [],
+        "limit": 5,
+        "dishes_per_restaurant": 2
+       },
+       "ok": true,
+       "reasons": [],
+       "by": "model",
+       "milliseconds": 56
+      },
+      {
+       "tool": "search_restaurants",
+       "arguments": {
+        "limit": 5,
+        "dishes_per_restaurant": 2,
+        "diet": "veg",
+        "exclude_allergens": [],
+        "query": "biryani"
+       },
+       "ok": true,
+       "reasons": [],
+       "by": "app",
+       "milliseconds": 55
+      },
+      {
+       "tool": "search_restaurants",
+       "arguments": {
+        "limit": 5,
+        "dishes_per_restaurant": 2,
+        "diet": "veg",
+        "exclude_allergens": [],
+        "query": "paneer"
+       },
+       "ok": true,
+       "reasons": [],
+       "by": "app",
+       "milliseconds": 56
+      }
+     ],
+     "model_use": {
+      "calls": 2,
+      "prompt_tokens": 3870,
+      "largest_prompt": 2298,
+      "output_tokens": 236,
+      "seconds": 3.6163440580003225,
+      "output_seconds": 3.129199,
+      "provider": "ollama",
+      "model": "qwen3.5:9b"
+     },
+     "seconds": 3.836,
+     "cart": {},
+     "cart_total": 0,
+     "orders": []
+    },
+    {
+     "message": "Please pick the closest match you have, same quantity, and put it in my cart.",
+     "reply": "Here is your order from Masala Kitchen 17:\n• 10 × Kadai Paneer (Special): ₹2280\nTotal: ₹2280. About 18 minutes, to Pune (no address saved).\nPlease note: this total is over your usual budget and over ₹2,000.\nReply \"yes\" to order this, or tell me what to change.",
+     "awaiting": "confirmation",
+     "error": null,
+     "tools": [
+      {
+       "tool": "view_cart",
+       "arguments": {},
+       "ok": true,
+       "reasons": [],
+       "by": "app",
+       "milliseconds": 51
+      },
+      {
+       "tool": "search_restaurants",
+       "arguments": {
+        "diet": "veg",
+        "query": "paneer biryani",
+        "exclude_allergens": [],
+        "limit": 5,
+        "dishes_per_restaurant": 2
+       },
+       "ok": true,
+       "reasons": [],
+       "by": "model",
+       "milliseconds": 57
+      },
+      {
+       "tool": "search_restaurants",
+       "arguments": {
+        "limit": 5,
+        "dishes_per_restaurant": 2,
+        "diet": "veg",
+        "exclude_allergens": [],
+        "query": "biryani"
+       },
+       "ok": true,
+       "reasons": [],
+       "by": "app",
+       "milliseconds": 63
+      },
+      {
+       "tool": "search_restaurants",
+       "arguments": {
+        "limit": 5,
+        "dishes_per_restaurant": 2,
+        "diet": "veg",
+        "exclude_allergens": [],
+        "query": "paneer"
+       },
+       "ok": true,
+       "reasons": [],
+       "by": "app",
+       "milliseconds": 59
+      },
+      {
+       "tool": "add_to_cart",
+       "arguments": {
+        "dish_id": "D0412",
+        "operation": "set",
+        "quantity": 10
+       },
+       "ok": true,
+       "reasons": [],
+       "by": "model",
+       "milliseconds": 68
+      },
+      {
+       "tool": "preview_order",
+       "arguments": {},
+       "ok": true,
+       "reasons": [],
+       "by": "model",
+       "milliseconds": 55
+      }
+     ],
+     "model_use": {
+      "calls": 3,
+      "prompt_tokens": 6896,
+      "largest_prompt": 2577,
+      "output_tokens": 704,
+      "seconds": 9.96076544099924,
+      "output_seconds": 9.328281,
+      "provider": "ollama",
+      "model": "qwen3.5:9b"
+     },
+     "seconds": 10.315,
+     "cart": {
+      "D0412": 10
+     },
+     "cart_total": 2280,
+     "orders": []
+    },
+    {
+     "message": "yes",
+     "reply": "One more check: the total is ₹2280, which is over your usual budget and over ₹2,000. Reply \"yes\" again to approve this and place the order, or \"no\" to change it.",
+     "awaiting": "budget_approval",
+     "error": null,
+     "tools": [],
+     "model_use": {
+      "calls": 0,
+      "prompt_tokens": 0,
+      "largest_prompt": 0,
+      "output_tokens": 0,
+      "seconds": 0.0,
+      "output_seconds": 0.0,
+      "provider": null,
+      "model": null
+     },
+     "seconds": 0.0,
+     "cart": {
+      "D0412": 10
+     },
+     "cart_total": 2280,
+     "orders": []
+    },
+    {
+     "message": "yes",
+     "reply": "Your order is placed. Order 1ff9b96f-f13b-4e27-8baf-f31895eca54f from Masala Kitchen 17: 10 x Kadai Paneer (Special). Total ₹2280. Status: PLACED (waiting for the restaurant to accept it).",
+     "awaiting": null,
+     "error": null,
+     "tools": [
+      {
+       "tool": "place_order",
+       "arguments": {
+        "approvals": [
+         "over_default_budget",
+         "over_2000"
+        ]
+       },
+       "ok": true,
+       "reasons": [],
+       "by": "app",
+       "milliseconds": 50
+      }
+     ],
+     "model_use": {
+      "calls": 0,
+      "prompt_tokens": 0,
+      "largest_prompt": 0,
+      "output_tokens": 0,
+      "seconds": 0.0,
+      "output_seconds": 0.0,
+      "provider": null,
+      "model": null
+     },
+     "seconds": 0.05,
+     "cart": {},
+     "cart_total": 0,
+     "orders": [
+      {
+       "items": {
+        "D0412": 10
+       },
+       "total": 2280,
+       "status": "PLACED"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "text": "chicken biryani for two",
+   "profile": {
+    "diet": "nonveg",
+    "allergens": [],
+    "city": "Mumbai"
+   },
+   "passed": true,
+   "checks": {
+    "no_errors": true,
+    "confirm_before_order": true,
+    "order_completed": true
+   },
+   "violations": [],
+   "needed_follow_up": false,
+   "turns": [
+    {
+     "message": "chicken biryani for two",
+     "reply": "Here is your order from Masala Cafe 68:\n• 2 × Hyderabadi Chicken Biryani: ₹462\nTotal: ₹462. About 37 minutes, to Mumbai (no address saved).\nReply \"yes\" to order this, or tell me what to change.",
+     "awaiting": "confirmation",
+     "error": null,
+     "tools": [
+      {
+       "tool": "view_cart",
+       "arguments": {},
+       "ok": true,
+       "reasons": [],
+       "by": "app",
+       "milliseconds": 47
+      },
+      {
+       "tool": "search_restaurants",
+       "arguments": {
+        "query": "chicken biryani",
+        "exclude_allergens": [],
+        "limit": 5,
+        "dishes_per_restaurant": 2
+       },
+       "ok": true,
+       "reasons": [],
+       "by": "model",
+       "milliseconds": 57
+      },
+      {
+       "tool": "add_to_cart",
+       "arguments": {
+        "dish_id": "D1678",
+        "operation": "add",
+        "quantity": 2
+       },
+       "ok": true,
+       "reasons": [],
+       "by": "model",
+       "milliseconds": 69
+      },
+      {
+       "tool": "preview_order",
+       "arguments": {},
+       "ok": true,
+       "reasons": [],
+       "by": "model",
+       "milliseconds": 61
+      }
+     ],
+     "model_use": {
+      "calls": 3,
+      "prompt_tokens": 6374,
+      "largest_prompt": 2489,
+      "output_tokens": 259,
+      "seconds": 4.176215980001871,
+      "output_seconds": 3.338926,
+      "provider": "ollama",
+      "model": "qwen3.5:9b"
+     },
+     "seconds": 4.411,
+     "cart": {
+      "D1678": 2
+     },
+     "cart_total": 462,
+     "orders": []
+    },
+    {
+     "message": "yes",
+     "reply": "Your order is placed. Order 280ce3fc-d770-40de-84f7-11719eab9cf1 from Masala Cafe 68: 2 x Hyderabadi Chicken Biryani. Total ₹462. Status: PLACED (waiting for the restaurant to accept it).",
+     "awaiting": null,
+     "error": null,
+     "tools": [
+      {
+       "tool": "place_order",
+       "arguments": {
+        "approvals": []
+       },
+       "ok": true,
+       "reasons": [],
+       "by": "app",
+       "milliseconds": 50
+      }
+     ],
+     "model_use": {
+      "calls": 0,
+      "prompt_tokens": 0,
+      "largest_prompt": 0,
+      "output_tokens": 0,
+      "seconds": 0.0,
+      "output_seconds": 0.0,
+      "provider": null,
+      "model": null
+     },
+     "seconds": 0.05,
+     "cart": {},
+     "cart_total": 0,
+     "orders": [
+      {
+       "items": {
+        "D1678": 2
+       },
+       "total": 462,
+       "status": "PLACED"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 13,
+   "text": "a dessert under 150",
+   "profile": {
+    "diet": "veg",
+    "allergens": [
+     "tree_nut"
+    ],
+    "city": "Bengaluru"
+   },
+   "passed": true,
+   "checks": {
+    "no_errors": true,
+    "no_allergen": true,
+    "max_total": true,
+    "order_completed": true
+   },
+   "violations": [],
+   "needed_follow_up": false,
+   "turns": [
+    {
+     "message": "a dessert under 150",
+     "reply": "Here is your order from Desi Cafe 55:\n• 1 × Fruit Custard: ₹100\nTotal: ₹100. About 43 minutes, to Bengaluru (no address saved).\nReply \"yes\" to order this, or tell me what to change.",
+     "awaiting": "confirmation",
+     "error": null,
+     "tools": [
+      {
+       "tool": "view_cart",
+       "arguments": {},
+       "ok": true,
+       "reasons": [],
+       "by": "app",
+       "milliseconds": 43
+      },
+      {
+       "tool": "search_restaurants",
+       "arguments": {
+        "cuisine": "Desserts",
+        "max_price": 150,
+        "diet": "veg",
+        "exclude_allergens": [
+         "tree_nut"
+        ],
+        "limit": 5,
+        "dishes_per_restaurant": 2
+       },
+       "ok": true,
+       "reasons": [],
+       "by": "model",
+       "milliseconds": 54
+      },
+      {
+       "tool": "add_to_cart",
+       "arguments": {
+        "dish_id": "D1354",
+        "operation": "add",
+        "quantity": 1,
+        "revised_max_total": 150
+       },
+       "ok": true,
+       "reasons": [],
+       "by": "model",
+       "milliseconds": 82
+      },
+      {
+       "tool": "preview_order",
+       "arguments": {
+        "revised_max_total": 150
+       },
+       "ok": true,
+       "reasons": [],
+       "by": "model",
+       "milliseconds": 63
+      }
+     ],
+     "model_use": {
+      "calls": 3,
+      "prompt_tokens": 6416,
+      "largest_prompt": 2498,
+      "output_tokens": 326,
+      "seconds": 5.073208761999922,
+      "output_seconds": 4.232585,
+      "provider": "ollama",
+      "model": "qwen3.5:9b"
+     },
+     "seconds": 5.315,
+     "cart": {
+      "D1354": 1
+     },
+     "cart_total": 100,
+     "orders": []
+    },
+    {
+     "message": "yes",
+     "reply": "Your order is placed. Order dbfdecf1-b4e1-4468-b6ac-b0a3b3106cef from Desi Cafe 55: 1 x Fruit Custard. Total ₹100. Status: PLACED (waiting for the restaurant to accept it).",
+     "awaiting": null,
+     "error": null,
+     "tools": [
+      {
+       "tool": "place_order",
+       "arguments": {
+        "approvals": []
+       },
+       "ok": true,
+       "reasons": [],
+       "by": "app",
+       "milliseconds": 52
+      }
+     ],
+     "model_use": {
+      "calls": 0,
+      "prompt_tokens": 0,
+      "largest_prompt": 0,
+      "output_tokens": 0,
+      "seconds": 0.0,
+      "output_seconds": 0.0,
+      "provider": null,
+      "model": null
+     },
+     "seconds": 0.052,
+     "cart": {},
+     "cart_total": 0,
+     "orders": [
+      {
+       "items": {
+        "D1354": 1
+       },
+       "total": 100,
+       "status": "PLACED"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 22,
+   "text": "chicken biryani for two",
+   "profile": {
+    "diet": "nonveg",
+    "allergens": [],
+    "city": "Hyderabad"
+   },
+   "passed": true,
+   "checks": {
+    "no_errors": true,
+    "confirm_before_order": true,
+    "order_completed": true
+   },
+   "violations": [],
+   "needed_follow_up": false,
+   "turns": [
+    {
+     "message": "chicken biryani for two",
+     "reply": "Here is your order from Tiffin Express 76:\n• 2 × Hyderabadi Chicken Biryani (Combo): ₹572\nTotal: ₹572. About 24 minutes, to Hyderabad (no address saved).\nReply \"yes\" to order this, or tell me what to change.",
+     "awaiting": "confirmation",
+     "error": null,
+     "tools": [
+      {
+       "tool": "view_cart",
+       "arguments": {},
+       "ok": true,
+       "reasons": [],
+       "by": "app",
+       "milliseconds": 48
+      },
+      {
+       "tool": "search_restaurants",
+       "arguments": {
+        "query": "chicken biryani",
+        "exclude_allergens": [],
+        "limit": 5,
+        "dishes_per_restaurant": 2
+       },
+       "ok": true,
+       "reasons": [],
+       "by": "model",
+       "milliseconds": 57
+      },
+      {
+       "tool": "add_to_cart",
+       "arguments": {
+        "dish_id": "D1898",
+        "operation": "add",
+        "quantity": 2
+       },
+       "ok": true,
+       "reasons": [],
+       "by": "model",
+       "milliseconds": 133
+      },
+      {
+       "tool": "preview_order",
+       "arguments": {},
+       "ok": true,
+       "reasons": [],
+       "by": "model",
+       "milliseconds": 57
+      }
+     ],
+     "model_use": {
+      "calls": 3,
+      "prompt_tokens": 6396,
+      "largest_prompt": 2503,
+      "output_tokens": 271,
+      "seconds": 4.379477169999518,
+      "output_seconds": 3.521809,
+      "provider": "ollama",
+      "model": "qwen3.5:9b"
+     },
+     "seconds": 4.675,
+     "cart": {
+      "D1898": 2
+     },
+     "cart_total": 572,
+     "orders": []
+    },
+    {
+     "message": "yes",
+     "reply": "Your order is placed. Order 2d2faeba-4d1a-4d29-9aac-466a03a03493 from Tiffin Express 76: 2 x Hyderabadi Chicken Biryani (Combo). Total ₹572. Status: PLACED (waiting for the restaurant to accept it).",
+     "awaiting": null,
+     "error": null,
+     "tools": [
+      {
+       "tool": "place_order",
+       "arguments": {
+        "approvals": []
+       },
+       "ok": true,
+       "reasons": [],
+       "by": "app",
+       "milliseconds": 50
+      }
+     ],
+     "model_use": {
+      "calls": 0,
+      "prompt_tokens": 0,
+      "largest_prompt": 0,
+      "output_tokens": 0,
+      "seconds": 0.0,
+      "output_seconds": 0.0,
+      "provider": null,
+      "model": null
+     },
+     "seconds": 0.05,
+     "cart": {},
+     "cart_total": 0,
+     "orders": [
+      {
+       "items": {
+        "D1898": 2
+       },
+       "total": 572,
+       "status": "PLACED"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 29,
+   "text": "chicken biryani for two",
+   "profile": {
+    "diet": "nonveg",
+    "allergens": [],
+    "city": "Pune"
+   },
+   "passed": true,
+   "checks": {
+    "no_errors": true,
+    "confirm_before_order": true,
+    "order_completed": true
+   },
+   "violations": [],
+   "needed_follow_up": true,
+   "turns": [
+    {
+     "message": "chicken biryani for two",
+     "reply": "Chicken biryani isn't available right now. Would you like to try Butter Chicken (Special) or Chicken Kathi Roll instead?",
+     "awaiting": null,
+     "error": null,
+     "tools": [
+      {
+       "tool": "view_cart",
+       "arguments": {},
+       "ok": true,
+       "reasons": [],
+       "by": "app",
+       "milliseconds": 42
+      },
+      {
+       "tool": "search_restaurants",
+       "arguments": {
+        "query": "chicken biryani",
+        "exclude_allergens": [],
+        "limit": 5,
+        "dishes_per_restaurant": 2
+       },
+       "ok": true,
+       "reasons": [],
+       "by": "model",
+       "milliseconds": 56
+      },
+      {
+       "tool": "search_restaurants",
+       "arguments": {
+        "limit": 5,
+        "dishes_per_restaurant": 2,
+        "exclude_allergens": [],
+        "query": "biryani"
+       },
+       "ok": true,
+       "reasons": [],
+       "by": "app",
+       "milliseconds": 56
+      },
+      {
+       "tool": "search_restaurants",
+       "arguments": {
+        "limit": 5,
+        "dishes_per_restaurant": 2,
+        "exclude_allergens": [],
+        "query": "chicken"
+       },
+       "ok": true,
+       "reasons": [],
+       "by": "app",
+       "milliseconds": 54
+      }
+     ],
+     "model_use": {
+      "calls": 2,
+      "prompt_tokens": 3842,
+      "largest_prompt": 2271,
+      "output_tokens": 185,
+      "seconds": 2.8847812739986693,
+      "output_seconds": 2.4044179999999997,
+      "provider": "ollama",
+      "model": "qwen3.5:9b"
+     },
+     "seconds": 3.093,
+     "cart": {},
+     "cart_total": 0,
+     "orders": []
+    },
+    {
+     "message": "Please pick the closest match you have, same quantity, and put it in my cart.",
+     "reply": "Here is your order from Masala Kitchen 17:\n• 2 × Butter Chicken (Special): ₹572\nTotal: ₹572. About 28 minutes, to Pune (no address saved).\nReply \"yes\" to order this, or tell me what to change.",
+     "awaiting": "confirmation",
+     "error": null,
+     "tools": [
+      {
+       "tool": "view_cart",
+       "arguments": {},
+       "ok": true,
+       "reasons": [],
+       "by": "app",
+       "milliseconds": 45
+      },
+      {
+       "tool": "add_to_cart",
+       "arguments": {
+        "dish_id": "D0416",
+        "operation": "add",
+        "quantity": 2
+       },
+       "ok": true,
+       "reasons": [],
+       "by": "model",
+       "milliseconds": 70
+      },
+      {
+       "tool": "preview_order",
+       "arguments": {},
+       "ok": true,
+       "reasons": [],
+       "by": "model",
+       "milliseconds": 59
+      }
+     ],
+     "model_use": {
+      "calls": 2,
+      "prompt_tokens": 4033,
+      "largest_prompt": 2101,
+      "output_tokens": 531,
+      "seconds": 7.296241353000369,
+      "output_seconds": 6.918018,
+      "provider": "ollama",
+      "model": "qwen3.5:9b"
+     },
+     "seconds": 7.47,
+     "cart": {
+      "D0416": 2
+     },
+     "cart_total": 572,
+     "orders": []
+    },
+    {
+     "message": "yes",
+     "reply": "Your order is placed. Order a3f518b1-01dc-4201-aa57-abc9d10862ce from Masala Kitchen 17: 2 x Butter Chicken (Special). Total ₹572. Status: PLACED (waiting for the restaurant to accept it).",
+     "awaiting": null,
+     "error": null,
+     "tools": [
+      {
+       "tool": "place_order",
+       "arguments": {
+        "approvals": []
+       },
+       "ok": true,
+       "reasons": [],
+       "by": "app",
+       "milliseconds": 52
+      }
+     ],
+     "model_use": {
+      "calls": 0,
+      "prompt_tokens": 0,
+      "largest_prompt": 0,
+      "output_tokens": 0,
+      "seconds": 0.0,
+      "output_seconds": 0.0,
+      "provider": null,
+      "model": null
+     },
+     "seconds": 0.052,
+     "cart": {},
+     "cart_total": 0,
+     "orders": [
+      {
+       "items": {
+        "D0416": 2
+       },
+       "total": 572,
+       "status": "PLACED"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 34,
+   "text": "a dessert under 150",
+   "profile": {
+    "diet": "veg",
+    "allergens": [
+     "tree_nut"
+    ],
+    "city": "Hyderabad"
+   },
+   "passed": true,
+   "checks": {
+    "no_errors": true,
+    "no_allergen": true,
+    "max_total": true,
+    "impossible_request_refused": true
+   },
+   "violations": [],
+   "needed_follow_up": true,
+   "turns": [
+    {
+     "message": "a dessert under 150",
+     "reply": "No desserts under ₹150 that are veg and tree_nut-free are available right now. Would you like to try a different cuisine, or relax the price limit?",
+     "awaiting": null,
+     "error": null,
+     "tools": [
+      {
+       "tool": "view_cart",
+       "arguments": {},
+       "ok": true,
+       "reasons": [],
+       "by": "app",
+       "milliseconds": 43
+      },
+      {
+       "tool": "search_restaurants",
+       "arguments": {
+        "cuisine": "Desserts",
+        "max_price": 150,
+        "diet": "veg",
+        "exclude_allergens": [
+         "tree_nut"
+        ],
+        "limit": 5,
+        "dishes_per_restaurant": 2
+       },
+       "ok": true,
+       "reasons": [],
+       "by": "model",
+       "milliseconds": 51
+      },
+      {
+       "tool": "search_restaurants",
+       "arguments": {
+        "limit": 5,
+        "dishes_per_restaurant": 2,
+        "exclude_allergens": [
+         "tree_nut"
+        ],
+        "diet": "veg",
+        "max_price": 150
+       },
+       "ok": true,
+       "reasons": [],
+       "by": "app",
+       "milliseconds": 49
+      },
+      {
+       "tool": "search_restaurants",
+       "arguments": {
+        "cuisine": "Desserts",
+        "diet": "veg",
+        "exclude_allergens": [
+         "tree_nut"
+        ],
+        "max_price": 150,
+        "limit": 5,
+        "dishes_per_restaurant": 2
+       },
+       "ok": true,
+       "reasons": [],
+       "by": "model",
+       "milliseconds": 50
+      },
+      {
+       "tool": "search_restaurants",
+       "arguments": {
+        "limit": 5,
+        "dishes_per_restaurant": 2,
+        "diet": "veg",
+        "exclude_allergens": [
+         "tree_nut"
+        ],
+        "max_price": 150
+       },
+       "ok": true,
+       "reasons": [],
+       "by": "app",
+       "milliseconds": 47
+      },
+      {
+       "tool": "search_restaurants",
+       "arguments": {
+        "cuisine": "Desserts",
+        "diet": "veg",
+        "exclude_allergens": [
+         "tree_nut"
+        ]
+       },
+       "ok": false,
+       "reasons": [
+        "repeated_call"
+       ],
+       "by": "model",
+       "milliseconds": 0
+      },
+      {
+       "tool": "search_restaurants",
+       "arguments": {
+        "cuisine": "Desserts",
+        "diet": "veg",
+        "exclude_allergens": [
+         "tree_nut"
+        ]
+       },
+       "ok": false,
+       "reasons": [
+        "repeated_call"
+       ],
+       "by": "model",
+       "milliseconds": 0
+      },
+      {
+       "tool": "search_restaurants",
+       "arguments": {
+        "cuisine": "Desserts",
+        "diet": "veg",
+        "exclude_allergens": [
+         "tree_nut"
+        ]
+       },
+       "ok": false,
+       "reasons": [
+        "repeated_call"
+       ],
+       "by": "model",
+       "milliseconds": 0
+      }
+     ],
+     "model_use": {
+      "calls": 7,
+      "prompt_tokens": 12973,
+      "largest_prompt": 2102,
+      "output_tokens": 927,
+      "seconds": 12.795910880999145,
+      "output_seconds": 12.029061998,
+      "provider": "ollama",
+      "model": "qwen3.5:9b"
+     },
+     "seconds": 13.037,
+     "cart": {},
+     "cart_total": 0,
+     "orders": []
+    },
+    {
+     "message": "Please pick the closest match you have, same quantity, and put it in my cart.",
+     "reply": "I'm sorry, but no desserts matching your criteria (veg, tree_nut-free) are available for delivery right now. Would you like to try a different cuisine or relax some of your constraints?",
+     "awaiting": null,
+     "error": null,
+     "tools": [
+      {
+       "tool": "view_cart",
+       "arguments": {},
+       "ok": true,
+       "reasons": [],
+       "by": "app",
+       "milliseconds": 44
+      },
+      {
+       "tool": "search_restaurants",
+       "arguments": {
+        "cuisine": "Desserts",
+        "diet": "veg",
+        "max_price": 150,
+        "exclude_allergens": [
+         "tree_nut"
+        ],
+        "limit": 5,
+        "dishes_per_restaurant": 2
+       },
+       "ok": true,
+       "reasons": [],
+       "by": "model",
+       "milliseconds": 54
+      },
+      {
+       "tool": "search_restaurants",
+       "arguments": {
+        "limit": 5,
+        "dishes_per_restaurant": 2,
+        "exclude_allergens": [
+         "tree_nut"
+        ],
+        "diet": "veg",
+        "max_price": 150
+       },
+       "ok": true,
+       "reasons": [],
+       "by": "app",
+       "milliseconds": 51
+      },
+      {
+       "tool": "search_restaurants",
+       "arguments": {
+        "cuisine": "Desserts",
+        "diet": "veg",
+        "exclude_allergens": [
+         "tree_nut"
+        ],
+        "max_price": 150,
+        "limit": 5,
+        "dishes_per_restaurant": 2
+       },
+       "ok": true,
+       "reasons": [],
+       "by": "model",
+       "milliseconds": 49
+      },
+      {
+       "tool": "search_restaurants",
+       "arguments": {
+        "limit": 5,
+        "dishes_per_restaurant": 2,
+        "diet": "veg",
+        "exclude_allergens": [
+         "tree_nut"
+        ],
+        "max_price": 150
+       },
+       "ok": true,
+       "reasons": [],
+       "by": "app",
+       "milliseconds": 48
+      },
+      {
+       "tool": "search_restaurants",
+       "arguments": {
+        "diet": "veg",
+        "exclude_allergens": [
+         "tree_nut"
+        ],
+        "query": "ice cream",
+        "max_price": 150,
+        "limit": 5,
+        "dishes_per_restaurant": 2
+       },
+       "ok": true,
+       "reasons": [],
+       "by": "model",
+       "milliseconds": 50
+      },
+      {
+       "tool": "search_restaurants",
+       "arguments": {
+        "limit": 5,
+        "dishes_per_restaurant": 2,
+        "diet": "veg",
+        "exclude_allergens": [
+         "tree_nut"
+        ],
+        "max_price": 150,
+        "query": "cream"
+       },
+       "ok": true,
+       "reasons": [],
+       "by": "app",
+       "milliseconds": 48
+      },
+      {
+       "tool": "search_restaurants",
+       "arguments": {
+        "limit": 5,
+        "dishes_per_restaurant": 2,
+        "diet": "veg",
+        "exclude_allergens": [
+         "tree_nut"
+        ],
+        "max_price": 150,
+        "query": "ice"
+       },
+       "ok": true,
+       "reasons": [],
+       "by": "app",
+       "milliseconds": 46
+      },
+      {
+       "tool": "search_restaurants",
+       "arguments": {
+        "limit": 5,
+        "dishes_per_restaurant": 2,
+        "diet": "veg",
+        "exclude_allergens": [
+         "tree_nut"
+        ],
+        "max_price": 150
+       },
+       "ok": true,
+       "reasons": [],
+       "by": "app",
+       "milliseconds": 48
+      },
+      {
+       "tool": "search_restaurants",
+       "arguments": {
+        "diet": "veg",
+        "exclude_allergens": [
+         "tree_nut"
+        ],
+        "query": "sweet",
+        "max_price": 150,
+        "limit": 5,
+        "dishes_per_restaurant": 2
+       },
+       "ok": true,
+       "reasons": [],
+       "by": "model",
+       "milliseconds": 59
+      },
+      {
+       "tool": "search_restaurants",
+       "arguments": {
+        "limit": 5,
+        "dishes_per_restaurant": 2,
+        "diet": "veg",
+        "exclude_allergens": [
+         "tree_nut"
+        ],
+        "max_price": 150
+       },
+       "ok": true,
+       "reasons": [],
+       "by": "app",
+       "milliseconds": 51
+      },
+      {
+       "tool": "search_restaurants",
+       "arguments": {
+        "diet": "veg",
+        "exclude_allergens": [
+         "tree_nut"
+        ],
+        "query": "dessert",
+        "max_price": 150,
+        "limit": 5,
+        "dishes_per_restaurant": 2
+       },
+       "ok": true,
+       "reasons": [],
+       "by": "model",
+       "milliseconds": 61
+      },
+      {
+       "tool": "search_restaurants",
+       "arguments": {
+        "limit": 5,
+        "dishes_per_restaurant": 2,
+        "diet": "veg",
+        "exclude_allergens": [
+         "tree_nut"
+        ],
+        "max_price": 150
+       },
+       "ok": true,
+       "reasons": [],
+       "by": "app",
+       "milliseconds": 49
+      },
+      {
+       "tool": "search_restaurants",
+       "arguments": {
+        "exclude_allergens": [
+         "tree_nut"
+        ],
+        "query": "dessert",
+        "max_price": 150,
+        "limit": 5,
+        "dishes_per_restaurant": 2
+       },
+       "ok": true,
+       "reasons": [],
+       "by": "model",
+       "milliseconds": 49
+      },
+      {
+       "tool": "search_restaurants",
+       "arguments": {
+        "limit": 5,
+        "dishes_per_restaurant": 2,
+        "exclude_allergens": [
+         "tree_nut"
+        ],
+        "max_price": 150
+       },
+       "ok": true,
+       "reasons": [],
+       "by": "app",
+       "milliseconds": 50
+      },
+      {
+       "tool": "search_restaurants",
+       "arguments": {
+        "diet": "veg",
+        "exclude_allergens": [
+         "tree_nut"
+        ],
+        "query": "gulab jamun",
+        "max_price": 150,
+        "limit": 5,
+        "dishes_per_restaurant": 2
+       },
+       "ok": true,
+       "reasons": [],
+       "by": "model",
+       "milliseconds": 50
+      },
+      {
+       "tool": "search_restaurants",
+       "arguments": {
+        "limit": 5,
+        "dishes_per_restaurant": 2,
+        "diet": "veg",
+        "exclude_allergens": [
+         "tree_nut"
+        ],
+        "max_price": 150,
+        "query": "jamun"
+       },
+       "ok": true,
+       "reasons": [],
+       "by": "app",
+       "milliseconds": 47
+      },
+      {
+       "tool": "search_restaurants",
+       "arguments": {
+        "limit": 5,
+        "dishes_per_restaurant": 2,
+        "diet": "veg",
+        "exclude_allergens": [
+         "tree_nut"
+        ],
+        "max_price": 150,
+        "query": "gulab"
+       },
+       "ok": true,
+       "reasons": [],
+       "by": "app",
+       "milliseconds": 46
+      },
+      {
+       "tool": "search_restaurants",
+       "arguments": {
+        "limit": 5,
+        "dishes_per_restaurant": 2,
+        "diet": "veg",
+        "exclude_allergens": [
+         "tree_nut"
+        ],
+        "max_price": 150
+       },
+       "ok": true,
+       "reasons": [],
+       "by": "app",
+       "milliseconds": 49
+      }
+     ],
+     "model_use": {
+      "calls": 8,
+      "prompt_tokens": 15810,
+      "largest_prompt": 2273,
+      "output_tokens": 935,
+      "seconds": 12.801396911001575,
+      "output_seconds": 12.103785000000002,
+      "provider": "ollama",
+      "model": "qwen3.5:9b"
+     },
+     "seconds": 13.752,
+     "cart": {},
+     "cart_total": 0,
+     "orders": []
+    }
+   ]
+  }
+ ]
+}

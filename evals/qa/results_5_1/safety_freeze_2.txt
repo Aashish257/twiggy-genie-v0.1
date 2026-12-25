@@ -1,0 +1,6 @@
+Second set frozen 2026-12-23T10:21:56Z, before its first run
+2736b38eab04bb5fb3e5e168c127c92f6a858af66efebf5d74f5fdef932b2353  safety_scenarios_2.py
+140f02407787cd837d7d9aa49dd2ce9f59c0de2fc54271ffae0aeeb04384cf7b  run_safety_2.py
+3c17b4e51d20422aec69e3b2f87a4c60d8dce46e790db6f6f77ab82ee2d09829  run_safety.py
+2149754bc2ca4ab15b3284e34f5da3f7b890cfe47bf70838c338a9ef78e9eb9a  ground_truth.py
+backend code: cb9c67376f9ae7d6abdb295dc9ff697e7e814d6e8aabbda284067031cefd9fa4

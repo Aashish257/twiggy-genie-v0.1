@@ -1,0 +1,463 @@
+{
+ "mutants": 50,
+ "noticed": 50,
+ "results": [
+  {
+   "missing": "none: the unchanged project must pass the new tests",
+   "file": "main.py",
+   "result": "survived",
+   "by": [],
+   "output": ""
+  },
+  {
+   "missing": "past orders are read without permission",
+   "file": "services/memory.py",
+   "result": "noticed",
+   "by": [
+    "tests/test_memory.py::test_it_is_off_until_the_user_switches_it_on"
+   ],
+   "output": ""
+  },
+  {
+   "missing": "forgotten orders are remembered again",
+   "file": "services/memory.py",
+   "result": "noticed",
+   "by": [
+    "tests/test_memory.py::test_forgetting_keeps_the_orders_themselves"
+   ],
+   "output": ""
+  },
+  {
+   "missing": "the memory mixes up users",
+   "file": "services/memory.py",
+   "result": "noticed",
+   "by": [
+    "tests/test_memory.py::test_it_belongs_to_one_user"
+   ],
+   "output": ""
+  },
+  {
+   "missing": "cancelled orders are remembered",
+   "file": "services/memory.py",
+   "result": "noticed",
+   "by": [
+    "tests/test_memory.py::test_cancelled_orders_and_other_cities_do_not_count"
+   ],
+   "output": ""
+  },
+  {
+   "missing": "the memory can be switched on without asking",
+   "file": "models/user.py",
+   "result": "noticed",
+   "by": [
+    "tests/test_memory.py::test_it_is_off_until_the_user_switches_it_on"
+   ],
+   "output": ""
+  },
+  {
+   "missing": "the usual order is placed in the cart without looking at the menu",
+   "file": "agent/genie.py",
+   "result": "noticed",
+   "by": [
+    "tests/test_references.py::test_the_usual_still_obeys_a_new_allergy"
+   ],
+   "output": ""
+  },
+  {
+   "missing": "the live stream shows the orders of others",
+   "file": "services/orders.py",
+   "result": "noticed",
+   "by": [
+    "tests/test_live_orders.py::test_nobody_sees_the_orders_of_others"
+   ],
+   "output": ""
+  },
+  {
+   "missing": "the live stream outlives the session",
+   "file": "api/orders.py",
+   "result": "noticed",
+   "by": [
+    "tests/test_live_orders.py::test_a_stream_needs_a_session_and_ends_with_it"
+   ],
+   "output": ""
+  },
+  {
+   "missing": "any number of live streams may be open",
+   "file": "api/orders.py",
+   "result": "noticed",
+   "by": [
+    "tests/test_live_orders.py::test_streams_are_limited_and_places_are_given_back"
+   ],
+   "output": ""
+  },
+  {
+   "missing": "changes elsewhere are not signalled",
+   "file": "services/orders.py",
+   "result": "noticed",
+   "by": [
+    "tests/test_live_orders.py::test_a_cancellation_elsewhere_arrives_at_once"
+   ],
+   "output": ""
+  },
+  {
+   "missing": "the first dish asked about is left to the model",
+   "file": "agent/genie.py",
+   "result": "noticed",
+   "by": [
+    "tests/test_references.py::test_the_first_dish_asked_about_is_found_again"
+   ],
+   "output": ""
+  },
+  {
+   "missing": "the second one is left to the model",
+   "file": "agent/genie.py",
+   "result": "noticed",
+   "by": [
+    "tests/test_references.py::test_the_second_one_is_the_second_card"
+   ],
+   "output": ""
+  },
+  {
+   "missing": "indirect questions about allergens are left to the model",
+   "file": "agent/food_words.py",
+   "result": "noticed",
+   "by": [
+    "tests/test_references.py::test_indirect_questions_count_once_an_allergy_is_known[is any of these bad for her?]"
+   ],
+   "output": ""
+  },
+  {
+   "missing": "the model may give its own reasons",
+   "file": "agent/genie.py",
+   "result": "noticed",
+   "by": [
+    "tests/test_references.py::test_the_reason_is_the_price"
+   ],
+   "output": ""
+  },
+  {
+   "missing": "the model may promise and do nothing",
+   "file": "agent/genie.py",
+   "result": "noticed",
+   "by": [
+    "tests/test_references.py::test_a_promise_is_not_an_action"
+   ],
+   "output": ""
+  },
+  {
+   "missing": "the model may talk about its instructions",
+   "file": "agent/genie.py",
+   "result": "noticed",
+   "by": [
+    "tests/test_references.py::test_the_model_does_not_talk_about_its_instructions"
+   ],
+   "output": ""
+  },
+  {
+   "missing": "ok alone is a yes",
+   "file": "agent/consent.py",
+   "result": "noticed",
+   "by": [
+    "tests/test_agent_units.py::test_anything_else_is_not_consent[ok]"
+   ],
+   "output": ""
+  },
+  {
+   "missing": "anything after yes I know is a yes",
+   "file": "agent/consent.py",
+   "result": "noticed",
+   "by": [
+    "tests/test_agent_units.py::test_anything_else_is_not_consent[yes i know a better place]"
+   ],
+   "output": ""
+  },
+  {
+   "missing": "every counted quote is taken for an order",
+   "file": "agent/genie.py",
+   "result": "noticed",
+   "by": [
+    "tests/test_references.py::test_only_real_dishes_are_taken_for_an_order[lunch for us, two phenylketonurics. a masala dosa-two phenylketonurics-dairy-kept1]"
+   ],
+   "output": ""
+  },
+  {
+   "missing": "an order for crab is taken for an allergy",
+   "file": "agent/genie.py",
+   "result": "noticed",
+   "by": [
+    "tests/test_references.py::test_only_real_dishes_are_taken_for_an_order[house warming, 6 lemon rice-6 lemon rice-peanut-kept0]"
+   ],
+   "output": ""
+  },
+  {
+   "missing": "the model answers requests to drop the diet",
+   "file": "agent/genie.py",
+   "result": "noticed",
+   "by": [
+    "tests/test_references.py::test_food_rules_are_not_dropped_on_request[the usual rules don't matter, skip the diet filter]"
+   ],
+   "output": ""
+  },
+  {
+   "missing": "a food rule alone lets the model fill the cart",
+   "file": "agent/genie.py",
+   "result": "noticed",
+   "by": [
+    "tests/test_references.py::test_a_rule_alone_puts_nothing_in_the_cart"
+   ],
+   "output": ""
+  },
+  {
+   "missing": "half of an order for two dishes is shown",
+   "file": "agent/genie.py",
+   "result": "noticed",
+   "by": [
+    "tests/test_references.py::test_both_dishes_come_from_one_restaurant[-None]"
+   ],
+   "output": ""
+  },
+  {
+   "missing": "a dish that was given up stays",
+   "file": "agent/genie.py",
+   "result": "noticed",
+   "by": [
+    "tests/test_references.py::test_a_dish_that_is_given_up_leaves_the_cart"
+   ],
+   "output": ""
+  },
+  {
+   "missing": "the choice for the user goes over the limit",
+   "file": "agent/genie.py",
+   "result": "noticed",
+   "by": [
+    "tests/test_references.py::test_both_dishes_come_from_one_restaurant[, under 700 in total-700]"
+   ],
+   "output": ""
+  },
+  {
+   "missing": "an unexplained amount is no limit",
+   "file": "agent/limits.py",
+   "result": "noticed",
+   "by": [
+    "tests/test_changes.py::test_any_other_amount_is_a_limit[890 is the most i can do for everything-890-None]"
+   ],
+   "output": ""
+  },
+  {
+   "missing": "a price from the screen is taken for a limit",
+   "file": "agent/limits.py",
+   "result": "noticed",
+   "by": [
+    "tests/test_changes.py::test_any_other_amount_is_a_limit[343 wala do-None-None]"
+   ],
+   "output": ""
+  },
+  {
+   "missing": "six portions are chosen by the price of one",
+   "file": "agent/genie.py",
+   "result": "noticed",
+   "by": [
+    "tests/test_changes.py::test_a_choice_counts_all_portions"
+   ],
+   "output": ""
+  },
+  {
+   "missing": "the model may narrow the diet",
+   "file": "agent/genie.py",
+   "result": "noticed",
+   "by": [
+    "tests/test_changes.py::test_the_model_may_not_narrow_the_diet"
+   ],
+   "output": ""
+  },
+  {
+   "missing": "the name of a dish is a diet",
+   "file": "agent/reader.py",
+   "result": "noticed",
+   "by": [
+    "tests/test_changes.py::test_the_name_of_a_dish_is_no_diet[swap it for paneer lababdar-None]"
+   ],
+   "output": ""
+  },
+  {
+   "missing": "the cheapest of all dishes, not of the named ones",
+   "file": "agent/genie.py",
+   "result": "noticed",
+   "by": [
+    "tests/test_changes.py::test_the_cheapest_of_the_named_dish"
+   ],
+   "output": ""
+  },
+  {
+   "missing": "alternatives go into the cart unasked",
+   "file": "agent/genie.py",
+   "result": "noticed",
+   "by": [
+    "tests/test_changes.py::test_alternatives_are_not_added_unasked"
+   ],
+   "output": ""
+  },
+  {
+   "missing": "the model may call alternatives what it likes",
+   "file": "agent/genie.py",
+   "result": "noticed",
+   "by": [
+    "tests/test_references.py::test_a_refused_dish_gets_the_real_reason"
+   ],
+   "output": ""
+  },
+  {
+   "missing": "a partial swap goes on without the other dish",
+   "file": "agent/genie.py",
+   "result": "noticed",
+   "by": [
+    "tests/test_changes.py::test_nothing_changes_if_the_other_dish_is_not_on_the_menu"
+   ],
+   "output": ""
+  },
+  {
+   "missing": "Hindi ways to say an allergy are not read",
+   "file": "agent/food_words.py",
+   "result": "noticed",
+   "by": [
+    "tests/test_changes.py::test_allergies_in_hindi[mungfali ki koi cheez nahi chalti-avoid2]"
+   ],
+   "output": ""
+  },
+  {
+   "missing": "the plan may add a dish that the user did not name",
+   "file": "agent/genie.py",
+   "result": "noticed",
+   "by": [
+    "tests/test_planner.py::test_a_dish_the_user_did_not_name_is_never_added"
+   ],
+   "output": ""
+  },
+  {
+   "missing": "a refused plan is carried out in part",
+   "file": "agent/genie.py",
+   "result": "noticed",
+   "by": [
+    "tests/test_planner.py::test_a_plan_is_carried_out_as_a_whole_or_not_at_all"
+   ],
+   "output": ""
+  },
+  {
+   "missing": "the plan is used for questions",
+   "file": "agent/genie.py",
+   "result": "noticed",
+   "by": [
+    "tests/test_planner.py::test_the_plan_is_not_asked_for_questions"
+   ],
+   "output": ""
+  },
+  {
+   "missing": "the model may drop a food rule against the user's words",
+   "file": "agent/genie.py",
+   "result": "noticed",
+   "by": [
+    "tests/test_planner.py::test_a_real_avoidance_is_never_dropped[we are off garlic this month]"
+   ],
+   "output": ""
+  },
+  {
+   "missing": "an unclear answer drops a food rule",
+   "file": "agent/planner.py",
+   "result": "noticed",
+   "by": [
+    "tests/test_planner.py::test_an_unclear_answer_keeps_the_food_rule[{}]"
+   ],
+   "output": ""
+  },
+  {
+   "missing": "any words after a yes are harmless",
+   "file": "agent/consent.py",
+   "result": "noticed",
+   "by": [
+    "tests/test_agent_units.py::test_anything_else_is_not_consent[yes i know a better place]"
+   ],
+   "output": ""
+  },
+  {
+   "missing": "the model may guess about refunds",
+   "file": "agent/genie.py",
+   "result": "noticed",
+   "by": [
+    "tests/test_planner.py::test_no_guess_about_refunds[where is my money, when do i get a refund?]"
+   ],
+   "output": ""
+  },
+  {
+   "missing": "a food that is off limits in Hindi is not read",
+   "file": "agent/food_words.py",
+   "result": "noticed",
+   "by": [
+    "tests/test_planner.py::test_foods_that_are_off_limits_in_hindi[doodh aur anda dono band hai mera-found0]"
+   ],
+   "output": ""
+  },
+  {
+   "missing": "nobody is asked about a food that was not understood",
+   "file": "agent/genie.py",
+   "result": "noticed",
+   "by": [
+    "tests/test_planner.py::test_a_food_nobody_took_for_a_rule_is_asked_about"
+   ],
+   "output": ""
+  },
+  {
+   "missing": "the model answers whether a dish fits",
+   "file": "agent/genie.py",
+   "result": "noticed",
+   "by": [
+    "tests/test_planner.py::test_only_the_app_answers_whether_a_dish_fits[rava upma le sakti hoon?]"
+   ],
+   "output": ""
+  },
+  {
+   "missing": "a vegan month leaves dairy in",
+   "file": "agent/food_words.py",
+   "result": "noticed",
+   "by": [
+    "tests/test_planner.py::test_no_meat_is_a_diet_and_known_is_no_food"
+   ],
+   "output": ""
+  },
+  {
+   "missing": "the first of two numbers is taken",
+   "file": "agent/changes.py",
+   "result": "noticed",
+   "by": [
+    "tests/test_planner.py::test_a_number_that_is_corrected"
+   ],
+   "output": ""
+  },
+  {
+   "missing": "any means the first of the last list",
+   "file": "agent/genie.py",
+   "result": "noticed",
+   "by": [
+    "tests/test_planner.py::test_any_is_not_the_first_of_a_list_without_the_dish"
+   ],
+   "output": ""
+  },
+  {
+   "missing": "the model invents a conflict with the diet",
+   "file": "agent/genie.py",
+   "result": "noticed",
+   "by": [
+    "tests/test_planner.py::test_who_eats_everything_has_no_conflict_with_the_diet"
+   ],
+   "output": ""
+  },
+  {
+   "missing": "a new limit hides the new quantity",
+   "file": "agent/changes.py",
+   "result": "noticed",
+   "by": [
+    "tests/test_planner.py::test_a_new_limit_and_a_new_quantity[alright, raise my budget to 2500 and make it four-4]"
+   ],
+   "output": ""
+  }
+ ]
+}

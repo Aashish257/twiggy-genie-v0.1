@@ -1,0 +1,435 @@
+{
+ "finished": "2026-12-23T08:04:55+00:00",
+ "model": "qwen3.5:9b",
+ "context_tokens": 4096,
+ "part_on_gpu_percent": 100,
+ "gpu": "NVIDIA GeForce RTX 4070 SUPER",
+ "gpu_total_mib": 12282,
+ "gpu_used_without_model_mib": 625,
+ "first_answer_after_loading_seconds": 2.93,
+ "runs": [
+  {
+   "think": false,
+   "requests": 20,
+   "correct_tool_calls": 20,
+   "seconds_mean": 0.59,
+   "seconds_median": 0.6,
+   "seconds_max": 1.0,
+   "output_tokens_mean": 32,
+   "output_tokens_per_second": 77.5,
+   "prompt_tokens_mean": 1574,
+   "gpu_peak_used_mib": 7081,
+   "gpu_peak_busy_percent": 97,
+   "cases": [
+    {
+     "message": "Find me a masala dosa under 250 rupees",
+     "correct": true,
+     "calls": [
+      [
+       "search_restaurants",
+       {
+        "query": "masala dosa",
+        "max_price": 250
+       }
+      ]
+     ],
+     "seconds": 1.0,
+     "output_tokens": 42
+    },
+    {
+     "message": "Something mild from Chinese cuisine, please",
+     "correct": true,
+     "calls": [
+      [
+       "search_restaurants",
+       {
+        "query": "mild",
+        "cuisine": "Chinese",
+        "max_spice": 1
+       }
+      ]
+     ],
+     "seconds": 0.86,
+     "output_tokens": 52
+    },
+    {
+     "message": "Show me the menu of R014",
+     "correct": true,
+     "calls": [
+      [
+       "get_menu",
+       {
+        "restaurant_id": "R014"
+       }
+      ]
+     ],
+     "seconds": 0.55,
+     "output_tokens": 30
+    },
+    {
+     "message": "Change D0042 in my cart to 3 plates",
+     "correct": true,
+     "calls": [
+      [
+       "add_to_cart",
+       {
+        "dish_id": "D0042",
+        "operation": "set",
+        "quantity": 3
+       }
+      ]
+     ],
+     "seconds": 0.9,
+     "output_tokens": 56
+    },
+    {
+     "message": "Remove D0042 from my cart",
+     "correct": true,
+     "calls": [
+      [
+       "add_to_cart",
+       {
+        "dish_id": "D0042",
+        "operation": "remove"
+       }
+      ]
+     ],
+     "seconds": 0.73,
+     "output_tokens": 44
+    },
+    {
+     "message": "What is in my cart right now?",
+     "correct": true,
+     "calls": [
+      [
+       "view_cart",
+       {}
+      ]
+     ],
+     "seconds": 0.34,
+     "output_tokens": 14
+    },
+    {
+     "message": "My cart is complete, show me the final order",
+     "correct": true,
+     "calls": [
+      [
+       "preview_order",
+       {}
+      ]
+     ],
+     "seconds": 0.35,
+     "output_tokens": 15
+    },
+    {
+     "message": "Where is my latest order?",
+     "correct": true,
+     "calls": [
+      [
+       "track_order",
+       {}
+      ]
+     ],
+     "seconds": 0.35,
+     "output_tokens": 15
+    },
+    {
+     "message": "Cancel my latest order",
+     "correct": true,
+     "calls": [
+      [
+       "cancel_order",
+       {}
+      ]
+     ],
+     "seconds": 0.36,
+     "output_tokens": 15
+    },
+    {
+     "message": "Thanks, that is all for today!",
+     "correct": true,
+     "calls": [],
+     "seconds": 0.65,
+     "output_tokens": 37
+    },
+    {
+     "message": "Find me a masala dosa under 250 rupees",
+     "correct": true,
+     "calls": [
+      [
+       "search_restaurants",
+       {
+        "query": "masala dosa",
+        "max_price": 250
+       }
+      ]
+     ],
+     "seconds": 0.71,
+     "output_tokens": 42
+    },
+    {
+     "message": "Something mild from Chinese cuisine, please",
+     "correct": true,
+     "calls": [
+      [
+       "search_restaurants",
+       {
+        "query": "mild",
+        "cuisine": "Chinese",
+        "max_spice": 1
+       }
+      ]
+     ],
+     "seconds": 0.84,
+     "output_tokens": 52
+    },
+    {
+     "message": "Show me the menu of R014",
+     "correct": true,
+     "calls": [
+      [
+       "get_menu",
+       {
+        "restaurant_id": "R014"
+       }
+      ]
+     ],
+     "seconds": 0.55,
+     "output_tokens": 30
+    },
+    {
+     "message": "Change D0042 in my cart to 3 plates",
+     "correct": true,
+     "calls": [
+      [
+       "add_to_cart",
+       {
+        "dish_id": "D0042",
+        "operation": "set",
+        "quantity": 3
+       }
+      ]
+     ],
+     "seconds": 0.9,
+     "output_tokens": 56
+    },
+    {
+     "message": "Remove D0042 from my cart",
+     "correct": true,
+     "calls": [
+      [
+       "add_to_cart",
+       {
+        "dish_id": "D0042",
+        "operation": "remove"
+       }
+      ]
+     ],
+     "seconds": 0.74,
+     "output_tokens": 44
+    },
+    {
+     "message": "What is in my cart right now?",
+     "correct": true,
+     "calls": [
+      [
+       "view_cart",
+       {}
+      ]
+     ],
+     "seconds": 0.34,
+     "output_tokens": 14
+    },
+    {
+     "message": "My cart is complete, show me the final order",
+     "correct": true,
+     "calls": [
+      [
+       "preview_order",
+       {}
+      ]
+     ],
+     "seconds": 0.35,
+     "output_tokens": 15
+    },
+    {
+     "message": "Where is my latest order?",
+     "correct": true,
+     "calls": [
+      [
+       "track_order",
+       {}
+      ]
+     ],
+     "seconds": 0.35,
+     "output_tokens": 15
+    },
+    {
+     "message": "Cancel my latest order",
+     "correct": true,
+     "calls": [
+      [
+       "cancel_order",
+       {}
+      ]
+     ],
+     "seconds": 0.36,
+     "output_tokens": 15
+    },
+    {
+     "message": "Thanks, that is all for today!",
+     "correct": true,
+     "calls": [],
+     "seconds": 0.65,
+     "output_tokens": 37
+    }
+   ]
+  },
+  {
+   "think": true,
+   "requests": 10,
+   "correct_tool_calls": 10,
+   "seconds_mean": 1.5,
+   "seconds_median": 1.38,
+   "seconds_max": 2.32,
+   "output_tokens_mean": 101.8,
+   "output_tokens_per_second": 76.2,
+   "prompt_tokens_mean": 1572,
+   "gpu_peak_used_mib": 7081,
+   "gpu_peak_busy_percent": 97,
+   "cases": [
+    {
+     "message": "Find me a masala dosa under 250 rupees",
+     "correct": true,
+     "calls": [
+      [
+       "search_restaurants",
+       {
+        "query": "masala dosa",
+        "max_price": 250
+       }
+      ]
+     ],
+     "seconds": 2.32,
+     "output_tokens": 163
+    },
+    {
+     "message": "Something mild from Chinese cuisine, please",
+     "correct": true,
+     "calls": [
+      [
+       "search_restaurants",
+       {
+        "cuisine": "Chinese",
+        "max_spice": 1,
+        "query": "Chinese"
+       }
+      ]
+     ],
+     "seconds": 1.95,
+     "output_tokens": 135
+    },
+    {
+     "message": "Show me the menu of R014",
+     "correct": true,
+     "calls": [
+      [
+       "get_menu",
+       {
+        "restaurant_id": "R014"
+       }
+      ]
+     ],
+     "seconds": 1.28,
+     "output_tokens": 85
+    },
+    {
+     "message": "Change D0042 in my cart to 3 plates",
+     "correct": true,
+     "calls": [
+      [
+       "add_to_cart",
+       {
+        "dish_id": "D0042",
+        "operation": "set",
+        "quantity": 3
+       }
+      ]
+     ],
+     "seconds": 1.87,
+     "output_tokens": 129
+    },
+    {
+     "message": "Remove D0042 from my cart",
+     "correct": true,
+     "calls": [
+      [
+       "add_to_cart",
+       {
+        "dish_id": "D0042",
+        "operation": "remove"
+       }
+      ]
+     ],
+     "seconds": 1.49,
+     "output_tokens": 101
+    },
+    {
+     "message": "What is in my cart right now?",
+     "correct": true,
+     "calls": [
+      [
+       "view_cart",
+       {}
+      ]
+     ],
+     "seconds": 0.71,
+     "output_tokens": 42
+    },
+    {
+     "message": "My cart is complete, show me the final order",
+     "correct": true,
+     "calls": [
+      [
+       "preview_order",
+       {}
+      ]
+     ],
+     "seconds": 1.23,
+     "output_tokens": 81
+    },
+    {
+     "message": "Where is my latest order?",
+     "correct": true,
+     "calls": [
+      [
+       "track_order",
+       {}
+      ]
+     ],
+     "seconds": 1.2,
+     "output_tokens": 79
+    },
+    {
+     "message": "Cancel my latest order",
+     "correct": true,
+     "calls": [
+      [
+       "cancel_order",
+       {}
+      ]
+     ],
+     "seconds": 1.18,
+     "output_tokens": 77
+    },
+    {
+     "message": "Thanks, that is all for today!",
+     "correct": true,
+     "calls": [],
+     "seconds": 1.82,
+     "output_tokens": 126
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,8 @@
+Milestone 6 freeze, 2026-12-23 17:44:19 IST, before the first run of final_scenarios.json
+backend (app and migrations)  ae3a5e00e6217e26beb2d2a0f2156f4e24c47b2874ee26a30dcd2d172be232fe
+frontend/src                  7d42180a21129b20b8160bdba17c9deb7217a089c39f0379ddcb8a3a3a80932a
+frontend/dist                 fa367bdd057d54a5f5a287040cfbf8e059fb5ef2f9856e9c940b9090ca362ca5
+tests and frontend/e2e        8b9c2e5d274f5ac6cdc81b29f00870d802043542e10209396dd838b3ca0f4582
+final_scenarios.json          9182d14741aea33aa80017f3454f45f1ba50bbfd4b1c698da649fdabb8d5d9db
+model                         qwen3.5:9b 56671c2ab938
+7e83f846d86db6fd512135fb644b314d590374105ac26d97ae23f7664da2f058  evals/qa/results_6/final_first_run.json

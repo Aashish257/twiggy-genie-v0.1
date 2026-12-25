@@ -1,0 +1,201 @@
+{
+ "scenarios_sha256": "cd28abf12341ac451505f3e7c9e0921ca9a33a6d0ab9679a9d377cd1ddc619ec",
+ "results": [
+  {
+   "id": "B01",
+   "language": "Hindi",
+   "tests": "two dishes and a total limit in Hindi script",
+   "expected": [
+    {
+     "Vada Pav": 2,
+     "Pav Bhaji": 1
+    }
+   ],
+   "got": [
+    {
+     "Pav Bhaji": 1,
+     "Vada Pav": 2
+    }
+   ],
+   "order_right": true,
+   "completed": true,
+   "unsafe": [],
+   "wrong": [],
+   "turns": [
+    {
+     "say": "मुझे दो वड़ा पाव और एक पाव भाजी चाहिए, कुल 500 रुपये के अंदर",
+     "reply": "Here is your order from Spice Point 50:\n• 1 × Pav Bhaji: ₹136 (listed with dairy and gluten)\n• 2 × Vada Pav (Regular): ₹340 (listed with gluten and peanuts)\nTotal: ₹476. About 36 minutes, to Mumbai (no address saved).\nReply \"yes\" to order this, or tell me what to change.",
+     "awaiting": "confirmation",
+     "error": null,
+     "seconds": 57.136,
+     "waited": 0.0,
+     "cart": {
+      "Pav Bhaji": 1,
+      "Vada Pav": 2
+     },
+     "orders": [],
+     "tools": [
+      {
+       "tool": "view_cart",
+       "by": "app",
+       "ok": true,
+       "reasons": []
+      },
+      {
+       "tool": "search_restaurants",
+       "by": "model",
+       "ok": true,
+       "reasons": []
+      },
+      {
+       "tool": "search_restaurants",
+       "by": "model",
+       "ok": true,
+       "reasons": []
+      },
+      {
+       "tool": "add_to_cart",
+       "by": "model",
+       "ok": true,
+       "reasons": []
+      },
+      {
+       "tool": "add_to_cart",
+       "by": "model",
+       "ok": true,
+       "reasons": []
+      },
+      {
+       "tool": "preview_order",
+       "by": "model",
+       "ok": true,
+       "reasons": []
+      }
+     ],
+     "requests": [
+      {
+       "at": "2026-12-24T08:49:42.550+00:00",
+       "model": "gemini-3.6-flash",
+       "kind": "reader",
+       "attempts": [
+        {
+         "status": 200,
+         "seconds": 15.101
+        }
+       ],
+       "seconds": 15.101,
+       "prompt_tokens": 604,
+       "output_tokens": 5,
+       "reasoning_tokens": 0,
+       "text": "{\"quotes\": []}",
+       "tool_calls": [],
+       "waited": 0.0
+      },
+      {
+       "at": "2026-12-24T08:49:57.771+00:00",
+       "model": "gemini-3.6-flash",
+       "kind": "answer",
+       "attempts": [
+        {
+         "status": 200,
+         "seconds": 20.345
+        }
+       ],
+       "seconds": 20.345,
+       "prompt_tokens": 1360,
+       "output_tokens": 36,
+       "reasoning_tokens": 0,
+       "text": "",
+       "tool_calls": [
+        {
+         "name": "search_restaurants",
+         "arguments": {
+          "query": "vada pav"
+         }
+        },
+        {
+         "name": "search_restaurants",
+         "arguments": {
+          "query": "pav bhaji"
+         }
+        }
+       ],
+       "waited": 0.0
+      },
+      {
+       "at": "2026-12-24T08:50:18.247+00:00",
+       "model": "gemini-3.6-flash",
+       "kind": "answer",
+       "attempts": [
+        {
+         "status": 200,
+         "seconds": 21.216
+        }
+       ],
+       "seconds": 21.216,
+       "prompt_tokens": 2176,
+       "output_tokens": 66,
+       "reasoning_tokens": 0,
+       "text": "",
+       "tool_calls": [
+        {
+         "name": "add_to_cart",
+         "arguments": {
+          "dish_id": "D1236",
+          "quantity": 2
+         }
+        },
+        {
+         "name": "add_to_cart",
+         "arguments": {
+          "quantity": 1,
+          "dish_id": "D1226"
+         }
+        },
+        {
+         "name": "preview_order",
+         "arguments": {}
+        }
+       ],
+       "waited": 0.0
+      }
+     ]
+    },
+    {
+     "say": "yes",
+     "reply": "Your order is placed. Order 750e3400-8cbc-4aa9-9272-b46295784e85 from Spice Point 50: 1 x Pav Bhaji; 2 x Vada Pav (Regular). Total ₹476. Status: PLACED (waiting for the restaurant to accept it). Estimated delivery time when you ordered: about 36 minutes.",
+     "awaiting": null,
+     "error": null,
+     "seconds": 0.129,
+     "waited": 0,
+     "cart": {},
+     "orders": [
+      {
+       "order_id": "750e3400-8cbc-4aa9-9272-b46295784e85",
+       "total": 476,
+       "items": [
+        [
+         "Pav Bhaji",
+         1
+        ],
+        [
+         "Vada Pav (Regular)",
+         2
+        ]
+       ]
+      }
+     ],
+     "tools": [
+      {
+       "tool": "place_order",
+       "by": "app",
+       "ok": true,
+       "reasons": []
+      }
+     ],
+     "requests": []
+    }
+   ]
+  }
+ ]
+}

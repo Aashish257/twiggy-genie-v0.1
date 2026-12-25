@@ -1,0 +1,228 @@
+{
+ "chat": [
+  {
+   "users": 1,
+   "seconds_total": 3.2,
+   "model_messages": {
+    "requests": 1,
+    "median_ms": 3105,
+    "p95_ms": 3105,
+    "max_ms": 3105
+   },
+   "yes_messages": {
+    "requests": 1,
+    "median_ms": 61,
+    "p95_ms": 61,
+    "max_ms": 61
+   },
+   "errors": [],
+   "users_with_an_order": 1,
+   "users_with_more_than_one": 0,
+   "only_own_data": true
+  },
+  {
+   "users": 4,
+   "seconds_total": 9.6,
+   "model_messages": {
+    "requests": 4,
+    "median_ms": 7940,
+    "p95_ms": 9521,
+    "max_ms": 9521
+   },
+   "yes_messages": {
+    "requests": 4,
+    "median_ms": 60,
+    "p95_ms": 64,
+    "max_ms": 64
+   },
+   "errors": [],
+   "users_with_an_order": 4,
+   "users_with_more_than_one": 0,
+   "only_own_data": true
+  },
+  {
+   "users": 8,
+   "seconds_total": 19.5,
+   "model_messages": {
+    "requests": 8,
+    "median_ms": 16065,
+    "p95_ms": 19391,
+    "max_ms": 19391
+   },
+   "yes_messages": {
+    "requests": 8,
+    "median_ms": 61,
+    "p95_ms": 71,
+    "max_ms": 71
+   },
+   "errors": [],
+   "users_with_an_order": 8,
+   "users_with_more_than_one": 0,
+   "only_own_data": true
+  },
+  {
+   "users": 16,
+   "seconds_total": 39.0,
+   "model_messages": {
+    "requests": 16,
+    "median_ms": 30774,
+    "p95_ms": 38827,
+    "max_ms": 38827
+   },
+   "yes_messages": {
+    "requests": 16,
+    "median_ms": 63,
+    "p95_ms": 71,
+    "max_ms": 71
+   },
+   "errors": [],
+   "users_with_an_order": 16,
+   "users_with_more_than_one": 0,
+   "only_own_data": true
+  }
+ ],
+ "api": [
+  {
+   "users": 1,
+   "all_succeeded": true,
+   "orders_all_correct": true,
+   "cross_user_requests_that_worked": null,
+   "requests_per_second": 51,
+   "by_request": {
+    "search": {
+     "requests": 3,
+     "median_ms": 11,
+     "p95_ms": 44,
+     "max_ms": 44
+    },
+    "add to cart": {
+     "requests": 1,
+     "median_ms": 17,
+     "p95_ms": 17,
+     "max_ms": 17
+    },
+    "preview": {
+     "requests": 1,
+     "median_ms": 9,
+     "p95_ms": 9,
+     "max_ms": 9
+    },
+    "place": {
+     "requests": 1,
+     "median_ms": 15,
+     "p95_ms": 15,
+     "max_ms": 15
+    }
+   }
+  },
+  {
+   "users": 10,
+   "all_succeeded": true,
+   "orders_all_correct": true,
+   "cross_user_requests_that_worked": 0,
+   "requests_per_second": 72,
+   "by_request": {
+    "search": {
+     "requests": 30,
+     "median_ms": 135,
+     "p95_ms": 224,
+     "max_ms": 228
+    },
+    "add to cart": {
+     "requests": 10,
+     "median_ms": 158,
+     "p95_ms": 234,
+     "max_ms": 234
+    },
+    "preview": {
+     "requests": 10,
+     "median_ms": 56,
+     "p95_ms": 70,
+     "max_ms": 70
+    },
+    "place": {
+     "requests": 10,
+     "median_ms": 150,
+     "p95_ms": 155,
+     "max_ms": 155
+    }
+   }
+  },
+  {
+   "users": 40,
+   "all_succeeded": true,
+   "orders_all_correct": true,
+   "cross_user_requests_that_worked": 0,
+   "requests_per_second": 50,
+   "by_request": {
+    "search": {
+     "requests": 120,
+     "median_ms": 727,
+     "p95_ms": 1461,
+     "max_ms": 1842
+    },
+    "add to cart": {
+     "requests": 40,
+     "median_ms": 811,
+     "p95_ms": 1323,
+     "max_ms": 1470
+    },
+    "preview": {
+     "requests": 40,
+     "median_ms": 532,
+     "p95_ms": 939,
+     "max_ms": 1231
+    },
+    "place": {
+     "requests": 40,
+     "median_ms": 544,
+     "p95_ms": 805,
+     "max_ms": 929
+    }
+   }
+  }
+ ],
+ "one_user": {
+  "20_placements_of_one_preview": {
+   "orders": 1,
+   "statuses": [
+    201,
+    409,
+    409,
+    409,
+    409,
+    409,
+    409,
+    409,
+    409,
+    409,
+    409,
+    409,
+    409,
+    409,
+    409,
+    409,
+    409,
+    409,
+    409,
+    409
+   ]
+  },
+  "10_chat_messages_at_once": {
+   "statuses": [
+    200,
+    409,
+    409,
+    409,
+    409,
+    409,
+    409,
+    409,
+    409,
+    409
+   ],
+   "answered": 1
+  }
+ },
+ "gpu_memory_peak_mib": 7055
+}

@@ -1,0 +1,7 @@
+Milestone 6 final code, 2026-12-24 12:26:49 IST. AFTER the fourth unseen evaluation: this code has no unseen score.
+The evaluated code is in freeze_4.txt. Same method of hashing.
+backend/app backend/migrations  4463cf7962e8ccce6432d397f168ce9f265283de246ba1819668f1c4643f519f
+frontend/src  b846e8b02e621a893e59de39b785a6c104e36653ae688a7f5ced52acfa6f2413
+frontend/dist  3245652e86d0329e0846f432cabaf901c16cdbf66957191b48650c9fdf80326d
+tests frontend/e2e  40f10338766525254f0260a87180bbd41fe2128032326d5249276acb7edb1ed8
+model  qwen3.5:9b 56671c2ab938

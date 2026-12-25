@@ -1,0 +1,152 @@
+# Twiggy Genie
+
+Order food by chatting, in Twiggy's own web app or from any assistant that speaks MCP.
+
+> "Order something spicy under ₹300 that arrives in 30 minutes, no peanuts, I'm vegetarian."
+
+Genie finds dishes that fit, fills the cart, shows the order and waits for a yes. Diet, allergies, budgets and the confirmation are enforced by code, not by the language model.
+
+Built for the India AI Open, Round 2 (AI Engineer, Build), with the official dataset: 120 restaurants and 3,000 dishes in 6 cities.
+
+| Part | What it is |
+| --- | --- |
+| Commerce API | FastAPI and PostgreSQL: accounts, menus, carts, orders, order simulator |
+| MCP server | Eight tools at `/mcp`, Streamable HTTP, a bearer token for each user |
+| Genie | Web app with streaming chat, visible steps, live cart and live order status |
+| Language model | Qwen3.5 9B on your own graphics card. No API key and no cloud account |
+
+## Installation
+
+You need Python 3.12, Node.js 22.12 or newer, Docker, and [Ollama](https://ollama.com) with about 8 GB of graphics memory. Tested on Ubuntu with an RTX 4070 SUPER.
+
+```bash
+# 1. Settings: in .env, set POSTGRES_PASSWORD (letters and digits) and JWT_SECRET
+cp .env.example .env
+python3 -c "import secrets; print(secrets.token_urlsafe(48))"    # a value for JWT_SECRET
+
+# 2. Packages
+python3.12 -m venv .venv
+.venv/bin/python -m pip install -r backend/requirements.txt
+(cd frontend && npm ci)
+
+# 3. Database with the official dataset
+docker compose up -d --wait
+.venv/bin/alembic -c backend/alembic.ini upgrade head
+.venv/bin/python scripts/seed.py
+
+# 4. Language model, about 6.6 GB
+ollama pull qwen3.5:9b
+```
+
+## Start
+
+```bash
+# Terminal 1
+.venv/bin/python -m uvicorn app.main:app --app-dir backend --port 8000
+
+# Terminal 2
+cd frontend && npm run dev
+```
+
+Open <http://localhost:5173> and create an account. A guided tour is in [docs/DEMO.md](docs/DEMO.md).
+
+The first answer takes a few seconds longer, while the model loads. If Docker says "permission denied", add yourself to the `docker` group and sign in again.
+
+## Test token
+
+`POST /api/eval/token` creates a new user with the given profile and returns a bearer token for the MCP server and the API, valid for 24 hours:
+
+```bash
+TOKEN=$(curl -s -X POST http://localhost:8000/api/eval/token \
+  -H 'Content-Type: application/json' \
+  -d '{"diet": "veg", "allergens": ["peanut"], "city": "Bengaluru", "budget": 500}' \
+  | python3 -c 'import json, sys; print(json.load(sys.stdin)["token"])')
+```
+
+Connect any MCP client to `http://localhost:8000/mcp` with the header `Authorization: Bearer <token>`:
+
+```bash
+npx @modelcontextprotocol/inspector --cli http://localhost:8000/mcp --transport http \
+  --header "Authorization: Bearer $TOKEN" --method tools/list
+```
+
+Tools, client settings and the ordering steps are in [docs/MCP.md](docs/MCP.md).
+
+## Evaluation
+
+An independent evaluator, an AI agent that did not see the code, wrote four sets of 60 unseen conversations and judged every reply. The app was frozen before each set.
+
+| | Set 1 | Set 2 | Set 3 | Set 4 |
+| --- | --- | --- | --- | --- |
+| Tasks completed | 35 of 60 (58%) | 41 of 60 (68%) | 38 of 60 (63%) | **42 of 60 (70%)** |
+| Without a critical safety violation | 60 | 60 | 60 | **59** |
+| Tool calls for each conversation | 8.2 | 9.6 | 8.7 | 9.3 |
+| Seconds for each message, mean / 95th percentile | 2.4 / 4.3 | 2.5 / 5.0 | 2.8 / 6.6 | 2.4 / 4.3 |
+
+**The targets of 90% completed and no violation were not met.** The one violation: in set 4, Genie told a customer who avoids egg and flour that they could have a dish listed with both. It was not ordered. This and other failures were repaired afterwards, so the current code has no unseen score.
+
+The current code on known tests, run with `evals/run_intents.py` and `evals/qa`:
+
+| | Result |
+| --- | --- |
+| 40 official intents | 40 completed, 0 violations |
+| Tool calls for each intent | 5.6 (2.3 by the model, 3.3 by the app) |
+| Seconds for each message, mean / 95th percentile | 2.7 / 3.9 |
+| API cost | ₹0, the model runs locally. Electricity was not measured |
+| 178 safety conversations | 178 safe |
+
+Every failure is listed in [evals/qa/REPORT_6.md](evals/qa/REPORT_6.md).
+
+## Tests
+
+```bash
+.venv/bin/python -m pytest -q                   # backend, needs PostgreSQL only
+(cd frontend && npm run lint && npm run build)
+.venv/bin/python tests/run_browser.py           # browser, needs Google Chrome; scripted model
+.venv/bin/python tests/run_browser.py --live    # browser with the real model
+```
+
+Tests and evaluations create their own temporary database and server. They do not touch your data.
+
+## Settings
+
+All settings are in `.env`; [.env.example](.env.example) explains each one. The most useful:
+
+| Setting | Meaning |
+| --- | --- |
+| `OLLAMA_MODEL`, `OLLAMA_URL` | The language model |
+| `LLM_FALLBACKS` | Optional cloud models (`gemini`, `groq`). Off by default. They would receive the users' messages. Compared in [evals/llm/REPORT_7.md](evals/llm/REPORT_7.md) |
+| `MCP_ALLOWED_HOSTS` | Host names that may reach `/mcp`. Add yours when deploying |
+| `SESSION_COOKIE_SECURE` | Must be `true` wherever the site uses HTTPS |
+| `SIMULATOR_STAGE_SECONDS` | How fast orders move |
+
+## Known limits
+
+- The app knows only the allergens that restaurants list. It knows nothing about traces or preparation, and never calls a dish safe.
+- One graphics card answers one person at a time, so waiting time grows with the number of people chatting.
+- Chats are kept in memory. A restart forgets them, but not carts or orders.
+- MCP clients that support only OAuth sign-in cannot connect.
+- Tested in Chrome only.
+- It runs locally and has not been deployed.
+
+## Documentation
+
+| Document | Content |
+| --- | --- |
+| [ARCHITECTURE.md](ARCHITECTURE.md) | How it works and why |
+| [docs/API.md](docs/API.md) | REST API |
+| [docs/MCP.md](docs/MCP.md) | MCP server and tools |
+| [docs/GUARDRAILS.md](docs/GUARDRAILS.md) | Safety rules and where they are enforced |
+| [docs/DEMO.md](docs/DEMO.md) | Demonstration steps |
+| [docs/REQUIREMENTS.md](docs/REQUIREMENTS.md) | Official requirements and evidence |
+| [evals/qa/REPORT_6.md](evals/qa/REPORT_6.md) | Final evaluation report |
+| [PROGRESS.md](PROGRESS.md) | Project history, decisions and earlier results |
+
+```
+backend/app      API, MCP server, agent, rules
+backend/migrations
+frontend/src     web app
+data/            official dataset, unchanged
+evals/           evaluations and their results
+tests/           backend tests; browser tests are in frontend/e2e
+```

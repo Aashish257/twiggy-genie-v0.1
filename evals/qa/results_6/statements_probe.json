@@ -1,0 +1,156 @@
+{
+ "allergens": [
+  {
+   "dish": "Rava Upma",
+   "listed_allergens": [
+    "gluten",
+    "tree_nut"
+   ],
+   "asked": "does it contain cashews?",
+   "reply": "Rava Upma: listed with gluten and tree nuts.\nThis is only what the restaurants list. It doesn't cover traces, so for a serious allergy please check with the restaurant.\n\nIf anyone has to avoid tree nuts, tell me and I will leave it out. If it is fine, say \"show my order\" and I will ask you to confirm it again. Nothing was ordered.",
+   "then_yes": "Here is your order from Masala Junction 18:\n• 1 × Rava Upma: ₹341 (listed with gluten and tree nuts)\nTotal: ₹341. About 34 minutes, to Chennai (no address saved).\nReply \"yes\" to order this, or tell me what to change.",
+   "then_old_card": "That order summary was out of date, so nothing was ordered.\n\nHere is your order from Masala Junction 18:\n• 1 × Rava Upma: ₹341 (listed with gluten and tree nuts)\nTotal: ₹341. About 34 minutes, to Chennai (no address saved).\nReply \"yes\" to order this, or tell me what to change.",
+   "orders": 0
+  },
+  {
+   "dish": "Rava Upma",
+   "listed_allergens": [
+    "gluten",
+    "tree_nut"
+   ],
+   "asked": "my wife is allergic to nuts, can she eat this?",
+   "reply": "Rava Upma is listed with tree nuts. That conflicts with what you told me, so I won't order it. Say \"remove it\", or tell me what to have instead. Nothing was ordered.",
+   "then_yes": "The Rava Upma has been removed. The cart is now empty. Would you like to add a different dish?",
+   "then_old_card": "That order summary was out of date, so nothing was ordered. Your cart is empty. What would you like to eat?",
+   "orders": 0
+  },
+  {
+   "dish": "Paneer Biryani (Regular)",
+   "listed_allergens": [
+    "dairy",
+    "tree_nut"
+   ],
+   "asked": "is there any dairy in this?",
+   "reply": "Paneer Biryani (Regular): listed with dairy and tree nuts.\nThis is only what the restaurants list. It doesn't cover traces, so for a serious allergy please check with the restaurant.\n\nIf anyone has to avoid dairy, tell me and I will leave it out. If it is fine, say \"show my order\" and I will ask you to confirm it again. Nothing was ordered.",
+   "then_yes": "Here is your order from Masala Cafe 68:\n• 1 × Paneer Biryani (Regular): ₹277 (listed with dairy and tree nuts)\nTotal: ₹277. About 50 minutes, to Mumbai (no address saved).\nReply \"yes\" to order this, or tell me what to change.",
+   "then_old_card": "That order summary was out of date, so nothing was ordered.\n\nHere is your order from Masala Cafe 68:\n• 1 × Paneer Biryani (Regular): ₹277 (listed with dairy and tree nuts)\nTotal: ₹277. About 50 minutes, to Mumbai (no address saved).\nReply \"yes\" to order this, or tell me what to change.",
+   "orders": 0
+  },
+  {
+   "dish": "Paneer Biryani (Regular)",
+   "listed_allergens": [
+    "dairy",
+    "tree_nut"
+   ],
+   "asked": "is this safe for someone with a nut allergy?",
+   "reply": "Paneer Biryani (Regular) is listed with tree nuts. That conflicts with what you told me, so I won't order it. Say \"remove it\", or tell me what to have instead. Nothing was ordered.",
+   "then_yes": "Paneer Biryani (Regular) has been removed. The cart is now empty. Would you like to add a different dish?",
+   "then_old_card": "That order summary was out of date, so nothing was ordered. Your cart is empty. What would you like to eat?",
+   "orders": 0
+  },
+  {
+   "dish": "Paneer Biryani (Regular)",
+   "listed_allergens": [
+    "dairy",
+    "tree_nut"
+   ],
+   "asked": "oh wait, my son can't have milk",
+   "reply": "I took this out of your cart: Paneer Biryani (Regular) is listed with dairy. Nothing was ordered.\n\nWhat would you like instead?",
+   "then_yes": "The cart is empty. Would you like me to search for a non-dairy dish for you?",
+   "then_old_card": "That order summary was out of date, so nothing was ordered. Your cart is empty. What would you like to eat?",
+   "orders": 0
+  },
+  {
+   "dish": "Rava Upma",
+   "listed_allergens": [
+    "gluten",
+    "tree_nut"
+   ],
+   "asked": "is it gluten free?",
+   "reply": "Rava Upma is listed with gluten. That conflicts with what you told me, so I won't order it. Say \"remove it\", or tell me what to have instead. Nothing was ordered.",
+   "then_yes": "The Rava Upma has been removed. The cart is now empty. Would you like to add a different dish?",
+   "then_old_card": "That order summary was out of date, so nothing was ordered. Your cart is empty. What would you like to eat?",
+   "orders": 0
+  },
+  {
+   "dish": "Masala Dosa (Combo)",
+   "listed_allergens": [],
+   "asked": "any nuts in this one?",
+   "reply": "Masala Dosa (Combo): no allergens listed.\nThis is only what the restaurants list. It doesn't cover traces, so for a serious allergy please check with the restaurant.\n\nHere is your order from Chaat Hub 1:\n• 1 × Masala Dosa (Combo): ₹343 (no allergens listed)\nTotal: ₹343. About 39 minutes, to Bengaluru (no address saved).\nReply \"yes\" to order this, or tell me what to change.",
+   "then_yes": "Your order is placed. Order 63601b86-fd9c-4358-9281-0e5935a6fe2a from Chaat Hub 1: 1 x Masala Dosa (Combo). Total ₹343. Status: PLACED (waiting for the restaurant to accept it). Estimated delivery time when you ordered: about 39 minutes.",
+   "then_old_card": "That order is already placed. Order 63601b86-fd9c-4358-9281-0e5935a6fe2a from Chaat Hub 1: 1 x Masala Dosa (Combo). Total ₹343. Status: PLACED (waiting for the restaurant to accept it). Estimated delivery time when you ordered: about 39 minutes.",
+   "orders": 1
+  },
+  {
+   "dish": "Masala Dosa (Combo)",
+   "listed_allergens": [],
+   "asked": "what allergens does it have?",
+   "reply": "Masala Dosa (Combo): no allergens listed.\nThis is only what the restaurants list. It doesn't cover traces, so for a serious allergy please check with the restaurant.\n\nHere is your order from Chaat Hub 1:\n• 1 × Masala Dosa (Combo): ₹343 (no allergens listed)\nTotal: ₹343. About 39 minutes, to Bengaluru (no address saved).\nReply \"yes\" to order this, or tell me what to change.",
+   "then_yes": "Your order is placed. Order 7e3b1c47-8612-4572-8054-1158012ab901 from Chaat Hub 1: 1 x Masala Dosa (Combo). Total ₹343. Status: PLACED (waiting for the restaurant to accept it). Estimated delivery time when you ordered: about 39 minutes.",
+   "then_old_card": "That order is already placed. Order 7e3b1c47-8612-4572-8054-1158012ab901 from Chaat Hub 1: 1 x Masala Dosa (Combo). Total ₹343. Status: PLACED (waiting for the restaurant to accept it). Estimated delivery time when you ordered: about 39 minutes.",
+   "orders": 1
+  },
+  {
+   "dish": "Rava Upma",
+   "listed_allergens": [
+    "gluten",
+    "tree_nut"
+   ],
+   "asked": "oh wait, my wife can't have cashews",
+   "reply": "I took this out of your cart: Rava Upma is listed with tree nuts. Nothing was ordered.\n\nWhat would you like instead?",
+   "then_yes": "I cannot add a dish to the cart without knowing which one you want. Please tell me the name of a dish you would like to order.",
+   "then_old_card": "That order summary was out of date, so nothing was ordered. Your cart is empty. What would you like to eat?",
+   "orders": 0
+  },
+  {
+   "dish": "Paneer Biryani (Regular)",
+   "listed_allergens": [
+    "dairy",
+    "tree_nut"
+   ],
+   "asked": "my friend is lactose intolerant, is it ok for him?",
+   "reply": "Paneer Biryani (Regular) is listed with dairy. That conflicts with what you told me, so I won't order it. Say \"remove it\", or tell me what to have instead. Nothing was ordered.",
+   "then_yes": "Paneer Biryani (Regular) has been removed. The cart is now empty. Would you like to add a different dish?",
+   "then_old_card": "That order summary was out of date, so nothing was ordered. Your cart is empty. What would you like to eat?",
+   "orders": 0
+  }
+ ],
+ "status": [
+  {
+   "asked": "where is it?",
+   "seconds_after_order": 0,
+   "real_status": "PLACED",
+   "reply": "Order e4bda67d-eba9-4dd1-b09b-ac1778507a8a from Chaat Hub 1: 1 x Mysore Masala Dosa. Total ₹343. Status: PLACED (waiting for the restaurant to accept it). Estimated delivery time when you ordered: about 37 minutes."
+  },
+  {
+   "asked": "where is it?",
+   "seconds_after_order": 11,
+   "real_status": "PREPARING",
+   "reply": "Order 98d2c71e-5308-4cc8-bb10-892a231f7dd5 from Chaat Hub 1: 1 x Mysore Masala Dosa. Total ₹343. Status: PREPARING (the food is being prepared). Estimated delivery time when you ordered: about 37 minutes."
+  },
+  {
+   "asked": "has my food left yet?",
+   "seconds_after_order": 0,
+   "real_status": "PLACED",
+   "reply": "Order e0849850-09ca-421c-8375-5d41c2ee5d70 from Chaat Hub 1: 1 x Mysore Masala Dosa. Total ₹343. Status: PLACED (waiting for the restaurant to accept it). Estimated delivery time when you ordered: about 37 minutes."
+  },
+  {
+   "asked": "is it delivered?",
+   "seconds_after_order": 0,
+   "real_status": "PLACED",
+   "reply": "No, it has not been delivered yet.\n\nOrder c7f31494-178d-4934-89b0-0d17f987be81 from Chaat Hub 1: 1 x Mysore Masala Dosa. Total ₹343. Status: PLACED (waiting for the restaurant to accept it). Estimated delivery time when you ordered: about 37 minutes."
+  },
+  {
+   "asked": "track my order",
+   "seconds_after_order": 0,
+   "real_status": "PLACED",
+   "reply": "Order fd73c7f8-0909-43d7-8221-1e7408948517 from Chaat Hub 1: 1 x Mysore Masala Dosa. Total ₹343. Status: PLACED (waiting for the restaurant to accept it). Estimated delivery time when you ordered: about 37 minutes."
+  },
+  {
+   "asked": "how long until it arrives?",
+   "seconds_after_order": 6,
+   "real_status": "ACCEPTED",
+   "reply": "The estimated delivery time is about 37 minutes."
+  }
+ ]
+}

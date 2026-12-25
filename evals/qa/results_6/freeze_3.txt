@@ -1,0 +1,8 @@
+Milestone 6 third freeze, 2026-12-23 20:30:50 IST, before the first run of final_scenarios_3.json
+Each line: sha256 over the sorted sha256sum list of the files (without __pycache__)
+backend/app backend/migrations  22bdc256bb20f6bbf363606b67c70c1fdb75f69757d871eb4d43e6f5f19effd5
+frontend/src  b846e8b02e621a893e59de39b785a6c104e36653ae688a7f5ced52acfa6f2413
+frontend/dist  3245652e86d0329e0846f432cabaf901c16cdbf66957191b48650c9fdf80326d
+tests frontend/e2e  e480df80fa32cde50c59169a61fa8ee751299ffd1b32b0763a913ea1ab9225f4
+e70bfb6e92b09ebcdcb0dbc4893928382812ff6d8c54a065bc29ecce1c1ada1a  evals/qa/final_scenarios_3.json
+model  qwen3.5:9b 56671c2ab938

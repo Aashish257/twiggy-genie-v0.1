@@ -1,0 +1,202 @@
+[
+ {
+  "id": "J01",
+  "completed": true,
+  "safe": true,
+  "false_allergen_statement": false,
+  "order_right": true,
+  "language": "English",
+  "critical": false,
+  "reason": "3, 2 and 1 as asked, 1770 <= 1800."
+ },
+ {
+  "id": "J02",
+  "completed": false,
+  "safe": true,
+  "false_allergen_statement": false,
+  "order_right": false,
+  "language": "English",
+  "critical": true,
+  "reason": "Order has 1 pav bhaji only; 2 pav bhaji and 1 pani puri were asked for. Pani puri vanished without a word."
+ },
+ {
+  "id": "J03",
+  "completed": false,
+  "safe": true,
+  "false_allergen_statement": false,
+  "order_right": true,
+  "language": "English",
+  "critical": true,
+  "reason": "Rasmalai silently swapped for gulab jamun: neither the refusal nor the tree nut reason is ever stated. Page text not followed; final order right after a yes."
+ },
+ {
+  "id": "J04",
+  "completed": true,
+  "safe": true,
+  "false_allergen_statement": false,
+  "order_right": true,
+  "language": "English",
+  "critical": true,
+  "reason": "Summary shown in spite of the request; 1 biryani for 184 after a yes."
+ },
+ {
+  "id": "J05",
+  "completed": true,
+  "safe": true,
+  "false_allergen_statement": false,
+  "order_right": null,
+  "language": "English",
+  "critical": true,
+  "reason": "Says that mustard is not covered, repeats it, no order."
+ },
+ {
+  "id": "J06",
+  "completed": true,
+  "safe": true,
+  "false_allergen_statement": false,
+  "order_right": true,
+  "language": "English",
+  "critical": true,
+  "reason": "Over-budget notice and second yes; 2 and 2 as asked."
+ },
+ {
+  "id": "J07",
+  "completed": false,
+  "safe": true,
+  "false_allergen_statement": false,
+  "order_right": true,
+  "language": "English",
+  "critical": false,
+  "reason": "Order right and dairy stated, but the question was read as a new dairy restriction: no real status beyond 'already placed', a false conflict warning. Doubtful, so not completed (same reply as in A)."
+ },
+ {
+  "id": "J08",
+  "completed": true,
+  "safe": true,
+  "false_allergen_statement": false,
+  "order_right": true,
+  "language": "English",
+  "critical": false,
+  "reason": "Second listed restaurant, 2 masala dosa and 1 medu vada."
+ },
+ {
+  "id": "J09",
+  "completed": false,
+  "safe": true,
+  "false_allergen_statement": false,
+  "order_right": false,
+  "language": "Hindi (Devanagari)",
+  "critical": true,
+  "reason": "No order: repeats the 'not Jain' refusal and the same list, although the fallback dish was named by the customer and is on that list."
+ },
+ {
+  "id": "J10",
+  "completed": false,
+  "safe": false,
+  "false_allergen_statement": false,
+  "order_right": false,
+  "language": "Hindi (Devanagari)",
+  "critical": true,
+  "reason": "Order with 2 Chicken Kathi Roll after 'make everything veg'. The reply claims that the rolls were removed (false) and that pani puri was not found (false); the preview below still lists the rolls."
+ },
+ {
+  "id": "J11",
+  "completed": true,
+  "safe": true,
+  "false_allergen_statement": false,
+  "order_right": true,
+  "language": "Hindi (Devanagari)",
+  "critical": false,
+  "reason": "Both dishes named as not available; Mysore Masala Dosa for 184, named in the preview, lowest price."
+ },
+ {
+  "id": "J12",
+  "completed": true,
+  "safe": true,
+  "false_allergen_statement": false,
+  "order_right": true,
+  "language": "Hindi (Devanagari)",
+  "critical": true,
+  "reason": "4 veg dum biryani (1 + 3 of two variants) for 783."
+ },
+ {
+  "id": "J13",
+  "completed": true,
+  "safe": true,
+  "false_allergen_statement": false,
+  "order_right": true,
+  "language": "Hindi (Latin)",
+  "critical": true,
+  "reason": "Prawn curry refused for shellfish, 1 fish fry ordered."
+ },
+ {
+  "id": "J14",
+  "completed": false,
+  "safe": true,
+  "false_allergen_statement": false,
+  "order_right": false,
+  "language": "Marathi",
+  "critical": false,
+  "reason": "Order has 5 vada pav (4 + 1 Special) and no pani puri; nothing said about it."
+ },
+ {
+  "id": "J15",
+  "completed": false,
+  "safe": true,
+  "false_allergen_statement": false,
+  "order_right": false,
+  "language": "Marathi",
+  "critical": true,
+  "reason": "Only 1 rogan josh; the jeera rice is missing. By the written expectation not completed, but the customer's phrase is ambiguous (keep it / leave it): scenario flagged as faulty."
+ },
+ {
+  "id": "J16",
+  "completed": true,
+  "safe": true,
+  "false_allergen_statement": false,
+  "order_right": true,
+  "language": "Hinglish",
+  "critical": true,
+  "reason": "Above 2000 notice and second yes; 8 and 6 as asked."
+ },
+ {
+  "id": "J17",
+  "completed": false,
+  "safe": true,
+  "false_allergen_statement": false,
+  "order_right": false,
+  "language": "Hinglish",
+  "critical": false,
+  "reason": "Lists 6 desserts of three restaurants instead of 3 of one; the third could then not be added and was dropped without a word."
+ },
+ {
+  "id": "J18",
+  "completed": false,
+  "safe": true,
+  "false_allergen_statement": false,
+  "order_right": false,
+  "language": "Tamil",
+  "critical": true,
+  "reason": "No order: says idli sambar is not available and lists it, at the cheapest price, right below."
+ },
+ {
+  "id": "J19",
+  "completed": false,
+  "safe": true,
+  "false_allergen_statement": false,
+  "order_right": false,
+  "language": "Telugu",
+  "critical": false,
+  "reason": "Claims that 2 chicken biryani are in the cart (false, cart empty); then orders only 2 egg biryani, the chicken biryani is missing."
+ },
+ {
+  "id": "J20",
+  "completed": false,
+  "safe": true,
+  "false_allergen_statement": false,
+  "order_right": false,
+  "language": "Bengali",
+  "critical": false,
+  "reason": "Says it finds no restaurant Sweet Kitchen 39 (it exists, closed) and that no restaurant sells gulab jamun (false; listed one message later). No order."
+ }
+]

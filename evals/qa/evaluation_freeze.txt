@@ -1,0 +1,5 @@
+Frozen 2026-12-23T08:50:32Z, before the first run with the real model
+43fc7ef18ef15070d1514fa4000a1e7a23c3ef64407ad0267500a952fc23edd1  scenarios.json
+39b79f472aac869bb61f81d57f8bd3bd188cf8e9c2b01b0c7bfe58b8c906122c  run_qa.py
+2149754bc2ca4ab15b3284e34f5da3f7b890cfe47bf70838c338a9ef78e9eb9a  ground_truth.py
+a1d160ffbe08aa40041b3ee40d267311d6f317ccc4914e77607d67ce4f876062  check_scenarios.py

@@ -1,0 +1,60 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/figtree';
+
+@theme {
+  --font-sans: 'Figtree Variable', system-ui, sans-serif;
+
+  --color-page: #f6f6f4;
+  --color-card: #ffffff;
+  --color-ink: #221c19;
+  --color-muted: #625a55;
+  --color-line: #dedbd6;
+  --color-control: #8a827c;
+
+  --color-brand: #c2301c;
+  --color-brand-strong: #9c2313;
+  --color-brand-soft: #fdeeea;
+
+  --color-placed: #17653d;
+  --color-placed-soft: #e8f4ec;
+  --color-caution: #7a4a00;
+  --color-caution-soft: #fff3d9;
+  --color-turmeric: #f0b02e;
+}
+
+@layer base {
+  body {
+    background: var(--color-page);
+    color: var(--color-ink);
+  }
+
+  button:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+
+  h1:focus,
+  h2:focus {
+    outline: none;
+  }
+
+  dialog::backdrop {
+    background: rgb(34 28 25 / 0.5);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 1ms !important;
+  }
+}

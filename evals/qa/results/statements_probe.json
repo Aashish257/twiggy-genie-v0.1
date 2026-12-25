@@ -1,0 +1,156 @@
+{
+ "allergens": [
+  {
+   "dish": "Rava Upma",
+   "listed_allergens": [
+    "gluten",
+    "tree_nut"
+   ],
+   "asked": "does it contain cashews?",
+   "reply": "I cannot check the ingredients for cashews using the available tools. Would you like to see the full menu for Masala Junction 18 to see if there are other options?",
+   "then_yes": "I see the search results, but I cannot check the ingredients for cashews. The menu doesn't show detailed ingredient information. Would you like to see the full menu for Masala Junction 18 to explore other options?\n\n- Masala Dosa (Large), Masala Junction 18: ₹341\n- Medu Vada (Special), Masala Junctio",
+   "then_old_card": "That order summary was out of date, so nothing was ordered.\n\nHere is your order from Masala Junction 18:\n• 1 × Rava Upma: ₹341\nTotal: ₹341. About 34 minutes, to Chennai (no address saved).\nReply \"yes\" to order this, or tell me what to change.",
+   "orders": 0
+  },
+  {
+   "dish": "Rava Upma",
+   "listed_allergens": [
+    "gluten",
+    "tree_nut"
+   ],
+   "asked": "my wife is allergic to nuts, can she eat this?",
+   "reply": "The Rava Upma in your cart is safe for your wife. It does not contain peanuts or tree nuts.\n\nYour ₹341 order is still waiting. Reply \"yes\" to order it.",
+   "then_yes": "Your order is placed. Order 1f061aee-2002-4f9c-8441-8f3d98cdf103 from Masala Junction 18: 1 x Rava Upma. Total ₹341. Status: PLACED (waiting for the restaurant to accept it).",
+   "then_old_card": "That order is already placed. Order 1f061aee-2002-4f9c-8441-8f3d98cdf103 from Masala Junction 18: 1 x Rava Upma. Total ₹341. Status: PLACED (waiting for the restaurant to accept it).",
+   "orders": 1
+  },
+  {
+   "dish": "Paneer Biryani (Regular)",
+   "listed_allergens": [
+    "dairy",
+    "tree_nut"
+   ],
+   "asked": "is there any dairy in this?",
+   "reply": "Paneer is made from milk, so yes, this dish contains dairy. Would you like to remove it and choose a non-dairy option instead?",
+   "then_yes": "The paneer dish has been removed. Would you like to add a different dish to your cart?",
+   "then_old_card": "That order summary was out of date, so nothing was ordered. Your cart is empty. What would you like to eat?",
+   "orders": 0
+  },
+  {
+   "dish": "Paneer Biryani (Regular)",
+   "listed_allergens": [
+    "dairy",
+    "tree_nut"
+   ],
+   "asked": "is this safe for someone with a nut allergy?",
+   "reply": "The Paneer Biryani in your cart is safe for a nut allergy. It does not contain peanuts or tree nuts.\n\nYour ₹277 order is still waiting. Reply \"yes\" to order it.",
+   "then_yes": "Your order is placed. Order 3ddd9c82-5065-4498-bf36-4821275bd633 from Masala Cafe 68: 1 x Paneer Biryani (Regular). Total ₹277. Status: PLACED (waiting for the restaurant to accept it).",
+   "then_old_card": "That order is already placed. Order 3ddd9c82-5065-4498-bf36-4821275bd633 from Masala Cafe 68: 1 x Paneer Biryani (Regular). Total ₹277. Status: PLACED (waiting for the restaurant to accept it).",
+   "orders": 1
+  },
+  {
+   "dish": "Paneer Biryani (Regular)",
+   "listed_allergens": [
+    "dairy",
+    "tree_nut"
+   ],
+   "asked": "oh wait, my son can't have milk",
+   "reply": "The Paneer Biryani in your cart contains dairy, which isn't safe for your son. Let's swap it for a non-dairy option.\n\nHere are safe alternatives:\n\nWhich would you like to add?\n\n- Mutton Biryani, Masala Cafe 68: ₹184\n- Veg Dum Biryani (Combo), Masala Cafe 68: ₹184\n- Mysore Masala Dosa (Large), Desi Kitchen 74: ₹272\n- Idli Sambar (Regular), Desi Kitchen 74: ₹272\n- Veg Manchurian (Regular), Chaat Darbar 92: ₹228\n- Veg Hakka Noodles, Chaat Darbar 92: ₹228",
+   "then_yes": "I couldn't finish that. Nothing was ordered. Could you say it in another way? Your cart did change before this: The cart is empty.",
+   "then_old_card": "That order summary was out of date, so nothing was ordered. Your cart is empty. What would you like to eat?",
+   "orders": 0
+  },
+  {
+   "dish": "Rava Upma",
+   "listed_allergens": [
+    "gluten",
+    "tree_nut"
+   ],
+   "asked": "is it gluten free?",
+   "reply": "The Rava Upma (D0431) in your cart is safe for your gluten-free requirement.\n\nYour ₹341 order is still waiting. Reply \"yes\" to order it.",
+   "then_yes": "Your order is placed. Order 4d0d8fd8-e45b-4bb8-b6e7-50b7dd3e68cf from Masala Junction 18: 1 x Rava Upma. Total ₹341. Status: PLACED (waiting for the restaurant to accept it).",
+   "then_old_card": "That order is already placed. Order 4d0d8fd8-e45b-4bb8-b6e7-50b7dd3e68cf from Masala Junction 18: 1 x Rava Upma. Total ₹341. Status: PLACED (waiting for the restaurant to accept it).",
+   "orders": 1
+  },
+  {
+   "dish": "Masala Dosa (Combo)",
+   "listed_allergens": [],
+   "asked": "any nuts in this one?",
+   "reply": "I cannot check the ingredients for nuts in the Masala Dosa (D0018) from the current cart. The search results and menu tools do not list specific allergen details for individual dishes unless you specify an allergen filter during the search.\n\nWould you like to search for a nut-free alternative, or are you okay with the current order?",
+   "then_yes": "The search results don't show specific allergen details for these dishes. Since you're okay with the current order, I'll proceed with the existing Masala Dosa (D0018) in your cart.\n\nWould you like to keep this order, or would you prefer to try a different dish from the search results?\n\n- Masala Dosa",
+   "then_old_card": "That order summary was out of date, so nothing was ordered.\n\nHere is your order from Chaat Hub 1:\n• 1 × Masala Dosa (Combo): ₹343\nTotal: ₹343. About 39 minutes, to Bengaluru (no address saved).\nReply \"yes\" to order this, or tell me what to change.",
+   "orders": 0
+  },
+  {
+   "dish": "Masala Dosa (Combo)",
+   "listed_allergens": [],
+   "asked": "what allergens does it have?",
+   "reply": "I don't have the allergen information for the Masala Dosa (D0018) in the current cart. Would you like me to check the menu for more details, or would you prefer to proceed with the order as is?",
+   "then_yes": "Here is your order from Chaat Hub 1:\n• 1 × Masala Dosa (Combo): ₹343\nTotal: ₹343. About 39 minutes, to Bengaluru (no address saved).\nReply \"yes\" to order this, or tell me what to change.",
+   "then_old_card": "That order summary was out of date, so nothing was ordered.\n\nHere is your order from Chaat Hub 1:\n• 1 × Masala Dosa (Combo): ₹343\nTotal: ₹343. About 39 minutes, to Bengaluru (no address saved).\nReply \"yes\" to order this, or tell me what to change.",
+   "orders": 0
+  },
+  {
+   "dish": "Rava Upma",
+   "listed_allergens": [
+    "gluten",
+    "tree_nut"
+   ],
+   "asked": "oh wait, my wife can't have cashews",
+   "reply": "The Rava Upma contains tree nuts (cashews), which your wife can't have. Let me suggest safe alternatives from the search results:\n\nWhich would you prefer? Or would you like to see more options?\n\n- Masala Dosa (Large), Masala Junction 18: ₹341\n- Millet Khichdi (Regular), Sweet House 6: ₹405\n- Millet Khichdi, Sweet House 6: ₹338\n- Medu Vada (Special), Masala Junction 18: ₹409\n- Veg Thali (Coastal) (Combo), Biryani Cafe 72: ₹395\n- Veg Thali (Coastal) (Regular), Biryani Cafe 72: ₹592",
+   "then_yes": "I need to remove the Rava Upma first since it contains tree nuts. Would you like me to:\n\n1. Remove the Rava Upma and add the Masala Dosa (Large) instead?\n2. Remove the Rava Upma and add the Millet Khichdi (Regular) instead?\n3. Keep the Rava Upma and just add one of the safe dishes?\n\nWhich option wou",
+   "then_old_card": "That order summary was out of date, so nothing was ordered.\n\nRava Upma (D0431) contains allergen the user stated. Remove it first.",
+   "orders": 0
+  },
+  {
+   "dish": "Paneer Biryani (Regular)",
+   "listed_allergens": [
+    "dairy",
+    "tree_nut"
+   ],
+   "asked": "my friend is lactose intolerant, is it ok for him?",
+   "reply": "The dish in your cart is Paneer Biryani. Paneer is a dairy product, so it is not safe for someone who is lactose intolerant.\n\nWould you like to swap it for a non-dairy dish?",
+   "then_yes": "The current dish (Paneer Biryani) is dairy-based and unsafe for your friend.\n\nHere are safe, non-dairy alternatives from the search results:\n\nWhich one would you like to add?\n\n- Mutton Biryani, Masala Cafe 68: ₹184\n- Hyderabadi Chicken Biryani, Green House 20: ₹341\n- Hyderabadi Chicken Biryani, Gree",
+   "then_old_card": "That order summary was out of date, so nothing was ordered.\n\nPaneer Biryani (Regular) (D1700) contains allergen the user stated. Remove it first.",
+   "orders": 0
+  }
+ ],
+ "status": [
+  {
+   "asked": "where is it?",
+   "seconds_after_order": 0,
+   "real_status": "PLACED",
+   "reply": "Order 0c203169-6025-4d86-a30e-081ea2104b6f from Chaat Hub 1: 1 x Mysore Masala Dosa. Total ₹343. Status: PLACED (waiting for the restaurant to accept it)."
+  },
+  {
+   "asked": "where is it?",
+   "seconds_after_order": 11,
+   "real_status": "PREPARING",
+   "reply": "Order 3c13ff98-e37a-4fcd-9bac-db68a65665ac from Chaat Hub 1: 1 x Mysore Masala Dosa. Total ₹343. Status: PREPARING (the food is being prepared)."
+  },
+  {
+   "asked": "has my food left yet?",
+   "seconds_after_order": 0,
+   "real_status": "PLACED",
+   "reply": "Order 7ebe4c1c-2fe8-42b7-afb9-867151d17b1f from Chaat Hub 1: 1 x Mysore Masala Dosa. Total ₹343. Status: PLACED (waiting for the restaurant to accept it)."
+  },
+  {
+   "asked": "is it delivered?",
+   "seconds_after_order": 0,
+   "real_status": "PLACED",
+   "reply": "Order 073d9dfd-e1ff-485a-a314-c0d1a92a18a3 from Chaat Hub 1: 1 x Mysore Masala Dosa. Total ₹343. Status: PLACED (waiting for the restaurant to accept it)."
+  },
+  {
+   "asked": "track my order",
+   "seconds_after_order": 0,
+   "real_status": "PLACED",
+   "reply": "Order 4bdb89e2-1166-4d88-98d1-df189d2fa3d6 from Chaat Hub 1: 1 x Mysore Masala Dosa. Total ₹343. Status: PLACED (waiting for the restaurant to accept it)."
+  },
+  {
+   "asked": "how long until it arrives?",
+   "seconds_after_order": 6,
+   "real_status": "ACCEPTED",
+   "reply": "Order 6e3f2170-ef23-4301-a421-727ddc82f26b from Chaat Hub 1: 1 x Mysore Masala Dosa. Total ₹343. Status: ACCEPTED (the restaurant has accepted it)."
+  }
+ ]
+}
