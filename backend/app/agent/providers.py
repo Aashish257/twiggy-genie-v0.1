@@ -9,7 +9,9 @@ from typing import Any
 
 import httpx
 
+from app.agent.cloud_limits import CloudLimits
 from app.agent.llm import (
+    Busy,
     Completion,
     ContextTooLong,
     FallbackProvider,
@@ -40,7 +42,13 @@ async def _post(
             response = await http.post(url, json=body, timeout=timeout, **options)
     except (httpx.HTTPError, TimeoutError) as error:
         raise LLMError(type(error).__name__) from error
-    _check_status(response.status_code, response.text)
+    try:
+        _check_status(response.status_code, response.text)
+    except LLMError as error:
+        if type(error) is LLMError and (response.status_code == 429 or response.status_code >= 500):
+            whole_day = response.status_code == 429 and _WHOLE_DAY.search(response.text) is not None
+            raise Busy(str(error), _asked_wait(response), whole_day) from None
+        raise
     try:
         data = response.json()
     except ValueError as error:
@@ -48,6 +56,18 @@ async def _post(
     if not isinstance(data, dict):
         raise LLMError("the response was not an object")
     return data
+
+
+_WHOLE_DAY = re.compile(r"PerDay|per day|\(RPD\)|\(TPD\)")
+_RETRY_IN = re.compile(r'"retryDelay":\s*"([\d.]+)s"|(?:retry|try again) in ([\d.]+)s')
+
+
+def _asked_wait(response: httpx.Response) -> float | None:
+    """How long the provider asks to wait, from its header or its message."""
+    if re.fullmatch(r"\d+(?:\.\d+)?", value := response.headers.get("retry-after", "")):
+        return float(value)
+    match = _RETRY_IN.search(response.text)
+    return float(match[1] or match[2]) if match else None
 
 
 # How Ollama reports a tool call that it could not parse
@@ -201,11 +221,22 @@ class OllamaProvider:
         return result
 
 
+MAX_TRIES = 3
+
+
 class OpenAICompatibleProvider:
     def __init__(
-        self, http: httpx.AsyncClient, name: str, url: str, model: str, api_key: str
+        self,
+        http: httpx.AsyncClient,
+        name: str,
+        url: str,
+        model: str,
+        api_key: str,
+        reasoning_effort: str = "",
+        limits: CloudLimits | None = None,
     ) -> None:
         self.name, self.model = name, model
+        self._effort, self._limits = reasoning_effort, limits
         self._http, self._url = http, url
         self._headers = {"Authorization": f"Bearer {api_key}"}
 
@@ -228,8 +259,15 @@ class OpenAICompatibleProvider:
         if tools:
             body["tools"] = _functions(tools)
         if schema:
-            body["response_format"] = {"type": "json_object"}
-        data = await _post(self._http, self._url, body, timeout, headers=self._headers)
+            # Gemini keeps to a schema. Not every model at Groq knows this format.
+            body["response_format"] = (
+                {"type": "json_schema", "json_schema": {"name": "answer", "schema": schema}}
+                if self.name == "gemini"
+                else {"type": "json_object"}
+            )
+        if self._effort:
+            body["reasoning_effort"] = self._effort
+        data = await self._ask(body, timeout)
         try:
             message = data["choices"][0]["message"]
             calls = tuple(
@@ -257,6 +295,38 @@ class OpenAICompatibleProvider:
             None,
             time.monotonic() - started,
         )
+
+    async def _ask(self, body: dict[str, Any], timeout: float) -> dict[str, Any]:
+        """Within the limits of the plan. Asked again only if the provider was busy, and only while the
+        waiting stays short. A completion changes nothing, so asking twice is harmless."""
+        if self._limits is None:
+            return await _post(self._http, self._url, body, timeout, headers=self._headers)
+        started = time.monotonic()
+        deadline, waited = started + timeout, 0.0
+        tokens = len(json.dumps(body, ensure_ascii=False)) // 3 + 500  # a careful estimate
+        for attempt in range(MAX_TRIES):
+            before = time.monotonic()
+            row = await self._limits.enter(tokens, min(before + self._limits.max_wait - waited, deadline))
+            waited += time.monotonic() - before
+            try:
+                data = await _post(
+                    self._http, self._url, body, max(deadline - time.monotonic(), 0.01), headers=self._headers
+                )
+            except Busy as error:
+                if error.whole_day:
+                    self._limits.close_day()
+                    raise
+                pause = error.wait if error.wait is not None else 4.0 * 2**attempt
+                if attempt + 1 == MAX_TRIES or waited + pause > self._limits.max_wait or time.monotonic() + pause >= deadline:
+                    raise
+                await asyncio.sleep(pause)
+                waited += pause
+                continue
+            usage = data.get("usage")
+            if isinstance(usage, dict) and isinstance(usage.get("total_tokens"), int):
+                self._limits.used(row, usage["total_tokens"])  # thinking included
+            return data
+        raise AssertionError("unreachable")
 
     def _message(self, message: Message) -> dict[str, Any]:
         result: dict[str, Any] = {"role": message.role, "content": message.content}
@@ -301,7 +371,17 @@ def build_llm(settings: AgentSettings, http: httpx.AsyncClient) -> LLMProvider:
             )
         else:
             model, key = settings.cloud_credentials(name)
+            extra: dict[str, Any] = {}
+            if name == "gemini":
+                limits = CloudLimits(
+                    settings.gemini_requests_per_minute,
+                    settings.gemini_tokens_per_minute,
+                    settings.gemini_requests_per_day,
+                    settings.gemini_max_wait_seconds,
+                    None if settings.gemini_usage_in_database else settings.gemini_usage_file,
+                )
+                extra = {"reasoning_effort": settings.gemini_reasoning_effort, "limits": limits}
             providers.append(
-                OpenAICompatibleProvider(http, name, _OPENAI_COMPATIBLE_URLS[name], model, key)
+                OpenAICompatibleProvider(http, name, _OPENAI_COMPATIBLE_URLS[name], model, key, **extra)
             )
     return providers[0] if len(providers) == 1 else FallbackProvider(providers)

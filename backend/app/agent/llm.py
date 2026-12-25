@@ -21,6 +21,14 @@ class MalformedAnswer(LLMError):
     """The model wrote a tool call that could not be read, so no tool was run."""
 
 
+class Busy(LLMError):
+    """The provider is overloaded or its limit is reached (HTTP 429 or 5xx)."""
+
+    def __init__(self, message: str, wait: float | None, whole_day: bool) -> None:
+        super().__init__(message)
+        self.wait, self.whole_day = wait, whole_day  # wait: the seconds that the provider asks for
+
+
 @dataclass(frozen=True)
 class ToolCall:
     id: str
@@ -79,7 +87,8 @@ class LLMProvider(Protocol):
 
 
 class FallbackProvider:
-    """Tries each provider in turn, within one shared time limit."""
+    """Tries each provider in turn, within one shared time limit. Only questions to a model are asked
+    again. The tools, and so orders, are never run by a provider."""
 
     def __init__(self, providers: Sequence[LLMProvider]) -> None:
         self._providers = providers
@@ -95,10 +104,12 @@ class FallbackProvider:
     ) -> Completion:
         deadline = time.monotonic() + timeout
         error = LLMError("no time left")
-        for provider in self._providers:
+        for index, provider in enumerate(self._providers):
             remaining = deadline - time.monotonic()
             if remaining <= 0:
                 break
+            if index + 1 < len(self._providers):
+                remaining /= 2  # One that hangs must leave time for the next.
             try:
                 return await provider.complete(messages, tools, remaining, on_text, schema)
             except ContextTooLong:

@@ -14,12 +14,13 @@ from app.agent import names
 from app.agent.genie import ApplyRules, Emit, Genie, RecentOrders
 from app.auth import rate_limit
 from app.auth.dependencies import BearerToken, CurrentUser
+from app.config import get_agent_settings
 from app.db import DbSession, new_session
 from app.schemas.chat import ChatMessage, ChatReply, ChatState
 from app.schemas.memory import MemoryOut
 from app.schemas.order import OrderPageRequest
 from app.schemas.user import ProfileOut
-from app.services import memory, orders, safety, users
+from app.services import memory, orders, safety, usage, users
 from app.services.errors import Refused
 from app.services.safety import SafetyCheck
 
@@ -63,6 +64,15 @@ def _start(
             status.HTTP_429_TOO_MANY_REQUESTS,
             "You are sending messages very quickly. Please wait a moment.",
             {"Retry-After": "10"},
+        )
+    settings = get_agent_settings()
+    # A confirmation needs no model, so it always goes through.
+    limited = settings.cloud_providers and settings.chat_messages_per_day and not body.confirms
+    if limited and not chat.busy and not usage.take(f"chat {user_id}", settings.chat_messages_per_day):
+        raise HTTPException(
+            status.HTTP_429_TOO_MANY_REQUESTS,
+            "You have used all your messages to Genie for today. You can write again after "
+            f"{usage.next_day_in_india()} Indian time. Your cart and orders are still here.",
         )
     if chat.busy:
         # Not queued: a "yes" sent early would agree to an order nobody has seen yet.
@@ -174,12 +184,19 @@ async def stream_message(
     )
 
 
+_COMPANIES = {"gemini": "Google Gemini", "groq": "Groq"}
+
+
 @router.get("")
 async def read_conversation(request: Request, user: CurrentUser) -> ChatState:
     """The chat so far. After a lost connection, this tells whether a message was answered."""
     chat = request.state.conversations.get(user.id)
     return ChatState.model_validate(
-        {"running": chat.running, "exchanges": chat.log}, from_attributes=True
+        {
+            "running": chat.running,
+            "exchanges": chat.log,
+            "cloud": [_COMPANIES[name] for name in get_agent_settings().cloud_providers],
+        }, from_attributes=True
     )
 
 

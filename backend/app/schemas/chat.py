@@ -106,3 +106,4 @@ class ExchangeOut(BaseModel):
 class ChatState(BaseModel):
     running: str | None = Field(description="The request that is still being answered")
     exchanges: list[ExchangeOut]
+    cloud: list[str] = Field([], description="The companies that receive the messages, if any")
