@@ -53,6 +53,7 @@ export function useChat({ onChanged, loadOrders }: Options) {
   const [exchanges, setExchanges] = useState<Exchange[] | null>(null)
   const [current, setCurrent] = useState<Current | null>(null)
   const [loadFailed, setLoadFailed] = useState(false)
+  const [cloud, setCloud] = useState<string[]>([])
   /** An order that was found after its confirmation got no answer */
   const [foundOrder, setFoundOrder] = useState<Order | null>(null)
   const busy = useRef(false)
@@ -190,6 +191,7 @@ export function useChat({ onChanged, loadOrders }: Options) {
     try {
       const state = await request<ChatState>('GET', '/chat')
       setExchanges(state.exchanges)
+      setCloud(state.cloud ?? [])
       const running = state.running
       if (running) {
         // The page was reloaded during an answer.
@@ -230,6 +232,7 @@ export function useChat({ onChanged, loadOrders }: Options) {
     current,
     waiting,
     loadFailed,
+    cloud,
     foundOrder,
     load,
     send,

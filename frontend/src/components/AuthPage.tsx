@@ -4,7 +4,7 @@ import { checkProfile, NEW_PROFILE, toProfile } from '../profile.ts'
 import { NO_CONNECTION } from '../words.ts'
 import { Logo } from './icons.tsx'
 import { Field, ProfileFields } from './ProfileFields.tsx'
-import { Button, Notice } from './ui.tsx'
+import { Button, DemoNotice, Notice } from './ui.tsx'
 
 interface Props {
   /** The session ran out while the user was signed in. */
@@ -80,6 +80,7 @@ export function AuthPage({ expired, onSignedIn }: Props) {
           ? 'Genie only suggests dishes that fit this. You can change it later.'
           : 'It finds dishes that fit your diet and budget, and orders only when you say yes.'}
       </p>
+      <DemoNotice className="mt-4 rounded-lg bg-caution-soft p-3" />
       <form
         ref={form}
         noValidate
@@ -90,7 +91,12 @@ export function AuthPage({ expired, onSignedIn }: Props) {
           <Notice>Your session ended. Sign in again to continue. Your cart is saved.</Notice>
         )}
         {problem && <Notice>{problem}</Notice>}
-        <Field id="email" label="Email" error={errors.email}>
+        <Field
+          id="email"
+          label="Email"
+          hint={joining ? 'Make one up, like name@example.com. You must be 18 or older.' : undefined}
+          error={errors.email}
+        >
           {(props) => (
             <input
               {...props}

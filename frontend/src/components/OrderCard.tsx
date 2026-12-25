@@ -5,7 +5,7 @@ import { clock, dayAndTime, ORDER_HEADLINES, ORDER_STAGES, rupees } from '../wor
 import { CheckIcon } from './icons.tsx'
 import { Button, Notice, QuestionDialog } from './ui.tsx'
 
-/** A real order, with the status that the backend reports */
+/** A placed order, with the status that the backend reports */
 export function OrderCard({ order: given, actions }: { order: Order; actions: OrderActions }) {
   const [asking, setAsking] = useState(false)
   const [cancelling, setCancelling] = useState(false)
@@ -50,6 +50,7 @@ export function OrderCard({ order: given, actions }: { order: Order; actions: Or
             <span className="tabular-nums">{rupees(order.total)}</span>
           </li>
         </ul>
+        <p className="mt-2 text-sm text-muted">Simulated order. No food is delivered and nothing is paid.</p>
         <p className="mt-2 text-sm break-words text-muted">
           {cancelled ? 'Was going to' : 'Delivery to'}{' '}
           {[order.delivery_address, order.delivery_city].filter(Boolean).join(', ')}

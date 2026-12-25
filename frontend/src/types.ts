@@ -98,6 +98,8 @@ export interface ChatReply {
 export interface ChatState {
   running: string | null
   exchanges: { request_id: string; message: string; reply: ChatReply }[]
+  /** The companies that receive the messages. Empty if the model runs on our own computer. */
+  cloud?: string[]
 }
 
 export interface ChatRequest {

@@ -75,7 +75,7 @@ export function PreviewCard({ preview, reply, current, cart, profile, chat }: Pr
             </tr>
           </tfoot>
         </table>
-        <p className="text-sm text-muted">No other charges are added. {ALLERGEN_NOTE}</p>
+        <p className="text-sm text-muted">Simulated order, nothing is paid. No other charges are added. {ALLERGEN_NOTE}</p>
         {stated.length > 0 && <p className="mt-1 text-sm">For this order: {stated.join(', ')}</p>}
         <ul className="mt-2 space-y-1 sm:mt-3 sm:space-y-1.5">
           <li className="flex gap-2">

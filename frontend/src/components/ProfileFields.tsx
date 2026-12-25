@@ -122,7 +122,7 @@ export function ProfileFields({ draft, errors, onChange }: Props) {
           </select>
         )}
       </Field>
-      <Field id="address" label="Delivery address (optional)" error={errors.address}>
+      <Field id="address" label="Delivery address (optional, made up)" error={errors.address}>
         {(props) => (
           <input
             {...props}

@@ -10,7 +10,7 @@ import { ChatPanel } from './ChatPanel.tsx'
 import { BagIcon, ChatIcon, Logo, ReceiptIcon, UserIcon } from './icons.tsx'
 import { OrdersPage } from './OrdersPage.tsx'
 import { ProfilePage } from './ProfilePage.tsx'
-import { Button, QuestionDialog } from './ui.tsx'
+import { Button, DemoNotice, QuestionDialog } from './ui.tsx'
 
 const PAGES = [
   { path: '', label: 'Chat', title: 'Chat', Icon: ChatIcon },
@@ -119,6 +119,7 @@ export function Home({ profile, onProfile, onSignOut }: Props) {
           )}
         </nav>
       </header>
+      <DemoNotice className="shrink-0 border-b border-line bg-caution-soft px-4 py-1.5 [@media(max-height:28rem)]:hidden" />
 
       <div className="flex min-h-0 grow">
         <main className="flex min-h-0 min-w-0 grow flex-col">

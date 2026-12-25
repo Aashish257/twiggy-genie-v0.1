@@ -107,7 +107,7 @@ export function ChatPanel({ visible, chat, cart, orders, profile, usual }: Panel
           {cart.error && <Notice>{cart.error}</Notice>}
         </div>
       </div>
-      <Composer waiting={waiting} ready={exchanges !== null} onSend={send} />
+      <Composer cloud={chat.cloud} waiting={waiting} ready={exchanges !== null} onSend={send} />
     </div>
   )
 }
@@ -324,10 +324,11 @@ function Unanswered({ current, chat }: { current: Current; chat: Chat }) {
 interface ComposerProps {
   waiting: boolean
   ready: boolean
+  cloud: string[]
   onSend: (message: string) => void
 }
 
-function Composer({ waiting, ready, onSend }: ComposerProps) {
+function Composer({ waiting, ready, cloud, onSend }: ComposerProps) {
   const [text, setText] = useState('')
   const input = useRef<HTMLTextAreaElement>(null)
   const blocked = waiting || !ready
@@ -373,6 +374,11 @@ function Composer({ waiting, ready, onSend }: ComposerProps) {
           <SendIcon />
         </Button>
       </div>
+      {cloud.length > 0 && (
+        <p className="mx-auto mt-2 max-w-3xl px-4 text-sm text-muted">
+          Demo: {cloud.join(' and ')} reads your messages. Google may keep them and people may read them. Use made-up details only.
+        </p>
+      )}
       <p role="status" className="sr-only">
         {waiting ? 'Genie is answering' : ''}
       </p>
