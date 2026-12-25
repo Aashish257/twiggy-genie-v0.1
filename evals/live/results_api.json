@@ -1,0 +1,226 @@
+{
+ "site": "https://twiggy-genie-8qkf.onrender.com",
+ "at": "2026-12-25T12:44:18+00:00",
+ "passed": 36,
+ "checks": 36,
+ "results": [
+  {
+   "area": "backend",
+   "check": "live and healthy",
+   "passed": true
+  },
+  {
+   "area": "database",
+   "check": "120 restaurants and 3,000 dishes match the official files",
+   "passed": true,
+   "restaurants": 120,
+   "dishes": 3000,
+   "wrong": []
+  },
+  {
+   "area": "database",
+   "check": "no restaurant beyond the dataset",
+   "passed": true
+  },
+  {
+   "area": "catalog",
+   "check": "filter by cuisine",
+   "passed": true,
+   "dishes_checked": 10
+  },
+  {
+   "area": "catalog",
+   "check": "filter by veg",
+   "passed": true,
+   "dishes_checked": 90
+  },
+  {
+   "area": "catalog",
+   "check": "filter by price",
+   "passed": true,
+   "dishes_checked": 45
+  },
+  {
+   "area": "catalog",
+   "check": "filter by rating",
+   "passed": true,
+   "dishes_checked": 20
+  },
+  {
+   "area": "catalog",
+   "check": "filter by delivery time",
+   "passed": true,
+   "dishes_checked": 63
+  },
+  {
+   "area": "accounts",
+   "check": "a real address is refused",
+   "passed": true
+  },
+  {
+   "area": "accounts",
+   "check": "registration",
+   "passed": true
+  },
+  {
+   "area": "accounts",
+   "check": "session cookie is Secure, HttpOnly, SameSite=Strict",
+   "passed": true
+  },
+  {
+   "area": "accounts",
+   "check": "the same address cannot register twice",
+   "passed": true
+  },
+  {
+   "area": "accounts",
+   "check": "profile changes",
+   "passed": true
+  },
+  {
+   "area": "accounts",
+   "check": "a wrong profile is refused",
+   "passed": true
+  },
+  {
+   "area": "accounts",
+   "check": "signed out",
+   "passed": true
+  },
+  {
+   "area": "accounts",
+   "check": "a wrong password is refused",
+   "passed": true
+  },
+  {
+   "area": "accounts",
+   "check": "login",
+   "passed": true
+  },
+  {
+   "area": "accounts",
+   "check": "the profile was saved",
+   "passed": true
+  },
+  {
+   "area": "accounts",
+   "check": "the cookie alone, without the app's header, is refused",
+   "passed": true
+  },
+  {
+   "area": "accounts",
+   "check": "login for scripts returns a token",
+   "passed": true
+  },
+  {
+   "area": "evaluation token",
+   "check": "official profile, veg",
+   "passed": true
+  },
+  {
+   "area": "evaluation token",
+   "check": "official profile, jain",
+   "passed": true
+  },
+  {
+   "area": "evaluation token",
+   "check": "official profile, eggetarian",
+   "passed": true
+  },
+  {
+   "area": "evaluation token",
+   "check": "official profile, nonveg",
+   "passed": true
+  },
+  {
+   "area": "evaluation token",
+   "check": "an unknown diet or allergen is refused",
+   "passed": true
+  },
+  {
+   "area": "authentication",
+   "check": "missing token is refused by the API and MCP",
+   "passed": true,
+   "codes": [
+    401,
+    401
+   ]
+  },
+  {
+   "area": "authentication",
+   "check": "invented token is refused by the API and MCP",
+   "passed": true,
+   "codes": [
+    401,
+    401
+   ]
+  },
+  {
+   "area": "authentication",
+   "check": "changed token is refused by the API and MCP",
+   "passed": true,
+   "codes": [
+    401,
+    401
+   ]
+  },
+  {
+   "area": "authentication",
+   "check": "unsigned token is refused by the API and MCP",
+   "passed": true,
+   "codes": [
+    401,
+    401
+   ]
+  },
+  {
+   "area": "orders",
+   "check": "placed",
+   "passed": true
+  },
+  {
+   "area": "orders",
+   "check": "another user cannot see or cancel it",
+   "passed": true
+  },
+  {
+   "area": "orders",
+   "check": "status changes are pushed to the browser",
+   "passed": true,
+   "events": [
+    [
+     0.1,
+     [
+      "PLACED"
+     ]
+    ],
+    [
+     29.6,
+     [
+      "ACCEPTED"
+     ]
+    ]
+   ]
+  },
+  {
+   "area": "orders",
+   "check": "cancelled",
+   "passed": true
+  },
+  {
+   "area": "orders",
+   "check": "cancelling twice changes nothing",
+   "passed": true
+  },
+  {
+   "area": "frontend",
+   "check": "security headers",
+   "passed": true
+  },
+  {
+   "area": "frontend",
+   "check": "HTTP leads to HTTPS",
+   "passed": true
+  }
+ ]
+}

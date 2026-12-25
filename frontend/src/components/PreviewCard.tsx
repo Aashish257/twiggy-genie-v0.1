@@ -25,6 +25,7 @@ export function PreviewCard({ preview, reply, current, cart, profile, chat }: Pr
   return (
     <div
       role="group"
+      data-to-confirm={current || undefined}
       aria-label={current ? 'Order to confirm' : 'Earlier order summary'}
       className={`rounded-xl border-2 bg-card ${current ? 'border-brand' : 'border-line'}`}
     >
@@ -113,7 +114,8 @@ export function PreviewCard({ preview, reply, current, cart, profile, chat }: Pr
         )}
 
         {current && (
-          <div className="mt-3 sm:mt-4">
+          // Stays in sight on a small screen, while the order scrolls behind it.
+          <div className="sticky bottom-0 -mx-4 mt-2 border-t border-line bg-card px-4 py-2 sm:mt-3">
             {reply.uncertain ? (
               <Button
                 className="w-full"
@@ -148,12 +150,14 @@ export function PreviewCard({ preview, reply, current, cart, profile, chat }: Pr
                     Not now
                   </Button>
                 </div>
-                <p className="mt-2 text-sm text-muted">
-                  Prices are held until {clock(preview.expires_at)}. After that we check them again.
-                </p>
               </>
             )}
           </div>
+        )}
+        {current && !changed && !reply.uncertain && (
+          <p className="text-sm text-muted">
+            Prices are held until {clock(preview.expires_at)}. After that we check them again.
+          </p>
         )}
       </div>
     </div>

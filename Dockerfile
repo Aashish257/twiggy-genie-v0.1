@@ -18,4 +18,7 @@ COPY --from=web /web/dist web/
 RUN useradd --system --no-create-home twiggy
 USER twiggy
 EXPOSE 10000
+# Gives the 19 MiB that a password check needs back at once. Otherwise every thread keeps them, and
+# a few dozen logins fill the 512 MB of the free plan: the host then answers 502.
+ENV MALLOC_MMAP_THRESHOLD_=1048576
 CMD ["python", "backend/start.py"]

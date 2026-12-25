@@ -15,6 +15,8 @@ Built for the India AI Open, Round 2 (AI Engineer, Build), with the official dat
 | Genie | Web app with streaming chat, visible steps, live cart and live order status |
 | Language model | Qwen3.5 9B on your own graphics card, without any cloud account. For public demonstrations: Gemini 3.5 Flash-Lite |
 
+**Try it:** https://twiggy-genie-8qkf.onrender.com, with a made-up address such as `name@example.com`. What was tested there: [LIVE_VALIDATION.md](LIVE_VALIDATION.md).
+
 **This is a demonstration.** Orders are simulated: no food is delivered and nothing is paid. Do not enter details of real people.
 
 ## Installation
@@ -138,11 +140,11 @@ All settings are in `.env`; [.env.example](.env.example) explains each one. The 
 
 - The app knows only the allergens that restaurants list. It knows nothing about traces or preparation, and never calls a dish safe.
 - Genie sometimes leaves out a dish that was asked for. The order summary shows what will be ordered, but not what is missing.
-- One graphics card answers one person at a time. With Gemini's free plan, all visitors together get about 3 to 5 messages a minute and 200 a day.
+- One graphics card answers one person at a time. With Gemini's free plan, all visitors together get about 3 to 5 messages a minute and 200 a day. Confirming, tracking ("Where is my order?") and cancelling ("Cancel my order") need no model, so they also work when it is busy.
 - Chats are kept in memory. A restart forgets them, but not carts or orders.
 - MCP clients that support only OAuth sign-in cannot connect.
 - Tested in Chrome only.
-- Not deployed yet. The image and the steps are ready: [DEPLOYMENT.md](DEPLOYMENT.md).
+- The public demonstration runs on free plans. It sleeps after 15 minutes without visitors, and the first request then takes about a minute.
 
 ## Documentation
 

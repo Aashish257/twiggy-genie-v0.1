@@ -128,3 +128,37 @@ test('a long chat scrolls by itself and never moves the page', async ({ page, di
   await user.go('Profile')
   expect(await pageMoves()).toEqual({ below: 0, moved: 0 })
 })
+
+for (const [width, height] of [
+  [320, 640],
+  [390, 664], // An iPhone with the bars of its browser
+  [412, 839],
+]) {
+  test(`the order can be placed without scrolling at ${width} x ${height}`, async ({ page, diner }) => {
+    test.skip(test.info().project.name === 'desktop', 'phones only')
+    await page.setViewportSize({ width, height })
+    // The public site also says who reads the chat, which takes more of the screen.
+    await page.route('**/api/chat', async (route) => {
+      if (route.request().method() !== 'GET') return route.fallback()
+      const response = await route.fetch()
+      await route.fulfill({ response, json: { ...(await response.json()), cloud: ['Google Gemini'] } })
+    })
+    await script('phone order', ...ADD)
+    const user = await diner()
+    await user.say('phone order')
+    const place = page.getByRole('button', { name: /^Place order for/ })
+    await expect(page.getByText('Google Gemini reads your messages')).toBeVisible()
+    await expect(place).toBeInViewport({ ratio: 1 })
+    // Really on top: nothing covers it. The dish and the price are in sight as well.
+    await place.click({ trial: true })
+    const card = page.getByRole('group', { name: 'Order to confirm' })
+    await expect(card.getByText('Mysore Masala Dosa')).toBeInViewport({ ratio: 1 })
+    await check(page, `phone-${width}-order`)
+    // The end of the order can be read too.
+    await card.getByText(/^Prices are held until/).scrollIntoViewIfNeeded()
+    await expect(card.getByText(/^Prices are held until/)).toBeInViewport({ ratio: 1 })
+    await place.click()
+    await expect(page.getByRole('heading', { name: 'Order placed' })).toBeVisible()
+    expect(await user.orders()).toHaveLength(1)
+  })
+}

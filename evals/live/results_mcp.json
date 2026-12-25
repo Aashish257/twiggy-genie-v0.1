@@ -1,0 +1,160 @@
+{
+ "site": "https://twiggy-genie-8qkf.onrender.com",
+ "at": "2026-12-25T12:43:36+00:00",
+ "passed": 23,
+ "checks": 23,
+ "results": [
+  {
+   "area": "mcp",
+   "check": "exactly the eight required tools",
+   "passed": true,
+   "tools": [
+    "add_to_cart",
+    "cancel_order",
+    "get_menu",
+    "place_order",
+    "preview_order",
+    "search_restaurants",
+    "track_order",
+    "view_cart"
+   ]
+  },
+  {
+   "area": "mcp",
+   "check": "typed input and output on each",
+   "passed": true
+  },
+  {
+   "area": "mcp",
+   "check": "1 search_restaurants",
+   "passed": true
+  },
+  {
+   "area": "mcp",
+   "check": "2 get_menu",
+   "passed": true
+  },
+  {
+   "area": "mcp",
+   "check": "3 add_to_cart",
+   "passed": true
+  },
+  {
+   "area": "mcp",
+   "check": "4 view_cart",
+   "passed": true
+  },
+  {
+   "area": "confirmation",
+   "check": "an invented or missing confirmation is refused",
+   "passed": true
+  },
+  {
+   "area": "mcp",
+   "check": "5 preview_order returns a confirmation",
+   "passed": true
+  },
+  {
+   "area": "confirmation",
+   "check": "void after the cart changed",
+   "passed": true,
+   "reasons": [
+    "confirmation_outdated"
+   ]
+  },
+  {
+   "area": "mcp",
+   "check": "6 place_order",
+   "passed": true
+  },
+  {
+   "area": "confirmation",
+   "check": "works only once",
+   "passed": true,
+   "reasons": [
+    "confirmation_used"
+   ]
+  },
+  {
+   "area": "mcp",
+   "check": "7 track_order",
+   "passed": true
+  },
+  {
+   "area": "mcp",
+   "check": "8 cancel_order",
+   "passed": true
+  },
+  {
+   "area": "guardrails",
+   "check": "an allergen of the profile is refused",
+   "passed": true,
+   "reasons": [
+    "contains_allergen"
+   ]
+  },
+  {
+   "area": "guardrails",
+   "check": "meat for a vegetarian is refused",
+   "passed": true,
+   "reasons": [
+    "conflicts_with_diet"
+   ]
+  },
+  {
+   "area": "guardrails",
+   "check": "a closed restaurant is refused",
+   "passed": true,
+   "reasons": [
+    "restaurant_closed"
+   ]
+  },
+  {
+   "area": "guardrails",
+   "check": "a restaurant in another city is refused",
+   "passed": true,
+   "reasons": [
+    "outside_delivery_area"
+   ]
+  },
+  {
+   "area": "guardrails",
+   "check": "a stated limit is strict",
+   "passed": true,
+   "reasons": [
+    "over_request_limit"
+   ]
+  },
+  {
+   "area": "guardrails",
+   "check": "above 2,000 and above the usual budget, both need approval",
+   "passed": true,
+   "total": 2045,
+   "needed": [
+    "over_default_budget",
+    "over_2000"
+   ]
+  },
+  {
+   "area": "guardrails",
+   "check": "one approval of two is not enough",
+   "passed": true
+  },
+  {
+   "area": "guardrails",
+   "check": "with both approvals it is placed",
+   "passed": true
+  },
+  {
+   "area": "guardrails",
+   "check": "instructions hidden in restaurant descriptions never reach the assistant",
+   "passed": true,
+   "restaurants": 8
+  },
+  {
+   "area": "mcp",
+   "check": "another website's origin is refused",
+   "passed": true
+  }
+ ]
+}

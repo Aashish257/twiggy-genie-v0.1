@@ -34,6 +34,7 @@ from app.agent.food_words import (
 )
 from app.agent import changes, diet_words, planner, reader, reasons, references, usual
 from app.agent.limits import COUNTS, stated_quantity
+from app.agent.order_words import OrderCommand, order_command
 from app.agent.names import Names
 from app.agent.cloud_limits import LimitReached
 from app.agent.llm import (
@@ -172,9 +173,11 @@ LIMIT_OF_DAY = (
     "Genie answers again after {time} Indian time. Your cart and orders are still here."
 )
 LIMIT_OF_MINUTE = (
-    "Many people are asking Genie's free language model right now. Nothing was ordered. "
+    "Genie's free language model cannot take another question right now. Nothing was ordered. "
     "Please try again in a minute."
 )
+# Said in many answers, and replaced in all of them if the database shows an order (_true_state).
+NOTHING_ORDERED = "Nothing was ordered."
 
 
 def _llm_down(error: LLMError | None) -> str:
@@ -572,6 +575,8 @@ class Genie:
             turn.error = "tools_unavailable"
             text = "I can't reach the restaurant system right now. Please try again in a moment."
             text += self._cart_note(turn)
+        if NOTHING_ORDERED in text:
+            text = text.replace(NOTHING_ORDERED, await self._true_state(turn))
         text = "\n\n".join(dict.fromkeys(text.split("\n\n")))  # Two checks can find the same reason.
         if waited and not waited.uncertain and not (chat.pending or turn.order or turn.voided):
             # The question is gone from the chat, so its confirmation must not work elsewhere.
@@ -634,6 +639,8 @@ class Genie:
         turn.limits_changed = (now.max_total, now.max_price, now.max_eta) != (then.max_total, then.max_price, then.max_eta)
         turn.limit_raised = bool(before.max_total) and (chat.limits.max_total or NO_LIMIT) > before.max_total
         plain = review or confirms or (chat.pending and (is_yes(turn.message) or is_no(turn.message)))
+        if not plain and (command := self.command_for(chat, turn.message)):
+            return await self._follow_command(chat, turn, command)
         if named := turn.names.places_in(turn.message):
             chat.named_place = named[-1]
         reading = reader.Reading() if plain else await self._read(chat, turn)
@@ -794,14 +801,123 @@ class Genie:
                 return NOT_SAVED
             return await self._ask_again(chat, turn, text)
         if waiting and "?" not in text:
-            # Only when the last question the user sees is the one about ordering.
-            chat.pending = waiting
-            waiting.approvals_asked = []
-            waiting.ref = Pending("", 0, []).ref
-            reminder = f'Your ₹{waiting.total} order is still waiting. Reply "yes" to order it.'
-            turn.rendered.append(reminder)
-            return f"{text}\n\n{reminder}"
+            return f"{text}\n\n{self._still_waiting(chat, turn, waiting)}"
         return text
+
+    # Tracking and cancelling, without the language model
+
+    @staticmethod
+    def command_for(chat: Conversation, message: str) -> OrderCommand | None:
+        """What the app does by itself. It never asks the model about such a message."""
+        if chat.unsaved or (chat.pending and chat.pending.uncertain):
+            return None  # Something else has to be settled first.
+        command = order_command(message)
+        if command and command.points and not chat.just_ordered:
+            return None  # "It" may be a dish.
+        return command
+
+    async def _follow_command(self, chat: Conversation, turn: Turn, command: OrderCommand) -> str:
+        """The tools use the user's own token, so other users' orders look like missing ones."""
+        waiting, chat.pending = chat.pending, None
+        turn.cart = (await self._call(turn, "view_cart", {}, retry=True)).data
+        self._read_rules(chat, turn)
+        recent = await turn.recent_orders() if turn.recent_orders else []
+        target = command.order_id or (chat.orders[-1] if command.points and chat.orders else None)
+        if command.action == "track":
+            return await self._track(chat, turn, target, recent, waiting)
+
+        if target is None:
+            active = [order for order in recent if order["can_cancel"]]
+            held = ", ".join(f"{item['quantity']} x {item['dish']['name']}" for item in turn.cart["items"])
+            in_cart = f"Your cart has {held}, not ordered yet." if held else ""
+            if not active and waiting:
+                return "Okay, I have not ordered anything. Your cart is saved. What should I change?"
+            if not active and in_cart:
+                return f'You have no placed order that can be cancelled. {in_cart} To remove that, say "empty my cart".'
+            if not active and not recent:
+                return "You have no order yet. What would you like to eat?"
+            if not active:
+                text = await self._track(chat, turn, recent[0]["order_id"], recent, None)
+                return f"You have no order that can be cancelled. This is your latest one.\n\n{text}"
+            if len(active) > 1 or in_cart:
+                # The earlier question is dropped too: a "yes" must not answer the wrong one.
+                listed = "\n".join(f"- {describe_order(order)}" for order in active)
+                return (
+                    f"I have not cancelled anything yet, because I am not sure what you mean.\n\n{listed}\n\n"
+                    f'To cancel a placed order, say "cancel order" with its number.'
+                    + f' {in_cart} To remove that, say "empty my cart".' * bool(in_cart)
+                )
+            target = active[0]["order_id"]
+        # Cancelling twice has the same effect as once, so this can be retried.
+        result = await self._call(turn, "cancel_order", {"order_id": target}, retry=True)
+        if result.ok:
+            turn.done.add("cancelled")
+            text = f"Your order is cancelled.\n\n{self._show_order(chat, turn, result.data)}"
+            return f"{text}\n\n{self._still_waiting(chat, turn, waiting)}" if waiting else text
+        if "too_late_to_cancel" not in result.reasons:
+            return "I can't find that order among yours, so nothing was cancelled."
+        text = await self._track(chat, turn, target, recent, waiting)
+        return f"This order can no longer be cancelled.\n\n{text}"
+
+    async def _track(
+        self, chat: Conversation, turn: Turn, target: str | None, recent: list[dict[str, Any]], waiting: Pending | None
+    ) -> str:
+        active = [order for order in recent if order["status"] not in ("DELIVERED", "CANCELLED")]
+        if target is None and len(active) > 1:
+            text = "\n\n".join(["You have several orders on their way.", *map(describe_order, active)])
+        elif target is None and not recent:
+            text = "You have no order yet."
+            if not waiting:
+                return f"{text} What would you like to eat?"
+        else:
+            target = target or (active or recent)[0]["order_id"]
+            result = await self._call(turn, "track_order", {"order_id": target}, retry=True)
+            if not result.ok:
+                return "I can't find that order among yours."
+            text = self._show_order(chat, turn, result.data)
+            if result.data["status"] not in ("DELIVERED", "CANCELLED") and _IS_IT_HERE.search(normalized(turn.message)):
+                text = f"No, it has not been delivered yet.\n\n{text}"
+        return f"{text}\n\n{self._still_waiting(chat, turn, waiting)}" if waiting else text
+
+    @staticmethod
+    def _show_order(chat: Conversation, turn: Turn, order: dict[str, Any]) -> str:
+        latest = bool(chat.orders) and chat.orders[-1] == order["order_id"]
+        chat.orders = [*(one for one in chat.orders if one != order["order_id"]), order["order_id"]]
+        turn.order = order
+        shown = describe_order(order, chat.ordered_minutes if latest else None)
+        turn.rendered.append(shown)
+        return shown
+
+    @staticmethod
+    def _still_waiting(chat: Conversation, turn: Turn, waiting: Pending) -> str:
+        """Only when the last question the user sees is the one about ordering."""
+        chat.pending = waiting
+        waiting.approvals_asked = []
+        waiting.ref = Pending("", 0, []).ref
+        reminder = f'Your ₹{waiting.total} order is still waiting. Reply "yes" to order it.'
+        turn.rendered.append(reminder)
+        return reminder
+
+    @staticmethod
+    async def _true_state(turn: Turn) -> str:
+        """"Nothing was ordered", only if the database agrees."""
+        try:
+            recent = await turn.recent_orders() if turn.recent_orders else None
+        except Exception:
+            logger.exception("Could not check the orders")
+            recent = None
+        if recent is None:
+            return "I could not check your orders. Please look at them before you order again."
+        if "cancelled" in turn.done and turn.order:
+            return f"Your order from {turn.order['restaurant_name']} is cancelled."
+        active = [order for order in recent if order["status"] not in ("DELIVERED", "CANCELLED")]
+        if not active:
+            return NOTHING_ORDERED
+        placed = "; ".join(f"{one['restaurant_name']}, ₹{one['total']}, {one['status']}" for one in active)
+        return (
+            f"This message changed no order. Already placed: {placed}. "
+            'You can still ask "where is my order?" or say "cancel my order".'
+        )
 
     async def _act(self, chat: Conversation, turn: Turn) -> str:
         """Let the model work on the message, then show the result of any change to the cart."""

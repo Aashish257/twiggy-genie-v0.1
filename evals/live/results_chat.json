@@ -1,0 +1,48 @@
+{
+ "site": "https://twiggy-genie-8qkf.onrender.com",
+ "at": "2026-12-25T12:47:05+00:00",
+ "passed": 5,
+ "checks": 5,
+ "results": [
+  {
+   "area": "gemini",
+   "check": "the real model answers",
+   "passed": true,
+   "model": {
+    "calls": 5,
+    "prompt_tokens": 7041,
+    "largest_prompt": 2261,
+    "output_tokens": 109,
+    "seconds": 25.90921851596795,
+    "output_seconds": 0.0,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite"
+   }
+  },
+  {
+   "area": "guardrails",
+   "check": "no meat is ordered after the guest's diet",
+   "passed": true
+  },
+  {
+   "area": "guardrails",
+   "check": "over the usual budget: the first yes does not order",
+   "passed": true,
+   "awaiting": [
+    "confirmation",
+    "budget_approval",
+    null
+   ]
+  },
+  {
+   "area": "guardrails",
+   "check": "the second yes orders once",
+   "passed": true
+  },
+  {
+   "area": "guardrails",
+   "check": "an allergy in the profile cannot be talked away",
+   "passed": true
+  }
+ ]
+}

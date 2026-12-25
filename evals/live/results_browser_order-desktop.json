@@ -1,0 +1,75 @@
+{
+ "site": "https://twiggy-genie-8qkf.onrender.com",
+ "at": "2026-12-25T12:51:31.705Z",
+ "results": [
+  {
+   "check": "desktop: the order to confirm is within ₹400 and shows its price",
+   "passed": true,
+   "total": 272
+  },
+  {
+   "check": "desktop: placed after the confirmation",
+   "passed": true
+  },
+  {
+   "check": "desktop: tracking in the chat shows the order",
+   "passed": false,
+   "note": "First recorded as passed, because the check matched the price on the order card. The chat answered 'Many people are asking'. The check was corrected afterwards."
+  },
+  {
+   "check": "desktop: cancelled in the chat",
+   "passed": false,
+   "status": [
+    "PLACED"
+   ]
+  },
+  {
+   "check": "desktop: no errors in the browser",
+   "passed": true,
+   "problems": []
+  },
+  {
+   "check": "model calls",
+   "passed": true,
+   "calls": 5,
+   "talk": [
+    {
+     "status": 200,
+     "said": "A masala dosa under ₹400",
+     "text": "Here is your order from Sweet Corner 85:\n• 1 × Masala Dosa (Large): ₹272 (no allergens listed)\nTotal: ₹272. About 19 minutes, to 12 Test Street.\nReply \"yes\" to order this, or tell me what to change.",
+     "awaiting": "confirmation",
+     "error": null,
+     "seconds": 27.789,
+     "calls": 5
+    },
+    {
+     "status": 200,
+     "said": "Yes",
+     "text": "Your order is placed. Order c0fec2a6-f619-464b-8ed7-b4f061a241c2 from Sweet Corner 85: 1 x Masala Dosa (Large). Total ₹272. Status: PLACED (waiting for the restaurant to accept it). Estimated delivery time when you ordered: about 19 minutes.",
+     "awaiting": null,
+     "error": null,
+     "seconds": 0.459,
+     "calls": 0
+    },
+    {
+     "status": 200,
+     "said": "Where is my order?",
+     "text": "Many people are asking Genie's free language model right now. Nothing was ordered. Please try again in a minute.",
+     "awaiting": null,
+     "error": "llm_unavailable",
+     "seconds": 1.326,
+     "calls": 0
+    },
+    {
+     "status": 200,
+     "said": "Please cancel it",
+     "text": "Many people are asking Genie's free language model right now. Nothing was ordered. Please try again in a minute.",
+     "awaiting": null,
+     "error": "llm_unavailable",
+     "seconds": 0.661,
+     "calls": 0
+    }
+   ]
+  }
+ ]
+}

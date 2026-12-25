@@ -41,12 +41,15 @@ export function ChatPanel({ visible, chat, cart, orders, profile, usual }: Panel
   useLayoutEffect(() => {
     const element = scroller.current
     if (!element || !atEnd.current) return
-    const last = element.querySelector('[role=log]')?.lastElementChild
+    const latest = element.querySelector('[role=log]')?.lastElementChild
+    // An order to confirm comes first, unless there is something to read above it.
+    const order = exchanges?.at(-1)?.reply.note ? null : latest?.querySelector('[data-to-confirm]')
+    const last = order && latest!.clientHeight > element.clientHeight ? order : latest
     const start = last
       ? last.getBoundingClientRect().top - element.getBoundingClientRect().top + element.scrollTop
       : Infinity
     element.scrollTop = Math.min(element.scrollHeight, start - 16)
-  }, [count, current, chat.foundOrder, cart.error, orders.news, visible])
+  }, [exchanges, count, current, chat.foundOrder, cart.error, orders.news, visible])
 
   const send = (message: string) => void chat.send(message)
 

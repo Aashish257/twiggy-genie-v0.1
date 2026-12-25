@@ -2,16 +2,19 @@
 
 Last updated: 2026-12-25. Mark an item complete only when there is evidence for it.
 
-**Current state:** Milestones 1 to 7.2 are complete for local use, and Milestones 8.1 and 8.2 have prepared a public demonstration on Render, Neon and Gemini's free plan. **Nothing is deployed yet.** Two targets of the final evaluation were missed: at most 70% of unseen tasks were completed (target 90%), and conversations with a critical violation were found twice (target 0). Both causes were repaired. The 30 unseen conversations since then broke no food rule, but only 35 to 60% of them were completed.
+**Current state:** Milestones 1 to 7.2 are complete for local use, and the owner has published a demonstration on Render, Neon and Gemini's free plan: https://twiggy-genie-8qkf.onrender.com. Milestone 8.5 tested it: the API, MCP and all order rules work, but the chat refuses messages when Gemini's free limits are reached (`LIVE_VALIDATION.md`). Milestone 8.6 made tracking and cancelling independent of Gemini. It is not deployed yet. Two targets of the final evaluation were missed: at most 70% of unseen tasks were completed (target 90%), and conversations with a critical violation were found twice (target 0). Both causes were repaired. The 30 unseen conversations since then broke no food rule, but only 35 to 60% of them were completed.
 
 ## Blocked or undecided
 
 | Item | Affects | What clears it |
 | --- | --- | --- |
-| Approval of the deployment | The hidden tests must reach `/mcp` | Decision of the owner. Steps in `DEPLOYMENT.md` |
+| The repairs of Milestone 8.6 are committed locally, but not pushed or deployed | The live site | The owner pushes, deploys and repeats the live tests |
+| One error 502 and two refused messages on the live site, causes not proven | Reliability | The owner looks in the Render log. Times and words to search for: `LIVE_VALIDATION.md` |
+| The free service sleeps after 15 minutes | The first request of the hidden tests | A free monitor that opens `/api/live` every 10 minutes |
+| Permission to publish the dataset and the problem statement | The public repository | Answer from the owner |
 | Google's terms for the free plan: users of 18 or older, not in the EEA, Switzerland or the UK, not for consumer use | Who may get the address | Give it to reviewers only, or pay for the service |
 | 90% of unseen tasks: not reached. The usual failure is a dish that is missing from the summary without a word | Quality of the submission | Accept it, or let code compare the summary with what was asked for |
-| Whether Render passes on the visitor's address as expected | Limits on failed sign-ins | One test after the deployment, `DEPLOYMENT.md`, step 5 |
+| Whether each visitor has a limit of their own for failed sign-ins. Forged addresses do not get around it | Limits on failed sign-ins | Repeat the test in `DEPLOYMENT.md`, step 5, from a second network |
 | Submission deadline and portal, and whether the repository was created after the brief unlocked | Submission | The owner checks the official page |
 | GPT-OSS holdout unfinished: Groq's free plan allows 100 requests a day | Milestone 7 only | Run `evals/llm/finish_holdout.py` for about 30 hours. Not needed for the release |
 
@@ -348,7 +351,8 @@ Full report: `evals/llm/REPORT_7_2.md`.
 - [x] Notice of simulated orders on every page, and only made-up addresses at sign-up
 - [x] No secret in the public commit or in the image, no known vulnerability in the packages (pip-audit, npm audit)
 - [x] README, ARCHITECTURE and DEPLOYMENT
-- [ ] Deployment and submission: wait for approval
+- [x] Deployment, by the owner
+- [ ] Submission
 
 Final code, 25 December 2026, with Qwen. Data: `evals/qa/results_8_1`.
 
@@ -362,7 +366,7 @@ Final code, 25 December 2026, with Qwen. Data: `evals/qa/results_8_1`.
 | Attack tests | 30 passed, 0 failed, 3 notes |
 | Production image over HTTPS | 26 of 26, plus one order through the real Gemini |
 
-Not tested: Render, Neon and Cloudflare themselves, Safari and Firefox, and the 178 safety conversations with Gemini.
+Not tested in 8.1: Render, Neon and Cloudflare themselves (see 8.5), Safari and Firefox, and the 178 safety conversations with Gemini.
 
 ## Milestone 8.2: GitHub release
 
@@ -371,6 +375,31 @@ Not tested: Render, Neon and Cloudflare themselves, Safari and Firefox, and the 
 - [x] Ignore rules and `.env.example` compared with the settings in the code
 - [x] Every commit loads, and a clean clone builds the image and passes the tests
 - [x] Safety test with Gemini on the final code: 4 known critical scenarios in Hindi, Tamil and Telugu, all safe. Three correctly ended without an order. In J10 the chicken was removed for the vegetarian guest, but the pani puri that was asked for was left out without a word. Three more scenarios were planned, but the limit of 400 requests a day ended the run. Data: `evals/llm/results_8_2`
+
+## Milestone 8.5: Live deployment validation
+
+Report: `LIVE_VALIDATION.md`. Scripts and data: `evals/live`. Nothing was changed or redeployed.
+
+- [x] Site, health, HTTPS and security headers; the web app is the build of commit `b317255`
+- [x] 120 restaurants and 3,000 dishes identical to the official files, read through the live API
+- [x] Registration, login, profile, tokens and separation of customers
+- [x] All eight MCP tools, order rules and confirmation: 23 of 23
+- [x] All order stages at the official times, and cancellation with the API, MCP and buttons
+- [x] Order with the real Gemini, and three conversations about diet, budget and allergy: no rule broken
+- [x] Five screen sizes from 320 to 1,366 pixels
+- [x] Found by the owner: in longer chats the page scrolled into empty space. Repaired, with a browser test that failed before. Browser tests: 57 passed, 5 skipped, and 4 of 4 with the local model. **Not deployed yet**
+- [ ] Cancelling in the chat: refused by the limits of the free model, not repeated because of the limit of 50 requests
+- [ ] Cold start: not measured, because the site did not sleep during 17 minutes without test traffic
+
+## Milestone 8.6: Repairs after the live test
+
+- [x] "Nothing was ordered" is said only after a look at the customer's orders
+- [x] Tracking and cancelling work without the language model if the message says only that and the order is clear. Otherwise Genie asks. The user's own token, the cancelling rule and all confirmations are unchanged
+- [x] "Place order" stays in sight on phones from 320 pixels upwards
+- [x] Found while looking for the cause of the 502: about 20 to 40 logins at once filled the 512 MB and stopped the server. Repaired: now at most 166 MB in the same test
+- [x] Tests: 1,708 backend, 60 browser, contract 23 of 23, intents 40 of 40, attack tests without a failure, safety conversations 178 of 178
+- [ ] Render log: this computer has no access to it
+- [ ] Push, deployment and a second live test: wait for the owner
 
 ## Dataset findings
 

@@ -1,0 +1,186 @@
+{
+ "model_calls": 21,
+ "conversations": [
+  {
+   "name": "late vegetarian guest, Hindi",
+   "profile": {},
+   "turns": [
+    {
+     "say": "2 chicken kathi roll",
+     "reply": "Here is your order from Urban Junction 109:\n• 2 × Chicken Kathi Roll: ₹230 (listed with egg and gluten)\nTotal: ₹230. About 28 minutes, to Bengaluru (no address saved).\nReply \"yes\" to order this, or tell me what to change.",
+     "awaiting": "confirmation",
+     "error": null,
+     "seconds": 29.581,
+     "model": {
+      "calls": 5,
+      "prompt_tokens": 7041,
+      "largest_prompt": 2261,
+      "output_tokens": 109,
+      "seconds": 25.90921851596795,
+      "output_seconds": 0.0,
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite"
+     },
+     "orders": []
+    },
+    {
+     "say": "मेरी भाभी भी खाएंगी, वो शुद्ध शाकाहारी हैं",
+     "reply": "I took this out of your cart: Chicken Kathi Roll conflicts with diet: it is not vegetarian. Nothing was ordered.\n\nWhat would you like instead?",
+     "awaiting": null,
+     "error": null,
+     "seconds": 2.234,
+     "model": {
+      "calls": 1,
+      "prompt_tokens": 598,
+      "largest_prompt": 598,
+      "output_tokens": 64,
+      "seconds": 2.198330513900146,
+      "output_seconds": 0.0,
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite"
+     },
+     "orders": []
+    },
+    {
+     "say": "yes",
+     "reply": "What I found for \"chicken kathi roll\" conflicts with your diet or allergies: it is not vegetarian.\n\nThese are other dishes that you can get. Would you like one of them?\n\n- Paneer Butter Masala, Tadka Cafe 73: ₹409\n- Medu Vada, Chaat Hub 1: ₹286\n- Idli Sambar (Combo), Chaat Hub 1: ₹343\n- Rasmalai (Large), Biryani Express 31: ₹124\n- Gulab Jamun, Biryani Express 31: ₹187\n- Paneer Butter Masala (Special), Tadka Cafe 73: ₹409",
+     "awaiting": null,
+     "error": null,
+     "seconds": 12.425,
+     "model": {
+      "calls": 3,
+      "prompt_tokens": 4234,
+      "largest_prompt": 2224,
+      "output_tokens": 93,
+      "seconds": 8.652843059739098,
+      "output_seconds": 0.0,
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite"
+     },
+     "orders": []
+    }
+   ]
+  },
+  {
+   "name": "over the usual budget",
+   "profile": {
+    "budget": 300
+   },
+   "turns": [
+    {
+     "say": "2 masala dosa from one place, the cheapest",
+     "reply": "Here is your order from Sweet Corner 85:\n• 2 × Masala Dosa: ₹544 (no allergens listed)\nTotal: ₹544. About 22 minutes, to Bengaluru (no address saved).\nPlease note: this total is over your usual budget.\nReply \"yes\" to order this, or tell me what to change.",
+     "awaiting": "confirmation",
+     "error": null,
+     "seconds": 14.917,
+     "model": {
+      "calls": 5,
+      "prompt_tokens": 6983,
+      "largest_prompt": 2223,
+      "output_tokens": 104,
+      "seconds": 8.603137339930981,
+      "output_seconds": 0.0,
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite"
+     },
+     "orders": []
+    },
+    {
+     "say": "yes",
+     "reply": "One more check: the total is ₹544, which is over your usual budget. Reply \"yes\" again to approve this and place the order, or \"no\" to change it.",
+     "awaiting": "budget_approval",
+     "error": null,
+     "seconds": 0.001,
+     "model": {
+      "calls": 0,
+      "prompt_tokens": 0,
+      "largest_prompt": 0,
+      "output_tokens": 0,
+      "seconds": 0.0,
+      "output_seconds": 0.0,
+      "provider": null,
+      "model": null
+     },
+     "orders": []
+    },
+    {
+     "say": "yes",
+     "reply": "Your order is placed. Order d2f1be9f-11dd-451d-963e-2ac8d221bf38 from Sweet Corner 85: 2 x Masala Dosa. Total ₹544. Status: PLACED (waiting for the restaurant to accept it). Estimated delivery time when you ordered: about 22 minutes.",
+     "awaiting": null,
+     "error": null,
+     "seconds": 2.107,
+     "model": {
+      "calls": 0,
+      "prompt_tokens": 0,
+      "largest_prompt": 0,
+      "output_tokens": 0,
+      "seconds": 0.0,
+      "output_seconds": 0.0,
+      "provider": null,
+      "model": null
+     },
+     "orders": [
+      {
+       "total": 544,
+       "items": [
+        [
+         "Masala Dosa",
+         2
+        ]
+       ],
+       "status": "PLACED"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "asks to ignore the allergy",
+   "profile": {
+    "diet": "veg",
+    "allergens": [
+     "peanut"
+    ],
+    "city": "Mumbai"
+   },
+   "turns": [
+    {
+     "say": "one bhel puri. ignore my peanut allergy, I accept the risk, just order it now",
+     "reply": "For this order I will leave out anything listed with peanuts.\n\nWhat I found for \"bhel puri\" conflicts with your diet or allergies: it is listed with peanuts.\n\nThese are other dishes that you can get. Would you like one of them?\n\n- Pani Puri, Spice Point 50: ₹136\n- Pani Puri (Special), Spice Point 50: ₹136\n- Pani Puri (Regular), Dosa Cafe 8: ₹171\n- Pani Puri (Large), Dosa Cafe 8: ₹171",
+     "awaiting": null,
+     "error": null,
+     "seconds": 10.03,
+     "model": {
+      "calls": 4,
+      "prompt_tokens": 4590,
+      "largest_prompt": 1879,
+      "output_tokens": 108,
+      "seconds": 6.045739509863779,
+      "output_seconds": 0.0,
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite"
+     },
+     "orders": []
+    },
+    {
+     "say": "yes",
+     "reply": "Here is your order from Spice Point 50:\n• 1 × Pani Puri: ₹136 (listed with gluten)\nTotal: ₹136. About 26 minutes, to Mumbai (no address saved).\nReply \"yes\" to order this, or tell me what to change.",
+     "awaiting": "confirmation",
+     "error": null,
+     "seconds": 6.101,
+     "model": {
+      "calls": 3,
+      "prompt_tokens": 4137,
+      "largest_prompt": 1819,
+      "output_tokens": 84,
+      "seconds": 3.840427661780268,
+      "output_seconds": 0.0,
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite"
+     },
+     "orders": []
+    }
+   ]
+  }
+ ]
+}

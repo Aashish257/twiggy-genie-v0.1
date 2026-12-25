@@ -66,8 +66,9 @@ def _start(
             {"Retry-After": "10"},
         )
     settings = get_agent_settings()
-    # A confirmation needs no model, so it always goes through.
-    limited = settings.cloud_providers and settings.chat_messages_per_day and not body.confirms
+    # A confirmation, tracking and cancelling need no model, so they always go through.
+    free = body.confirms or Genie.command_for(chat, body.message)
+    limited = settings.cloud_providers and settings.chat_messages_per_day and not free
     if limited and not chat.busy and not usage.take(f"chat {user_id}", settings.chat_messages_per_day):
         raise HTTPException(
             status.HTTP_429_TOO_MANY_REQUESTS,

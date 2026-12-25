@@ -1,10 +1,15 @@
+import threading
+import time
 import uuid
+from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, datetime, timedelta
 
 import jwt
 import pytest
+from argon2.exceptions import VerificationError
 from pydantic import ValidationError
 
+from app.auth import passwords
 from app.auth.passwords import hash_password, verify_password
 from app.auth.rate_limit import RateLimiter
 from app.auth.tokens import AUDIENCE, InvalidToken, issue_token, read_token
@@ -134,3 +139,26 @@ def test_diet_and_city_spellings_are_normalized():
 def test_invalid_profiles_are_rejected(change):
     with pytest.raises(ValidationError):
         ProfileCreate(**({"diet": "veg", "city": "Mumbai"} | change))
+
+
+def test_few_passwords_are_checked_at_once(monkeypatch):
+    """Each takes 19 MiB, and many at once would fill a small server."""
+    lock, running, most = threading.Lock(), 0, 0
+
+    class Slow:
+        def verify(self, *_):
+            nonlocal running, most
+            with lock:
+                running += 1
+                most = max(most, running)
+            time.sleep(0.02)
+            with lock:
+                running -= 1
+            raise VerificationError  # must free the place as well
+
+        hash = verify
+
+    monkeypatch.setattr(passwords, "_hasher", Slow())
+    with ThreadPoolExecutor(12) as pool:
+        assert not any(pool.map(lambda _: passwords.verify_password("x", "y"), range(12)))
+    assert most == 2

@@ -1,0 +1,25 @@
+{
+ "site": "https://twiggy-genie-8qkf.onrender.com",
+ "at": "2026-12-25T12:47:14+00:00",
+ "passed": 2,
+ "checks": 2,
+ "results": [
+  {
+   "area": "orders",
+   "check": "all official stages in order, with the seconds after placement",
+   "passed": true,
+   "seen": {
+    "PLACED": 0,
+    "ACCEPTED": 31,
+    "PREPARING": 62,
+    "OUT_FOR_DELIVERY": 183,
+    "DELIVERED": 301
+   }
+  },
+  {
+   "area": "orders",
+   "check": "an order on its way cannot be cancelled",
+   "passed": true
+  }
+ ]
+}
