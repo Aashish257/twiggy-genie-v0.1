@@ -12,7 +12,7 @@ from sqlalchemy import delete, select
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.orm import Session
 
-from app.domain import UNCLEAR_DIET, UNNAMED_ALLERGY
+from app.domain import UNCLEAR_DIET, UNNAMED_ALLERGY, UNNAMED_RULE
 from app.guardrails.budget import approvals_needed
 from app.guardrails.food import FoodRules, stricter_diet
 from app.models import Cart, CartItem, Dish, Profile, Restaurant
@@ -273,19 +273,20 @@ def restrict(
 
     Always saved, even if the cart now breaks them. The new cart version makes every earlier
     confirmation useless, also when the rules are the same as before. The profile is not touched.
-    Returns the cart and what was removed. clarified: the user has just answered which diet they
-    meant, so that question is closed. Nothing else ever closes it, except a new cart.
+    Returns the cart and what was removed. clarified: the user has just answered which diet or
+    restriction they meant, so that question is closed. Nothing else ever closes it, except a new cart.
     """
     profile, cart = load_cart(session, user_id, for_change=True)
     cart.version += 1
     quantities = cart_quantities(session, cart)
     limits = CartLimits.of(cart).revised(revised_max_total).tightened(stated)
-    if stated.allergens or set(stated.unverified) - {UNNAMED_ALLERGY, UNCLEAR_DIET}:
+    if stated.allergens or set(stated.unverified) - {UNNAMED_ALLERGY, UNCLEAR_DIET, UNNAMED_RULE}:
         # Now it has a name.
         named = tuple(name for name in limits.unverified if name != UNNAMED_ALLERGY)
         limits = replace(limits, unverified=named)
-    if clarified and UNCLEAR_DIET not in stated.unverified:
-        limits = replace(limits, unverified=tuple(name for name in limits.unverified if name != UNCLEAR_DIET))
+    if clarified:
+        closed = {UNCLEAR_DIET, UNNAMED_RULE} - {*stated.unverified}
+        limits = replace(limits, unverified=tuple(name for name in limits.unverified if name not in closed))
     found = describe_cart(session, profile, quantities, limits, cart.version)
     food = {"contains_allergen", "conflicts_with_diet"}
     unsafe = [item for item in found.items if food.intersection(item.unavailable_reasons)]

@@ -143,6 +143,11 @@ def _letters(text: str) -> str:
     return re.sub(r"[\W_]+", " ", text.lower()).strip()
 
 
+def _name(text: str) -> str:
+    """A food as the user will read it, with the vowel signs of Indian scripts."""
+    return re.sub(r"[^\w\u0900-\u0d7f]+|_", " ", text.lower()).strip()[:40]
+
+
 def _foreign(text: str) -> bool:
     """Whether it has letters that are not Latin."""
     return in_indian_script(text) or any(letter.isalpha() and ord(letter) > 0x24F and not 0x1E00 <= ord(letter) < 0x1F00 for letter in text)
@@ -162,7 +167,7 @@ def parse(message: str, answer: str) -> Reading:
         return Reading(request=request)
 
     allergens = {name for name in data.get("avoid") or [] if name in ALLERGENS}
-    others = {_letters(str(name))[:40] for name in data.get("other") or []} - {""}
+    others = {_name(str(name)) for name in data.get("other") or []} - {""}
     if data.get("reason") == "taste":
         # "Without onion" is a wish, and so is "leave out the butter".
         others = set()
@@ -183,6 +188,8 @@ def parse(message: str, answer: str) -> Reading:
     elif diet and not any(_SAYS_DIET.search(quote) for quote in spelled):
         # In a script that the word list covers only in part, the model may still be right. So ask.
         unclear = data.get("reason") in ("belief", "health") and any(map(_foreign, exact))
+        # "Eggs give her a rash" is an allergy, even if the model also ticks a diet.
+        unclear = unclear and not allergens and not others
         diet = None
     counted = [_COUNTED.fullmatch(quote) for quote in quotes]
     ordered = tuple(match["what"] for match in counted if match) if all(counted) else ()

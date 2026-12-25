@@ -35,7 +35,9 @@ from app.agent.food_words import (
 from app.agent import changes, diet_words, planner, reader, reasons, references, usual
 from app.agent.limits import COUNTS, stated_quantity
 from app.agent.names import Names
+from app.agent.cloud_limits import LimitReached
 from app.agent.llm import (
+    Busy,
     Completion,
     ContextTooLong,
     LLMError,
@@ -59,10 +61,11 @@ from app.agent.toolbox import (
     preview_text,
     tools_for_model,
 )
-from app.domain import UNCLEAR_DIET, UNNAMED_ALLERGY
+from app.domain import UNCLEAR_DIET, UNNAMED_ALLERGY, UNNAMED_RULE
 from app.guardrails.food import stricter_diet
 from app.schemas.memory import MemoryOut, RememberedOrder
 from app.schemas.user import ProfileOut
+from app.services import usage
 from app.services.catalog import matches_words, search_words
 from app.services.safety import SafetyCheck
 
@@ -164,6 +167,23 @@ _ASKS_STATUS = re.compile(
     r"|\b(?:is|has) (?:it|my (?:order|food)) (?:left|arrived|coming|delivered|ready|been delivered)\b"
 )
 LLM_DOWN = "I couldn't get an answer from my language model. Nothing was ordered. Please try again."
+LIMIT_OF_DAY = (
+    "Genie's free language model has reached its limit for today. Nothing was ordered. "
+    "Genie answers again after {time} Indian time. Your cart and orders are still here."
+)
+LIMIT_OF_MINUTE = (
+    "Many people are asking Genie's free language model right now. Nothing was ordered. "
+    "Please try again in a minute."
+)
+
+
+def _llm_down(error: LLMError | None) -> str:
+    """What the user reads if no model answered."""
+    if not isinstance(error, (LimitReached, Busy)):
+        return LLM_DOWN
+    return LIMIT_OF_DAY.format(time=usage.next_day_in_india()) if error.whole_day else LIMIT_OF_MINUTE
+
+
 ONLY_LISTED = (
     "I can only tell you what the restaurants here list. Name a dish and I will look it up."
 )
@@ -455,6 +475,7 @@ class Turn:
     memory: MemoryOut | None = None  # past orders, only if the user has allowed it
     memory_is_off: bool = False  # the user referred to past orders, but has not allowed that
     error: str | None = None
+    reader_error: LLMError | None = None
     emit: Emit | None = None
     drafted: bool = False  # some of the answer is already on the user's screen
     # The dishes of the last search that found any, as (dish, restaurant)
@@ -466,6 +487,18 @@ class Turn:
     promised: bool = False  # the model made a claim about allergens, which was removed
     raw_text: str | None = None  # the model's own words, for its memory only
     rendered: list[str] = field(default_factory=list)  # parts that repeat preview or order
+
+
+def _only_taken_out(message: str, food: str) -> bool:
+    """Whether the message names it only to take that dish out: "kung pao hata ke", "remove the kung pao"."""
+    text, name = " ".join(search_words(message)), " ".join(search_words(food))
+    if not name or f" {name} " not in f" {text} ":
+        return False
+    out = (
+        rf"\b(?:remove|drop|delete|cancel|replace|instead of) (?:the |that |my )?(?:\w+ ){{0,1}}?{re.escape(name)}\b"
+        rf"|\b{re.escape(name)}(?: \w+)? (?:hata\w*|nikal\w*|cancel|ki jagah)\b"
+    )
+    return f" {name} " not in f" {re.sub(out, ' ', text)} "
 
 
 def _swaps(turn: Turn) -> re.Match[str] | None:
@@ -609,6 +642,14 @@ class Genie:
             reading = reader.Reading()
         if reading and (reading.allergens or reading.unverified - {UNNAMED_ALLERGY, *chat.limits.unverified}):
             reading = await self._really_avoided(chat, turn, reading, {*chat.limits.unverified})
+        if reading and reading.unverified and not touches_food_safety(diet_words.romanised(turn.message)):
+            # "No chicken, no fish" beside a vegetarian diet names nothing that the menus cannot answer.
+            diet = reading.diet or chat.limits.diet
+            foods = frozenset(
+                food for food in reading.unverified
+                if not diet_words.excluded_by(diet, food) and not _only_taken_out(turn.message, food)
+            )  # fmt: skip
+            reading = replace(reading, unverified=foods)
         if reading:
             chat.limits = chat.limits.with_rules(
                 reading.diet, reading.allergens, reading.unverified - {UNNAMED_ALLERGY}
@@ -620,6 +661,12 @@ class Genie:
             diet = diet_words.diet_answered(turn.message) or (reading.diet if reading else None)
             if diet or diet_words.says_no_rule(turn.message):
                 chat.limits = chat.limits.with_rules(diet, frozenset(), frozenset()).without(UNCLEAR_DIET)
+                turn.clarified = True
+        if UNNAMED_RULE in before.unverified and not said.unnamed_rule:
+            named_now = {*chat.limits.allergens, *chat.limits.unverified} - {*before.allergens, *before.unverified, UNNAMED_ALLERGY}
+            diet = diet_words.diet_answered(turn.message)
+            if diet or named_now or chat.limits.diet != before.diet or diet_words.says_no_rule(turn.message):
+                chat.limits = chat.limits.with_rules(diet, frozenset(), frozenset()).without(UNNAMED_RULE)
                 turn.clarified = True
         if (
             chat.limits.food == before.food
@@ -878,6 +925,7 @@ class Genie:
                 logger.warning("The reader's answer could not be used")
             except LLMError as error:
                 logger.warning("The reader failed: %s", error)
+                turn.reader_error = error
                 break
         return None
 
@@ -948,7 +996,7 @@ class Genie:
         if waited and await self._save_rules(chat, turn, remove=False) is None:
             return NOT_SAVED
         turn.error = "llm_unavailable"
-        return LLM_DOWN + self._cart_note(turn)
+        return _llm_down(turn.reader_error) + self._cart_note(turn)
 
     @staticmethod
     def _seen(chat: Conversation, turn: Turn) -> list[dict[str, Any]]:
@@ -2150,7 +2198,7 @@ class Genie:
             self._clear_draft(turn)
             logger.warning("No answer from the language model: %s", error)
             turn.error = "llm_unavailable"
-            return LLM_DOWN + self._cart_note(turn)
+            return _llm_down(error) + self._cart_note(turn)
         if turn.found and "changed_cart" not in turn.done:
             # The search worked and only the model's words were unusable, so the app writes them.
             if turn.offered_alternatives:

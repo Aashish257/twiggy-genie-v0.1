@@ -7,7 +7,7 @@ from collections.abc import Iterable
 from typing import Any
 
 from app.agent.food_words import labels
-from app.domain import ALLERGENS, UNCLEAR_DIET, UNNAMED_ALLERGY
+from app.domain import ALLERGENS, UNCLEAR_DIET, UNNAMED_ALLERGY, UNNAMED_RULE
 from app.guardrails.food import stricter_diet
 
 CAUTION = (
@@ -66,9 +66,18 @@ ASKS_DIET = (
 )
 
 
+ASKS_RULE = (
+    "Which foods are off limits, or is it a diet such as vegetarian or Jain? Until I know, I won't place an "
+    "order. If there is nothing to avoid after all, say \"no restrictions\"."
+)
+
+
 def cannot_check(names: Iterable[str]) -> str:
     names = [*names]
     known = labels(ALLERGENS).replace(" and ", " or ")
+    if UNNAMED_RULE in names:
+        rest = [name for name in names if name != UNNAMED_RULE]
+        return " ".join([ASKS_RULE, *([cannot_check(rest)] if rest else [])])
     unclear = UNCLEAR_DIET in names
     names = [name for name in names if name != UNCLEAR_DIET]
     if unclear and not names:

@@ -31,7 +31,16 @@ _STEMS: tuple[tuple[str, str], ...] = tuple(
         ("veg", "वेज व्हेज வெஜ் வெஜ வெஜி వెజ్ వెజి"),
         ("vrat", "व्रत उपवास उपास फलाहार नवरात्र एकादशी श्रावण விரத நோன்பு உபவாச ఉపవాస వ్రత ఏకాదశి నవరాత్రి"),
         ("satvik", "सात्विक सात्त्विक சாத்வீக సాత్విక"),
-        ("diet_rule", "पथ्य आहारबंध खानपान பத்திய పథ్య"),
+        ("diet_rule", "पथ्य आहारबंध பத்திய పథ్య"),
+        ("restriction", "पाबंदी पाबंदि बंधन निर्बंध रोकटोक கட்டுப்பாடு கட்டுப்பாட ఆంక్ష నిబంధన పరిమితి పరిమితు నియమ"),
+        ("parhez", "परहेज"),
+        ("chickpea", "बेसन चना चने छोले हरभरा கடலைமாவு கடலை கொண்டைக்கடலை శనగ సెనగ"),
+        ("sesame", "तिल तीळ எள் నువ్వు నువ్వుల"),
+        ("mustard", "सरसों राई मोहरी கடுகு ఆవాలు ఆవపిండి"),
+        ("garlic", "लहसुन लसूण लसुण பூண்டு వెల్లుల్లి"),
+        ("onion", "प्याज कांदा வெங்காய ఉల్లి"),
+        ("mushroom", "मशरूम अळंबी காளான் పుట్టగొడుగు"),
+        ("coconut", "नारियल नारळ தேங்காய் కొబ్బరి"),
         ("halal", "हलाल ஹலால் హలాల్"),
         ("anda", "अंडा अंडे अंडी अंडं अण्ड एग முட்டை గుడ్డు గుడ్ల కోడిగుడ్డు"),
         ("doodh", "दूध दुध दही पनीर डेयरी डेअरी लैक्टोज பால் தயிர் பன்னீர் పాలు పాల పెరుగు పనీర్ డైరీ"),
@@ -40,19 +49,22 @@ _STEMS: tuple[tuple[str, str], ...] = tuple(
         ("gluten", "ग्लूटेन ग्लुटेन गेहूं गहू மைதா குளுட்டன் கோதுமை మైదా గ్లూటెన్ గోధుమ"),
         ("prawn", "झींगा झिंगा कोलंबी केकड़ खेकड இறால் நண்டு రొయ్య పీత"),
         ("soya", "सोया சோயா సోయా"),
-        ("allergy", "एलर्ज ॲलर्ज अॅलर्ज अलर्ज அலர்ஜி ஒவ்வாமை అలర్జ ఎలర్జ"),
-        ("nahi", "नहीं नही नहि नहि नाही नाहि नको मत वर्ज्य वर्जित मनाही मना छोड़ सोड बंद परहेज पाबंदी टाळ இல்லை வேண்டாம் வேணாம் கூடாது "
+        ("allergy", "एलर्ज ॲलर्ज अॅलर्ज अलर्ज அலர்ஜி ஒவ்வாமை అలర్జ ఎలర్జ "
+                    # and what an allergy does
+                    "खुजली खाज पुरळ चकत्ते सूज அரிப்பு தடிப்பு வீக்க ஒத்துக்காது ஒத்துக்கா దద్దుర్లు దురద వాపు పడదు సరిపడదు"),
+        ("nahi", "नहीं नही नहि नहि नाही नाहि नको मत वर्ज्य वर्जित मनाही मना छोड़ सोड बंद टाळ இல்லை வேண்டாம் வேணாம் கூடாது "
                  "மாட்ட தவிர் வద్దు వద్దు కాదు కాను కాము కూడదు లేకుండా మానే ముట్ట నిషిద్ధ తినకూడ"),
         ("bina", "बिना बगैर शिवाय"),
         ("lekin", "लेकिन मगर पर पण परंतु किंतु ஆனால் ஆனா கానీ కాని"),
         ("khate", "खा खाऊ खाई खाणार खात சாப்பிட உண்ண తిన తింట పీ पीत पिते पिता"),
         ("chalega", "பரவா चले चलेगा चालेल चालत चलता ठीक चाहिए हवा हवी हवं பரவாயில்லை பரவால்ல வேண்டும் வேணும் கொடு தாங்க "
                     "పర్వాలేదు పరవాలేదు కావాలి ఓకే ఇవ్వ పంపు ओके"),
+        ("dikhao", "दिखा दाखव காட்ட చూపి भेज पाठव मंगा मागव देना दीजिए द्या అనుప్ప పంప"),
         ("kar", "कर करो करा करें करना करके रखो रखना ठेवा"),
         ("hai", "है हैं हूं हू हो आहे आहोत आहेत आहे இருக்க ఉన్న ஆவ"),
         ("sirf", "सिर्फ केवल फक्त मात्र மட்டும் మాత్రమే కేవలం"),
         ("pure", "शुद्ध प्योर पूर्ण பியூர் தூய సుద్ధ శుద్ధ ప్యూర్"),
-        ("khana", "खाना भोजन जेवण आहार உணவு சாப்பாடு భోజనం ఆహారం ఫుడ్ फूड"),
+        ("khana", "खाना भोजन जेवण आहार உணவு சாப்பாடு భోజన ఆహార ఫుడ్ फूड"),
         ("kya", "क्या का என்ன ఏమిటి"),
         ("ye", "यह ये इसमें इसमे हे ह्यात यात இது இதில் ఇది ఇందులో"),
         ("hi", "ही च"),
@@ -98,7 +110,7 @@ def _latin(match: re.Match[str]) -> str:
     token = match[0]
     if not in_indian_script(token):
         return token
-    if token == _plain("खाना"):
+    if token in (_plain("खाना"), _plain("खाने")):
         return "khana"
     if token.startswith("பரவா"):  # "Never mind", although it ends like "not"
         return "chalega"
@@ -130,28 +142,32 @@ def romanised(message: str) -> str:
 
 
 _MEAT = {"nonveg", "meat", "maans", "mans", "maas", "gosht", "nonvegetarian", "non_veg"}
-_KINDS = {"chicken", "mutton", "fish", "machli", "machhi", "machchi", "murga", "murgi", "seafood", "prawn", "prawns", "jhinga", "keema"}
+_KINDS = {"chicken", "mutton", "fish", "machli", "machhli", "machhalee", "machali", "macchi", "macchli", "machhi", "machchi", "murga", "murgi", "seafood", "prawn", "prawns", "jhinga", "keema"}
 _EGG = {"egg", "eggs", "anda", "ande", "anday"}
 _NOT = {"nahi", "nahin", "nai", "nhi", "nahi", "mat", "nako", "parhez", "perhez", "mana", "manaa", "band", "chhod", "chod", "chhoda", "chhodi"}
 _WITHOUT = {"bina", "without", "bagair"}
 _EATS = {"khate", "khata", "khati", "khaate", "khaata", "khaati", "khana", "khaye", "khayenge", "khaenge", "khaunga", "khaungi", "khao",
          "khaana", "peete", "peeta", "peeti", "chalta", "chalti", "chalte", "eat", "eats", "touch"}  # fmt: skip
 _COPULA = {"hai", "hain", "h", "hoon", "hun", "hu", "hoo", "ho", "hi", "bhi", "log", "wale", "wala", "is", "are", "am"}
-_WELCOME = {"chalega", "chalegi", "chalenge", "chalta", "theek", "thik", "ok", "okay", "fine", "allowed", "chahiye"}
+_WELCOME = {  # accepted or asked for
+            "chalega", "chalegi", "chalenge", "chalta", "theek", "thik", "ok", "okay", "fine", "allowed", "chahiye", "dikhao", "dikha", "bhejo",
+            "bhej", "mangao", "manga", "dena", "de", "lao"}
 _BREAKS = {"lekin", "magar", "par", "but", "though", "kintu", "except"}
+_UNLISTED = {"chickpea", "sesame", "mustard", "garlic", "onion", "mushroom", "coconut"}
 _JOINS = {"aur", "or", "and", "ya", "nor", "ki", "ka", "ke", "se", "wali", "kuch", "koi", "bilkul", "bhi", "sab", "dono", "kabhi", "to"}
 _PEOPLE = {"hum", "ham", "main", "mai", "mein", "mere", "meri", "mera", "hamare", "humare", "hamari", "papa", "mummy", "wife", "husband",
            "guest", "guests", "mehmaan", "mehman", "family", "log", "dost", "parivar", "ghar", "i", "we", "my", "our", "she", "he", "they"}  # fmt: skip
 _THIS = {"ye", "yeh", "isme", "ismein", "usme", "woh", "wo", "it", "this", "that"}
 _STRONG = {"shakahari", "shakahaari", "shakahar", "shakaahari", "sakahari"}
-_FAST = {"vrat", "upvas", "upwas", "satvik", "sattvic", "saatvik", "navratri", "navaratri", "ekadashi", "diet_rule"}
+_FAST = {"vrat", "upvas", "upwas", "satvik", "sattvic", "saatvik", "navratri", "navaratri", "ekadashi"}
 # What may follow "veg" if it is a diet. Anything else is the name of a dish: "veg biryani".
 _AFTER_VEG = {"khana", "khaana", "hi", "hoon", "hun", "hu", "hain", "hai", "ho", "h", "khate", "khata", "khati", "khaate", "khayenge", "khaenge",
               "log", "chahiye", "kar", "karo", "kardo", "do", "rakho", "rakhna", "chalega", "wala", "wale", "only", "sirf", "family", "aahar"}  # fmt: skip
 _STRICT = {"pure", "shuddh", "strictly", "strict", "poora", "pakka", "purely"}
 _WORD = re.compile(r"\w[\w\u0900-\u0d7f]*|[,.!?;:।॥\n]")
-_UNSURE = re.compile(r"\b(?:diet(?:ary)?|food) (?:restrictions?|rules?|requirements?)\b|\bkhane (?:me|mein|ki) (?:\w+ )?(?:parhez|pabandi|paabandi)\b")
-_NO_RULE = re.compile(r"\b(?:no|any|zero|without|don t have|koi) (?:\w+ )?(?:diet(?:ary)?|food) (?:restrictions?|rules?|requirements?)\b")
+_UNSURE = re.compile(r"\b(?:diet(?:ary)?|food) (?:restrictions?|requirements?)\b|\bkhane (?:me|mein|ki) (?:\w+ )?(?:parhez|pabandi|paabandi)\b")
+_VAGUE_RULE = r"khana (?:\S+ ){0,3}?(?:restriction|parhez)|restriction (?:\S+ ){0,2}?khana"
+_NO_RULE = re.compile(r"\b(?:no|any|zero|without|don t have|koi) (?:\w+ )?(?:diet(?:ary)?|food) (?:restrictions?|rules?|requirements?)\b|\bkhane (?:me|mein|ki) (?:\w+ )?(?:parhez|pabandi|paabandi) (?:\w+ )?nahi\b")
 
 
 @dataclass(frozen=True)
@@ -159,8 +175,10 @@ class Stated:
     diet: str | None = None
     allergens: frozenset[str] = frozenset()  # that somebody cannot eat, named in an Indian script
     halal: bool = False
+    unverified: frozenset[str] = frozenset()  # the same, for foods that the menus say nothing about
     unnamed: bool = False  # an allergy, in an Indian script, and no known food beside it
     unclear: bool = False  # about a diet, but not clearly which
+    unnamed_rule: bool = False  # there are restrictions, but nobody says which
 
 
 def _words(message: str) -> list[str]:
@@ -182,7 +200,7 @@ def _refused(words: list[str], question: bool) -> tuple[set[str], set[str]]:
     ahead = 0  # words after "bina" or "nahi khate" in which a food still belongs to it
     for index, word in enumerate(words):
         following = words[index + 1] if index + 1 < len(words) else ""
-        food = word in _MEAT | _KINDS | _EGG or word in MEANINGS
+        food = word in _MEAT | _KINDS | _EGG | _UNLISTED or word in MEANINGS
         if food:
             if ahead:
                 refused.add(word)
@@ -202,7 +220,7 @@ def _refused(words: list[str], question: bool) -> tuple[set[str], set[str]]:
             sold = following.startswith("mil") or (question and following in _COPULA | {"kya", "?", ""} and not eats)
             if waiting and not sold:
                 refused |= waiting
-                if eats or following in _EATS or word in {"parhez", "perhez", "mana", "manaa"}:
+                if eats or following in _EATS or word in {"parhez", "perhez", "mana", "manaa"} or words[index - 1] in {"kuch", "sab", "dono"}:
                     eaten |= waiting
             elif not waiting and following in _EATS:
                 ahead = 4
@@ -244,7 +262,7 @@ def _named_diets(words: list[str], question: bool) -> set[str]:
         elif word == "veg":
             if question and following in _COPULA | {"milega", "chahiye"} and not _PEOPLE & {*words}:
                 continue  # "Veg hai kya?"
-            if following == "chalega" and wants_meat:
+            if (following == "chalega" and wants_meat) or words[index + 1 : index + 3] in (["ho", "to"], ["hai", "to"]):
                 continue  # "If there is no nonveg, veg will do"
             if following in {"aur", "ya", "and", "or"} or not (ends or following in _AFTER_VEG or before in _STRICT):
                 continue
@@ -281,19 +299,23 @@ def stated(message: str) -> Stated:
         name = "veg" if name == "vegan" else name
         diet = stricter_diet(diet, name) if diet else name
 
-    unnamed = False
+    unnamed, unverified = False, set()
     if indian:
+        unverified |= eaten & _UNLISTED
         allergens |= {name for word in eaten for name in MEANINGS.get(word, ())}
         for clause in re.split(r"[.!?;:।॥\n]| lekin ", joined):
             clause = re.sub(r"(?:\S+ ){0,3}allergy (?:hai |hain )?nahi\b(?! (?:to|toh|tar|तो|तर)(?!\S))", " ", clause)
             if "allergy" in clause:
-                found = words_in(clause)
+                found, unknown = words_in(clause), {*clause.split()} & _UNLISTED
                 allergens |= found
-                unnamed = unnamed or not found
+                unverified |= unknown
+                unnamed = unnamed or not (found or unknown)
     generic = _UNSURE.search(joined) is not None and _NO_RULE.search(joined) is None
+    if indian and not refused:
+        generic = generic or re.search(rf"\b(?:diet_rule|{_VAGUE_RULE})\b(?!(?: \S+)? nahi\b)", joined) is not None
     # The menus say nothing about food for a fast, so nobody can guess what is right.
-    unclear = not diet and (either or generic or any(word in _FAST for word in words))
-    return Stated(diet, frozenset(allergens), indian and "halal" in words, unnamed, unclear)
+    unclear = not diet and (either or any(word in _FAST for word in words))
+    return Stated(diet, frozenset(allergens), indian and "halal" in words, frozenset(unverified), unnamed, unclear, generic and not diet)
 
 
 def _names_dish_after_veg(message: str) -> bool:
@@ -314,6 +336,13 @@ def diet_answered(message: str) -> str | None:
         if name and before not in {"not", "no", "non", "t"} and _after(words, index, _COPULA | {"khana", "food"}) not in _NOT:
             diet = stricter_diet(diet, name) if diet else name
     return diet
+
+
+def excluded_by(diet: str | None, food: str) -> bool:
+    """Whether a diet already rules out this food. Then it is no food that the menus cannot answer."""
+    words = {*_words(food)} - _JOINS
+    out = _MEAT | _KINDS | (_EGG if diet in ("veg", "jain") else set())
+    return diet is not None and bool(words) and words <= out
 
 
 _SAYS_NONE = re.compile(

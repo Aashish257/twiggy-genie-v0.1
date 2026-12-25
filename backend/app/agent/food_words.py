@@ -84,6 +84,7 @@ _NO_ALLERGY = re.compile(
     rf"\b(?:not|never|no longer|isn t|aren t|nobody(?: here)? is|no one(?: here)? is)\s+"
     rf"(?!only|just|sure)(?:actually |really |even )?{_ALLERGY}(?:\s+to\s+[^,;!?.]*)?"
     rf"|\b(?:no|any|zero)\s+(?:known |food |other )?{_ALLERGY}"
+    rf"|\bkoi (?:\w+ )?{_ALLERGY}(?: \w+){{0,3}}? (?:nahi|nahin|nai|nhi)\b(?! (?:to|toh)\b)"
 )
 _ALLERGIC_TO = re.compile(
     rf"\b(?:{_ALLERGY}|intolerant|sensitive|(?:bad |severe )?reactions?|reacts?(?: badly)?)"
@@ -136,7 +137,7 @@ _DESCRIBES = _VAGUE | _STOP | _SKIPPED | {
     "know", "knows", "remember", "mind", "mention", "mentioned", "told", "said", "see", "check", "considering", "without", "food",
     "someone", "people", "anyone", "user", "person", "friend", "wife", "husband", "son", "daughter",
     "mother", "father", "mom", "mum", "dad", "kid", "child", "kids", "children", "niece", "nephew",
-    "mujhe", "hume", "humein", "mere", "meri", "mera", "ko", "ki", "ka", "ke",
+    "koi", "kisi", "kuch", "mujhe", "hume", "humein", "mere", "meri", "mera", "ko", "ki", "ka", "ke",
     "girl", "boy", "uncle", "aunt", "cousin", "brother", "sister", "guest", "guests", "colleague", "be", "gets", "there", "sir", "note", "deadly",
 }  # fmt: skip
 # Food rules that the catalog has no data about

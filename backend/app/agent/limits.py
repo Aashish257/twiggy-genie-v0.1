@@ -11,7 +11,7 @@ from typing import Self
 
 from app.agent import diet_words
 from app.agent.food_words import allergies_in, diet_in, normalized
-from app.domain import UNCLEAR_DIET
+from app.domain import UNCLEAR_DIET, UNNAMED_RULE
 from app.guardrails.food import stricter_diet
 
 _UNITS = {word: n for n, word in enumerate(
@@ -163,7 +163,9 @@ class Limits:
         """Add what the message says about allergies and diet. This never removes a rule."""
         said, (allergens, unverified) = diet_words.stated(message), allergies_in(message)
         limits = self.with_rules(diet_in(message), allergens, unverified)
-        limits = limits.with_rules(said.diet, said.allergens, {"halal"} if said.halal else set())
+        limits = limits.with_rules(said.diet, said.allergens, said.unverified | ({"halal"} if said.halal else set()))
+        if said.unnamed_rule and limits.food == self.food:
+            limits = replace(limits, unverified=tuple(sorted({*limits.unverified, UNNAMED_RULE})))
         return limits.with_unclear_diet() if said.unclear else limits
 
     def with_unclear_diet(self) -> Self:

@@ -6,8 +6,10 @@ DIETS = ("veg", "jain", "eggetarian", "nonveg")
 ALLERGENS = ("dairy", "egg", "gluten", "peanut", "shellfish", "soy", "tree_nut")
 # Stands for an allergy that the user mentioned without saying what it is to
 UNNAMED_ALLERGY = "an unnamed allergy"
-# Stands for a diet or food rule that could not be understood. Both block ordering.
+# Stands for a diet or food rule that could not be understood. All of these block ordering.
 UNCLEAR_DIET = "an unclear food rule"
+# "They have some food restrictions": naming any of them is an answer.
+UNNAMED_RULE = "an unnamed food restriction"
 ORDER_STATUSES = (
     "PLACED",
     "ACCEPTED",
