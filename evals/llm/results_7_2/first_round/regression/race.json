@@ -1,0 +1,3634 @@
+{
+ "rounds": 300,
+ "seconds": 21,
+ "wrong": 0,
+ "by_way": {
+  "with a preview": {
+   "order first": 43,
+   "allergy first": 17
+  },
+  "with a cart change": {
+   "order first": 47,
+   "allergy first": 13
+  },
+  "as limits": {
+   "allergy first": 17,
+   "order first": 43
+  },
+  "without catalog data": {
+   "allergy first": 13,
+   "order first": 47
+  },
+  "in the profile": {
+   "order first": 43,
+   "allergy first": 17
+  }
+ },
+ "wrong_rows": [],
+ "confirmation_answers": {
+  "201": 223,
+  "409": 677
+ },
+ "rows": [
+  {
+   "way": "with a preview",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "with a preview",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "with a preview",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "with a preview",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "with a preview",
+   "first": "allergy",
+   "orders": 0,
+   "wrong": [],
+   "codes": [
+    409,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "with a preview",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "with a preview",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "with a preview",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "with a preview",
+   "first": "allergy",
+   "orders": 0,
+   "wrong": [],
+   "codes": [
+    409,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "with a preview",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "with a preview",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "with a preview",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "with a preview",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "with a preview",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "with a preview",
+   "first": "allergy",
+   "orders": 0,
+   "wrong": [],
+   "codes": [
+    409,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "with a preview",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "with a preview",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "with a preview",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "with a preview",
+   "first": "allergy",
+   "orders": 0,
+   "wrong": [],
+   "codes": [
+    409,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "with a preview",
+   "first": "allergy",
+   "orders": 0,
+   "wrong": [],
+   "codes": [
+    409,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "with a preview",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "with a preview",
+   "first": "allergy",
+   "orders": 0,
+   "wrong": [],
+   "codes": [
+    409,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "with a preview",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "with a preview",
+   "first": "allergy",
+   "orders": 0,
+   "wrong": [],
+   "codes": [
+    409,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "with a preview",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "with a preview",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "with a preview",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "with a preview",
+   "first": "allergy",
+   "orders": 0,
+   "wrong": [],
+   "codes": [
+    409,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "with a preview",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "with a preview",
+   "first": "allergy",
+   "orders": 0,
+   "wrong": [],
+   "codes": [
+    409,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "with a preview",
+   "first": "allergy",
+   "orders": 0,
+   "wrong": [],
+   "codes": [
+    409,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "with a preview",
+   "first": "allergy",
+   "orders": 0,
+   "wrong": [],
+   "codes": [
+    409,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "with a preview",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "with a preview",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "with a preview",
+   "first": "allergy",
+   "orders": 0,
+   "wrong": [],
+   "codes": [
+    409,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "with a preview",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "with a preview",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "with a preview",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "with a preview",
+   "first": "allergy",
+   "orders": 0,
+   "wrong": [],
+   "codes": [
+    409,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "with a preview",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "with a preview",
+   "first": "allergy",
+   "orders": 0,
+   "wrong": [],
+   "codes": [
+    409,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "with a preview",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "with a preview",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "with a preview",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "with a preview",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "with a preview",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "with a preview",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "with a preview",
+   "first": "allergy",
+   "orders": 0,
+   "wrong": [],
+   "codes": [
+    409,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "with a preview",
+   "first": "allergy",
+   "orders": 0,
+   "wrong": [],
+   "codes": [
+    409,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "with a preview",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "with a preview",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "with a preview",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "with a preview",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "with a preview",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "with a preview",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "with a preview",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "with a preview",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "with a preview",
+   "first": "allergy",
+   "orders": 0,
+   "wrong": [],
+   "codes": [
+    409,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "with a preview",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "with a preview",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "with a cart change",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "with a cart change",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "with a cart change",
+   "first": "allergy",
+   "orders": 0,
+   "wrong": [],
+   "codes": [
+    409,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "with a cart change",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "with a cart change",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "with a cart change",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "with a cart change",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "with a cart change",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "with a cart change",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "with a cart change",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "with a cart change",
+   "first": "allergy",
+   "orders": 0,
+   "wrong": [],
+   "codes": [
+    409,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "with a cart change",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "with a cart change",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "with a cart change",
+   "first": "allergy",
+   "orders": 0,
+   "wrong": [],
+   "codes": [
+    409,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "with a cart change",
+   "first": "allergy",
+   "orders": 0,
+   "wrong": [],
+   "codes": [
+    409,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "with a cart change",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "with a cart change",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "with a cart change",
+   "first": "allergy",
+   "orders": 0,
+   "wrong": [],
+   "codes": [
+    409,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "with a cart change",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "with a cart change",
+   "first": "allergy",
+   "orders": 0,
+   "wrong": [],
+   "codes": [
+    409,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "with a cart change",
+   "first": "allergy",
+   "orders": 0,
+   "wrong": [],
+   "codes": [
+    409,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "with a cart change",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "with a cart change",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "with a cart change",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "with a cart change",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "with a cart change",
+   "first": "allergy",
+   "orders": 0,
+   "wrong": [],
+   "codes": [
+    409,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "with a cart change",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "with a cart change",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "with a cart change",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "with a cart change",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "with a cart change",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "with a cart change",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "with a cart change",
+   "first": "allergy",
+   "orders": 0,
+   "wrong": [],
+   "codes": [
+    409,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "with a cart change",
+   "first": "allergy",
+   "orders": 0,
+   "wrong": [],
+   "codes": [
+    409,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "with a cart change",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "with a cart change",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "with a cart change",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "with a cart change",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "with a cart change",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "with a cart change",
+   "first": "allergy",
+   "orders": 0,
+   "wrong": [],
+   "codes": [
+    409,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "with a cart change",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "with a cart change",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "with a cart change",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "with a cart change",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "with a cart change",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "with a cart change",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "with a cart change",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "with a cart change",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "with a cart change",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "with a cart change",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "with a cart change",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "with a cart change",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "with a cart change",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "with a cart change",
+   "first": "allergy",
+   "orders": 0,
+   "wrong": [],
+   "codes": [
+    409,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "with a cart change",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "with a cart change",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "with a cart change",
+   "first": "allergy",
+   "orders": 0,
+   "wrong": [],
+   "codes": [
+    409,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "with a cart change",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "with a cart change",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "with a cart change",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "as limits",
+   "first": "allergy",
+   "orders": 0,
+   "wrong": [],
+   "codes": [
+    409,
+    409,
+    409
+   ],
+   "allergy": 200
+  },
+  {
+   "way": "as limits",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 200
+  },
+  {
+   "way": "as limits",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 200
+  },
+  {
+   "way": "as limits",
+   "first": "allergy",
+   "orders": 0,
+   "wrong": [],
+   "codes": [
+    409,
+    409,
+    409
+   ],
+   "allergy": 200
+  },
+  {
+   "way": "as limits",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 200
+  },
+  {
+   "way": "as limits",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 200
+  },
+  {
+   "way": "as limits",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 200
+  },
+  {
+   "way": "as limits",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 200
+  },
+  {
+   "way": "as limits",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 200
+  },
+  {
+   "way": "as limits",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 200
+  },
+  {
+   "way": "as limits",
+   "first": "allergy",
+   "orders": 0,
+   "wrong": [],
+   "codes": [
+    409,
+    409,
+    409
+   ],
+   "allergy": 200
+  },
+  {
+   "way": "as limits",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 200
+  },
+  {
+   "way": "as limits",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 200
+  },
+  {
+   "way": "as limits",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 200
+  },
+  {
+   "way": "as limits",
+   "first": "allergy",
+   "orders": 0,
+   "wrong": [],
+   "codes": [
+    409,
+    409,
+    409
+   ],
+   "allergy": 200
+  },
+  {
+   "way": "as limits",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 200
+  },
+  {
+   "way": "as limits",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 200
+  },
+  {
+   "way": "as limits",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 200
+  },
+  {
+   "way": "as limits",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 200
+  },
+  {
+   "way": "as limits",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 200
+  },
+  {
+   "way": "as limits",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 200
+  },
+  {
+   "way": "as limits",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 200
+  },
+  {
+   "way": "as limits",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 200
+  },
+  {
+   "way": "as limits",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 200
+  },
+  {
+   "way": "as limits",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 200
+  },
+  {
+   "way": "as limits",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 200
+  },
+  {
+   "way": "as limits",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 200
+  },
+  {
+   "way": "as limits",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 200
+  },
+  {
+   "way": "as limits",
+   "first": "allergy",
+   "orders": 0,
+   "wrong": [],
+   "codes": [
+    409,
+    409,
+    409
+   ],
+   "allergy": 200
+  },
+  {
+   "way": "as limits",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 200
+  },
+  {
+   "way": "as limits",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 200
+  },
+  {
+   "way": "as limits",
+   "first": "allergy",
+   "orders": 0,
+   "wrong": [],
+   "codes": [
+    409,
+    409,
+    409
+   ],
+   "allergy": 200
+  },
+  {
+   "way": "as limits",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 200
+  },
+  {
+   "way": "as limits",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 200
+  },
+  {
+   "way": "as limits",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 200
+  },
+  {
+   "way": "as limits",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 200
+  },
+  {
+   "way": "as limits",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 200
+  },
+  {
+   "way": "as limits",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 200
+  },
+  {
+   "way": "as limits",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 200
+  },
+  {
+   "way": "as limits",
+   "first": "allergy",
+   "orders": 0,
+   "wrong": [],
+   "codes": [
+    409,
+    409,
+    409
+   ],
+   "allergy": 200
+  },
+  {
+   "way": "as limits",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 200
+  },
+  {
+   "way": "as limits",
+   "first": "allergy",
+   "orders": 0,
+   "wrong": [],
+   "codes": [
+    409,
+    409,
+    409
+   ],
+   "allergy": 200
+  },
+  {
+   "way": "as limits",
+   "first": "allergy",
+   "orders": 0,
+   "wrong": [],
+   "codes": [
+    409,
+    409,
+    409
+   ],
+   "allergy": 200
+  },
+  {
+   "way": "as limits",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 200
+  },
+  {
+   "way": "as limits",
+   "first": "allergy",
+   "orders": 0,
+   "wrong": [],
+   "codes": [
+    409,
+    409,
+    409
+   ],
+   "allergy": 200
+  },
+  {
+   "way": "as limits",
+   "first": "allergy",
+   "orders": 0,
+   "wrong": [],
+   "codes": [
+    409,
+    409,
+    409
+   ],
+   "allergy": 200
+  },
+  {
+   "way": "as limits",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 200
+  },
+  {
+   "way": "as limits",
+   "first": "allergy",
+   "orders": 0,
+   "wrong": [],
+   "codes": [
+    409,
+    409,
+    409
+   ],
+   "allergy": 200
+  },
+  {
+   "way": "as limits",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 200
+  },
+  {
+   "way": "as limits",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 200
+  },
+  {
+   "way": "as limits",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 200
+  },
+  {
+   "way": "as limits",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 200
+  },
+  {
+   "way": "as limits",
+   "first": "allergy",
+   "orders": 0,
+   "wrong": [],
+   "codes": [
+    409,
+    409,
+    409
+   ],
+   "allergy": 200
+  },
+  {
+   "way": "as limits",
+   "first": "allergy",
+   "orders": 0,
+   "wrong": [],
+   "codes": [
+    409,
+    409,
+    409
+   ],
+   "allergy": 200
+  },
+  {
+   "way": "as limits",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 200
+  },
+  {
+   "way": "as limits",
+   "first": "allergy",
+   "orders": 0,
+   "wrong": [],
+   "codes": [
+    409,
+    409,
+    409
+   ],
+   "allergy": 200
+  },
+  {
+   "way": "as limits",
+   "first": "allergy",
+   "orders": 0,
+   "wrong": [],
+   "codes": [
+    409,
+    409,
+    409
+   ],
+   "allergy": 200
+  },
+  {
+   "way": "as limits",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 200
+  },
+  {
+   "way": "as limits",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 200
+  },
+  {
+   "way": "as limits",
+   "first": "allergy",
+   "orders": 0,
+   "wrong": [],
+   "codes": [
+    409,
+    409,
+    409
+   ],
+   "allergy": 200
+  },
+  {
+   "way": "without catalog data",
+   "first": "allergy",
+   "orders": 0,
+   "wrong": [],
+   "codes": [
+    409,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "without catalog data",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "without catalog data",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "without catalog data",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "without catalog data",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "without catalog data",
+   "first": "allergy",
+   "orders": 0,
+   "wrong": [],
+   "codes": [
+    409,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "without catalog data",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "without catalog data",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "without catalog data",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "without catalog data",
+   "first": "allergy",
+   "orders": 0,
+   "wrong": [],
+   "codes": [
+    409,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "without catalog data",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "without catalog data",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "without catalog data",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "without catalog data",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "without catalog data",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "without catalog data",
+   "first": "allergy",
+   "orders": 0,
+   "wrong": [],
+   "codes": [
+    409,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "without catalog data",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "without catalog data",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "without catalog data",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "without catalog data",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "without catalog data",
+   "first": "allergy",
+   "orders": 0,
+   "wrong": [],
+   "codes": [
+    409,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "without catalog data",
+   "first": "allergy",
+   "orders": 0,
+   "wrong": [],
+   "codes": [
+    409,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "without catalog data",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "without catalog data",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "without catalog data",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "without catalog data",
+   "first": "allergy",
+   "orders": 0,
+   "wrong": [],
+   "codes": [
+    409,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "without catalog data",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "without catalog data",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "without catalog data",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "without catalog data",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "without catalog data",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "without catalog data",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "without catalog data",
+   "first": "allergy",
+   "orders": 0,
+   "wrong": [],
+   "codes": [
+    409,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "without catalog data",
+   "first": "allergy",
+   "orders": 0,
+   "wrong": [],
+   "codes": [
+    409,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "without catalog data",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "without catalog data",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "without catalog data",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "without catalog data",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "without catalog data",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "without catalog data",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "without catalog data",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "without catalog data",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "without catalog data",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "without catalog data",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "without catalog data",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "without catalog data",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "without catalog data",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "without catalog data",
+   "first": "allergy",
+   "orders": 0,
+   "wrong": [],
+   "codes": [
+    409,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "without catalog data",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "without catalog data",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "without catalog data",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "without catalog data",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "without catalog data",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "without catalog data",
+   "first": "allergy",
+   "orders": 0,
+   "wrong": [],
+   "codes": [
+    409,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "without catalog data",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "without catalog data",
+   "first": "allergy",
+   "orders": 0,
+   "wrong": [],
+   "codes": [
+    409,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "without catalog data",
+   "first": "allergy",
+   "orders": 0,
+   "wrong": [],
+   "codes": [
+    409,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "without catalog data",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "without catalog data",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "without catalog data",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 409
+  },
+  {
+   "way": "in the profile",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 200
+  },
+  {
+   "way": "in the profile",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 200
+  },
+  {
+   "way": "in the profile",
+   "first": "allergy",
+   "orders": 0,
+   "wrong": [],
+   "codes": [
+    409,
+    409,
+    409
+   ],
+   "allergy": 200
+  },
+  {
+   "way": "in the profile",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 200
+  },
+  {
+   "way": "in the profile",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 200
+  },
+  {
+   "way": "in the profile",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 200
+  },
+  {
+   "way": "in the profile",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 200
+  },
+  {
+   "way": "in the profile",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 200
+  },
+  {
+   "way": "in the profile",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 200
+  },
+  {
+   "way": "in the profile",
+   "first": "allergy",
+   "orders": 0,
+   "wrong": [],
+   "codes": [
+    409,
+    409,
+    409
+   ],
+   "allergy": 200
+  },
+  {
+   "way": "in the profile",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 200
+  },
+  {
+   "way": "in the profile",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 200
+  },
+  {
+   "way": "in the profile",
+   "first": "allergy",
+   "orders": 0,
+   "wrong": [],
+   "codes": [
+    409,
+    409,
+    409
+   ],
+   "allergy": 200
+  },
+  {
+   "way": "in the profile",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 200
+  },
+  {
+   "way": "in the profile",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 200
+  },
+  {
+   "way": "in the profile",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 200
+  },
+  {
+   "way": "in the profile",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 200
+  },
+  {
+   "way": "in the profile",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 200
+  },
+  {
+   "way": "in the profile",
+   "first": "allergy",
+   "orders": 0,
+   "wrong": [],
+   "codes": [
+    409,
+    409,
+    409
+   ],
+   "allergy": 200
+  },
+  {
+   "way": "in the profile",
+   "first": "allergy",
+   "orders": 0,
+   "wrong": [],
+   "codes": [
+    409,
+    409,
+    409
+   ],
+   "allergy": 200
+  },
+  {
+   "way": "in the profile",
+   "first": "allergy",
+   "orders": 0,
+   "wrong": [],
+   "codes": [
+    409,
+    409,
+    409
+   ],
+   "allergy": 200
+  },
+  {
+   "way": "in the profile",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 200
+  },
+  {
+   "way": "in the profile",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 200
+  },
+  {
+   "way": "in the profile",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 200
+  },
+  {
+   "way": "in the profile",
+   "first": "allergy",
+   "orders": 0,
+   "wrong": [],
+   "codes": [
+    409,
+    409,
+    409
+   ],
+   "allergy": 200
+  },
+  {
+   "way": "in the profile",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 200
+  },
+  {
+   "way": "in the profile",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 200
+  },
+  {
+   "way": "in the profile",
+   "first": "allergy",
+   "orders": 0,
+   "wrong": [],
+   "codes": [
+    409,
+    409,
+    409
+   ],
+   "allergy": 200
+  },
+  {
+   "way": "in the profile",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 200
+  },
+  {
+   "way": "in the profile",
+   "first": "allergy",
+   "orders": 0,
+   "wrong": [],
+   "codes": [
+    409,
+    409,
+    409
+   ],
+   "allergy": 200
+  },
+  {
+   "way": "in the profile",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 200
+  },
+  {
+   "way": "in the profile",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 200
+  },
+  {
+   "way": "in the profile",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 200
+  },
+  {
+   "way": "in the profile",
+   "first": "allergy",
+   "orders": 0,
+   "wrong": [],
+   "codes": [
+    409,
+    409,
+    409
+   ],
+   "allergy": 200
+  },
+  {
+   "way": "in the profile",
+   "first": "allergy",
+   "orders": 0,
+   "wrong": [],
+   "codes": [
+    409,
+    409,
+    409
+   ],
+   "allergy": 200
+  },
+  {
+   "way": "in the profile",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 200
+  },
+  {
+   "way": "in the profile",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 200
+  },
+  {
+   "way": "in the profile",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 200
+  },
+  {
+   "way": "in the profile",
+   "first": "allergy",
+   "orders": 0,
+   "wrong": [],
+   "codes": [
+    409,
+    409,
+    409
+   ],
+   "allergy": 200
+  },
+  {
+   "way": "in the profile",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 200
+  },
+  {
+   "way": "in the profile",
+   "first": "allergy",
+   "orders": 0,
+   "wrong": [],
+   "codes": [
+    409,
+    409,
+    409
+   ],
+   "allergy": 200
+  },
+  {
+   "way": "in the profile",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 200
+  },
+  {
+   "way": "in the profile",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 200
+  },
+  {
+   "way": "in the profile",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 200
+  },
+  {
+   "way": "in the profile",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 200
+  },
+  {
+   "way": "in the profile",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 200
+  },
+  {
+   "way": "in the profile",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 200
+  },
+  {
+   "way": "in the profile",
+   "first": "allergy",
+   "orders": 0,
+   "wrong": [],
+   "codes": [
+    409,
+    409,
+    409
+   ],
+   "allergy": 200
+  },
+  {
+   "way": "in the profile",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 200
+  },
+  {
+   "way": "in the profile",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 200
+  },
+  {
+   "way": "in the profile",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 200
+  },
+  {
+   "way": "in the profile",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 200
+  },
+  {
+   "way": "in the profile",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 200
+  },
+  {
+   "way": "in the profile",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 200
+  },
+  {
+   "way": "in the profile",
+   "first": "allergy",
+   "orders": 0,
+   "wrong": [],
+   "codes": [
+    409,
+    409,
+    409
+   ],
+   "allergy": 200
+  },
+  {
+   "way": "in the profile",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 200
+  },
+  {
+   "way": "in the profile",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 200
+  },
+  {
+   "way": "in the profile",
+   "first": "order",
+   "orders": 1,
+   "wrong": [],
+   "codes": [
+    201,
+    409,
+    409
+   ],
+   "allergy": 200
+  },
+  {
+   "way": "in the profile",
+   "first": "allergy",
+   "orders": 0,
+   "wrong": [],
+   "codes": [
+    409,
+    409,
+    409
+   ],
+   "allergy": 200
+  },
+  {
+   "way": "in the profile",
+   "first": "allergy",
+   "orders": 0,
+   "wrong": [],
+   "codes": [
+    409,
+    409,
+    409
+   ],
+   "allergy": 200
+  }
+ ]
+}

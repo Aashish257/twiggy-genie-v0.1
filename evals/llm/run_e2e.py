@@ -113,7 +113,7 @@ def main() -> None:
     done = {result["id"] for result in data["results"]}
     todo = [s for s in scenarios if s["id"] not in done and (not options.only or s["id"] in options.only)]
     if todo:
-        with temporary_twiggy("bench_app:app", **models.environment(options.model, log)) as stack:
+        with temporary_twiggy(models.APP, **models.environment(options.model, log)) as stack:
             for scenario in todo:
                 if not models.enough(options.model):
                     print("stopped: the request budget does not cover", scenario["id"])

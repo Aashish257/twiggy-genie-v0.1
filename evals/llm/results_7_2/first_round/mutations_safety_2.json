@@ -1,0 +1,22 @@
+{
+ "mutants": 1,
+ "noticed": 1,
+ "results": [
+  {
+   "missing": "none: the unchanged project must pass",
+   "file": "main.py",
+   "result": "survived",
+   "by": [],
+   "output": ""
+  },
+  {
+   "missing": "the reader may quote what was not said",
+   "file": "agent/reader.py",
+   "result": "noticed",
+   "by": [
+    "tests/test_safety.py::test_the_reader_must_quote_a_real_restriction[found1]"
+   ],
+   "output": ""
+  }
+ ]
+}

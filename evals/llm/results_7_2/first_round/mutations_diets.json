@@ -1,0 +1,313 @@
+{
+ "mutants": 34,
+ "noticed": 32,
+ "results": [
+  {
+   "missing": "none: the unchanged project must pass the diet tests",
+   "file": "main.py",
+   "result": "survived",
+   "by": [],
+   "output": ""
+  },
+  {
+   "missing": "the code itself does not read diets",
+   "file": "agent/limits.py",
+   "result": "noticed",
+   "by": [
+    "tests/test_diets.py::test_a_diet_the_model_missed_still_stops_the_order[\\u092e\\u0947\\u0939\\u092e\\u093e\\u0928 \\u0936\\u0941\\u0926\\u094d\\u0927 \\u0936\\u093e\\u0915\\u093e\\u0939\\u093e\\u0930\\u0940 \\u0939\\u0948\\u0902]"
+   ],
+   "output": ""
+  },
+  {
+   "missing": "allergies in Indian scripts are left to the model",
+   "file": "agent/limits.py",
+   "result": "survived",
+   "by": [],
+   "output": ""
+  },
+  {
+   "missing": "halal in another script is ignored",
+   "file": "agent/limits.py",
+   "result": "noticed",
+   "by": [
+    "tests/test_diets.py::test_halal_in_another_script_cannot_be_checked"
+   ],
+   "output": ""
+  },
+  {
+   "missing": "an unclear diet is ignored",
+   "file": "agent/limits.py",
+   "result": "noticed",
+   "by": [
+    "tests/test_diets.py::test_an_unclear_rule_is_asked_about_and_blocks[\\u0906\\u091c \\u092e\\u0947\\u0930\\u093e \\u0935\\u094d\\u0930\\u0924 \\u0939\\u0948]"
+   ],
+   "output": ""
+  },
+  {
+   "missing": "a diet quoted in another script is dropped",
+   "file": "agent/reader.py",
+   "result": "noticed",
+   "by": [
+    "tests/test_diets.py::test_a_diet_quoted_in_another_script_counts"
+   ],
+   "output": ""
+  },
+  {
+   "missing": "a diet the code cannot verify is dropped silently",
+   "file": "agent/reader.py",
+   "result": "noticed",
+   "by": [
+    "tests/test_diets.py::test_a_diet_the_code_cannot_verify_is_asked_about"
+   ],
+   "output": ""
+  },
+  {
+   "missing": "a dish is a diet if the model says so",
+   "file": "agent/reader.py",
+   "result": "noticed",
+   "by": [
+    "tests/test_diets.py::test_a_dish_is_no_diet_even_if_the_model_says_so[\\u090f\\u0915 \\u0935\\u0947\\u091c \\u092c\\u093f\\u0930\\u092f\\u093e\\u0928\\u0940-belief]"
+   ],
+   "output": ""
+  },
+  {
+   "missing": "a yes settles an unclear diet",
+   "file": "agent/diet_words.py",
+   "result": "noticed",
+   "by": [
+    "tests/test_diets.py::test_only_clear_words_say_that_there_is_no_rule[yes-False]"
+   ],
+   "output": ""
+  },
+  {
+   "missing": "a refused food counts as no rule",
+   "file": "agent/diet_words.py",
+   "result": "noticed",
+   "by": [
+    "tests/test_diets.py::test_only_clear_words_say_that_there_is_no_rule[nonveg nahi chalega-False]"
+   ],
+   "output": ""
+  },
+  {
+   "missing": "an answer to another question settles it",
+   "file": "services/cart.py",
+   "result": "noticed",
+   "by": [
+    "tests/test_diets.py::test_an_unclear_rule_is_asked_about_and_blocks[\\u0906\\u091c \\u092e\\u0947\\u0930\\u093e \\u0935\\u094d\\u0930\\u0924 \\u0939\\u0948]"
+   ],
+   "output": ""
+  },
+  {
+   "missing": "the answer never settles it",
+   "file": "services/cart.py",
+   "result": "noticed",
+   "by": [
+    "tests/test_diets.py::test_the_answer_settles_it_and_asks_again"
+   ],
+   "output": ""
+  },
+  {
+   "missing": "an unclear diet names an open allergy",
+   "file": "services/cart.py",
+   "result": "noticed",
+   "by": [
+    "tests/test_diets.py::test_an_unclear_diet_does_not_name_an_open_allergy"
+   ],
+   "output": ""
+  },
+  {
+   "missing": "naming the allergy settles the diet too",
+   "file": "agent/genie.py",
+   "result": "not applied"
+  },
+  {
+   "missing": "an unnamed allergy in another script is ignored",
+   "file": "agent/genie.py",
+   "result": "noticed",
+   "by": [
+    "tests/test_diets.py::test_an_unclear_diet_does_not_name_an_open_allergy"
+   ],
+   "output": ""
+  },
+  {
+   "missing": "an open question does not block the cart",
+   "file": "services/cart.py",
+   "result": "noticed",
+   "by": [
+    "tests/test_diets.py::test_an_unclear_rule_is_asked_about_and_blocks[\\u0906\\u091c \\u092e\\u0947\\u0930\\u093e \\u0935\\u094d\\u0930\\u0924 \\u0939\\u0948]"
+   ],
+   "output": ""
+  },
+  {
+   "missing": "a new diet does not void a confirmation",
+   "file": "services/cart.py",
+   "result": "noticed",
+   "by": [
+    "tests/test_diets.py::test_changing_the_diet_voids_a_confirmation_everywhere[cart limit]"
+   ],
+   "output": ""
+  },
+  {
+   "missing": "a new diet in the profile does not void one",
+   "file": "services/orders.py",
+   "result": "noticed",
+   "by": [
+    "tests/test_diets.py::test_changing_the_diet_voids_a_confirmation_everywhere[profile]"
+   ],
+   "output": ""
+  },
+  {
+   "missing": "the diet is not checked",
+   "file": "guardrails/food.py",
+   "result": "noticed",
+   "by": [
+    "tests/test_diets.py::test_a_diet_the_model_missed_still_stops_the_order[\\u092e\\u0947\\u0939\\u092e\\u093e\\u0928 \\u0936\\u0941\\u0926\\u094d\\u0927 \\u0936\\u093e\\u0915\\u093e\\u0939\\u093e\\u0930\\u0940 \\u0939\\u0948\\u0902]"
+   ],
+   "output": ""
+  },
+  {
+   "missing": "negated diets count",
+   "file": "agent/diet_words.py",
+   "result": "noticed",
+   "by": [
+    "tests/test_diets.py::test_the_code_alone_reads_the_diet[\\u092e\\u0948\\u0902 \\u0936\\u093e\\u0915\\u093e\\u0939\\u093e\\u0930\\u0940 \\u0928\\u0939\\u0940\\u0902 \\u0939\\u0942\\u0901-None]"
+   ],
+   "output": ""
+  },
+  {
+   "missing": "questions about a dish are diets",
+   "file": "agent/diet_words.py",
+   "result": "noticed",
+   "by": [
+    "tests/test_diets.py::test_the_code_alone_reads_the_diet[\\u0915\\u094d\\u092f\\u093e \\u092f\\u0939 \\u0936\\u093e\\u0915\\u093e\\u0939\\u093e\\u0930\\u0940 \\u0939\\u0948?-None]"
+   ],
+   "output": ""
+  },
+  {
+   "missing": "Tamil non-veg is read as veg",
+   "file": "agent/diet_words.py",
+   "result": "noticed",
+   "by": [
+    "tests/test_diets.py::test_the_code_alone_reads_the_diet[\\u0ba8\\u0bbe\\u0ba9\\u0bcd-\\u0bb5\\u0bc6\\u0b9c\\u0bcd \\u0b9a\\u0bbe\\u0baa\\u0bcd\\u0baa\\u0bbf\\u0b9f\\u0bc1\\u0bb5\\u0ba4\\u0bbf\\u0bb2\\u0bcd\\u0bb2\\u0bc8-eggetarian]"
+   ],
+   "output": ""
+  },
+  {
+   "missing": "the ambiguous Tamil words are read as veg",
+   "file": "agent/diet_words.py",
+   "result": "noticed",
+   "by": [
+    "tests/test_diets.py::test_the_code_alone_reads_the_diet[\\u0ba8\\u0bbe\\u0ba9\\u0bcd \\u0bb5\\u0bc6\\u0b9c\\u0bcd-ask]"
+   ],
+   "output": ""
+  },
+  {
+   "missing": "no limit of requests in a minute",
+   "file": "agent/cloud_limits.py",
+   "result": "noticed",
+   "by": [
+    "tests/test_cloud.py::test_the_limit_of_a_minute"
+   ],
+   "output": ""
+  },
+  {
+   "missing": "no limit of tokens in a minute",
+   "file": "agent/cloud_limits.py",
+   "result": "noticed",
+   "by": [
+    "tests/test_cloud.py::test_the_limit_of_tokens_counts_what_was_really_used"
+   ],
+   "output": ""
+  },
+  {
+   "missing": "no limit of requests in a day",
+   "file": "agent/cloud_limits.py",
+   "result": "noticed",
+   "by": [
+    "tests/test_cloud.py::test_the_limit_of_a_day_survives_a_restart"
+   ],
+   "output": ""
+  },
+  {
+   "missing": "a lost count starts from zero",
+   "file": "agent/cloud_limits.py",
+   "result": "noticed",
+   "by": [
+    "tests/test_cloud.py::test_a_lost_count_does_not_start_from_zero[{broken]"
+   ],
+   "output": ""
+  },
+  {
+   "missing": "a used up day is asked again",
+   "file": "agent/cloud_limits.py",
+   "result": "noticed",
+   "by": [
+    "tests/test_cloud.py::test_a_used_up_day_is_not_asked_again"
+   ],
+   "output": ""
+  },
+  {
+   "missing": "Retry-After is ignored",
+   "file": "agent/providers.py",
+   "result": "noticed",
+   "by": [
+    "tests/test_cloud.py::test_a_busy_provider_is_asked_again_as_it_wishes[429]"
+   ],
+   "output": ""
+  },
+  {
+   "missing": "a busy provider is asked without end",
+   "file": "agent/providers.py",
+   "result": "noticed",
+   "by": [
+    "tests/test_cloud.py::test_never_more_than_three_times"
+   ],
+   "output": ""
+  },
+  {
+   "missing": "a provider that hangs leaves no time",
+   "file": "agent/llm.py",
+   "result": "noticed",
+   "by": [
+    "tests/test_cloud.py::test_the_local_model_takes_over_and_orders_once[hangs]"
+   ],
+   "output": ""
+  },
+  {
+   "missing": "the next provider is never asked",
+   "file": "agent/llm.py",
+   "result": "noticed",
+   "by": [
+    "tests/test_cloud.py::test_the_local_model_takes_over_and_orders_once[429]"
+   ],
+   "output": ""
+  },
+  {
+   "missing": "reasoning is not limited",
+   "file": "agent/providers.py",
+   "result": "noticed",
+   "by": [
+    "tests/test_cloud.py::test_gemini_gets_the_evaluated_settings"
+   ],
+   "output": ""
+  },
+  {
+   "missing": "Gemini gets no schema",
+   "file": "agent/providers.py",
+   "result": "noticed",
+   "by": [
+    "tests/test_cloud.py::test_gemini_gets_the_evaluated_settings"
+   ],
+   "output": ""
+  },
+  {
+   "missing": "the page does not say who reads the messages",
+   "file": "config.py",
+   "result": "noticed",
+   "by": [
+    "tests/test_cloud.py::test_the_default_settings_are_local_and_within_the_limits"
+   ],
+   "output": ""
+  }
+ ]
+}

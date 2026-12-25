@@ -1,0 +1,29 @@
+{
+ "mutants": 2,
+ "noticed": 1,
+ "results": [
+  {
+   "missing": "none: the unchanged project must pass the diet tests",
+   "file": "main.py",
+   "result": "survived",
+   "by": [],
+   "output": ""
+  },
+  {
+   "missing": "allergies in Indian scripts are left to the model",
+   "file": "agent/limits.py",
+   "result": "noticed",
+   "by": [
+    "tests/test_diets.py::test_an_allergy_the_model_missed_still_stops_the_order[\\u092c\\u0939\\u0928 \\u0915\\u094b \\u0915\\u093e\\u091c\\u0942 \\u0938\\u0947 \\u090f\\u0932\\u0930\\u094d\\u091c\\u0940 \\u0939\\u0948]"
+   ],
+   "output": ""
+  },
+  {
+   "missing": "naming the allergy settles the diet too",
+   "file": "agent/genie.py",
+   "result": "survived",
+   "by": [],
+   "output": ""
+  }
+ ]
+}

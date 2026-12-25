@@ -1,0 +1,5 @@
+Fri Dec 25 03:33:38 PM IST 2026
+Second round: repaired code and fresh scenarios, frozen before their first run
+7a2fca136174e55ebd001853c8da07896f76578de35b3fcb41a3f906776ed16e  -
+eb0b431dd801f17ce6368527d274b9fdece29a630cd7ca277ac011f0e91d6b20  evals/llm/results_7_2/holdout2_scenarios.json
+5911c02f10830115c142a369360231af2d55b455ccde8ea1b34e18e401c4804c  evals/llm/results_7_2/holdout2_yardstick.md

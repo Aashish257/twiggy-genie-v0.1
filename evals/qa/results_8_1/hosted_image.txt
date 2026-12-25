@@ -1,0 +1,31 @@
+ready after 32 s with 0.1 CPU
+ok   database ready, seeded 
+ok   web app on the same origin 
+ok   HSTS 
+ok   server name hidden None
+ok   script 
+ok   404 /docs 
+ok   404 /.env 
+ok   404 /backend/app/main.py 
+ok   404 /..%2f..%2fetc/passwd 
+ok   real address refused 
+ok   sign-up, cookie Secure HttpOnly SameSite=strict 0.4 s
+ok   no session without our header 
+ok   page says who reads 
+ok   MCP without token 401 
+ok   MCP 8 tools 
+ok   MCP with slash 
+ok   MCP search 
+ok   MCP preview 
+ok   order without confirmation refused 
+ok   MCP order 
+ok   same confirmation orders once 
+      1.7 s  'a masala dosa' -> "I couldn't get an answer from my language model. Nothing was ordered. Please try again." awaiting=None error=llm_unavailable ordered=False
+ok   a failing model is explained, nothing ordered 
+ok   login limit counts per visitor [401, 401, 401, 401, 401, 401, 401, 401, 401, 401, 401, 401]
+ok   a made-up X-Forwarded-For does not help [401, 401, 401, 401, 401, 401, 401, 401, 401, 401, 429, 429]
+ok   MCP refuses foreign origins 403
+ok   no token, key or password in the log 
+     memory 150.4MiB / 512MiB | user twiggy
+     stopped in 3 s, exit 0
+ALL OK 0

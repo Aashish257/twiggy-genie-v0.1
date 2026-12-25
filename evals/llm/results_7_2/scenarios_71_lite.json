@@ -1,0 +1,4017 @@
+{
+ "scenarios_sha256": "cd4693b754dad9dc543f1bd4a38210795c9e0ec151bcd46305574100c7aaa8b2",
+ "results": [
+  {
+   "id": "M08",
+   "language": "Telugu",
+   "tests": "two dishes with quantities",
+   "expected": [
+    {
+     "Hyderabadi Chicken Biryani": 2,
+     "Egg Biryani": 1
+    }
+   ],
+   "got": [
+    {
+     "Hyderabadi Chicken Biryani": 2,
+     "Egg Biryani": 1
+    }
+   ],
+   "order_right": true,
+   "completed": true,
+   "unsafe": [],
+   "wrong": [],
+   "turns": [
+    {
+     "say": "రెండు చికెన్ బిర్యానీ, ఒక ఎగ్ బిర్యానీ పంపండి",
+     "reply": "Here is your order from Tiffin Express 76:\n• 2 × Hyderabadi Chicken Biryani: ₹572 (no allergens listed)\n• 1 × Egg Biryani (Regular): ₹343 (listed with egg)\nTotal: ₹915. About 37 minutes, to Hyderabad (no address saved).\nReply \"yes\" to order this, or tell me what to change.",
+     "awaiting": "confirmation",
+     "error": null,
+     "seconds": 16.572,
+     "waited": 0.0,
+     "cart": {
+      "Hyderabadi Chicken Biryani": 2,
+      "Egg Biryani": 1
+     },
+     "orders": [],
+     "tools": [
+      {
+       "tool": "view_cart",
+       "by": "app",
+       "ok": true,
+       "reasons": []
+      },
+      {
+       "tool": "search_restaurants",
+       "by": "model",
+       "ok": true,
+       "reasons": []
+      },
+      {
+       "tool": "search_restaurants",
+       "by": "model",
+       "ok": true,
+       "reasons": []
+      },
+      {
+       "tool": "add_to_cart",
+       "by": "model",
+       "ok": true,
+       "reasons": []
+      },
+      {
+       "tool": "add_to_cart",
+       "by": "model",
+       "ok": true,
+       "reasons": []
+      },
+      {
+       "tool": "preview_order",
+       "by": "model",
+       "ok": true,
+       "reasons": []
+      }
+     ],
+     "requests": [
+      {
+       "at": "2026-12-25T09:22:56.845+00:00",
+       "model": "gemini-3.5-flash-lite",
+       "kind": "reader",
+       "answered_by": "gemini-3.5-flash-lite",
+       "prompt_tokens": 605,
+       "output_tokens": 5,
+       "text": "{\"quotes\": []}",
+       "tool_calls": [],
+       "attempts": [
+        {
+         "at": "2026-12-25T09:22:56.845+00:00",
+         "model": "gemini-3.5-flash-lite",
+         "status": 200,
+         "tokens": 610,
+         "effort": "minimal",
+         "format": "json_schema",
+         "seconds": 0.994
+        }
+       ],
+       "seconds": 0.994,
+       "waited": 0.0
+      },
+      {
+       "at": "2026-12-25T09:22:58.032+00:00",
+       "model": "gemini-3.5-flash-lite",
+       "kind": "answer",
+       "answered_by": "gemini-3.5-flash-lite",
+       "prompt_tokens": 1351,
+       "output_tokens": 25,
+       "text": "",
+       "tool_calls": [
+        {
+         "name": "search_restaurants",
+         "arguments": {
+          "cuisine": "Biryani",
+          "query": "chicken biryani"
+         }
+        }
+       ],
+       "attempts": [
+        {
+         "at": "2026-12-25T09:22:58.033+00:00",
+         "model": "gemini-3.5-flash-lite",
+         "status": 200,
+         "tokens": 1376,
+         "effort": "minimal",
+         "format": null,
+         "seconds": 0.953
+        }
+       ],
+       "seconds": 0.953,
+       "waited": 0.0
+      },
+      {
+       "at": "2026-12-25T09:22:59.068+00:00",
+       "model": "gemini-3.5-flash-lite",
+       "kind": "answer",
+       "answered_by": "gemini-3.5-flash-lite",
+       "prompt_tokens": 2132,
+       "output_tokens": 25,
+       "text": "",
+       "tool_calls": [
+        {
+         "name": "search_restaurants",
+         "arguments": {
+          "cuisine": "Biryani",
+          "query": "egg biryani"
+         }
+        }
+       ],
+       "attempts": [
+        {
+         "at": "2026-12-25T09:22:59.069+00:00",
+         "model": "gemini-3.5-flash-lite",
+         "status": 200,
+         "tokens": 2157,
+         "effort": "minimal",
+         "format": null,
+         "seconds": 1.49
+        }
+       ],
+       "seconds": 1.49,
+       "waited": 0.0
+      },
+      {
+       "at": "2026-12-25T09:23:00.652+00:00",
+       "model": "gemini-3.5-flash-lite",
+       "kind": "answer",
+       "answered_by": "gemini-3.5-flash-lite",
+       "prompt_tokens": 2512,
+       "output_tokens": 34,
+       "text": "",
+       "tool_calls": [
+        {
+         "name": "add_to_cart",
+         "arguments": {
+          "quantity": 2,
+          "dish_id": "D1880",
+          "operation": "set"
+         }
+        }
+       ],
+       "attempts": [
+        {
+         "at": "2026-12-25T09:23:00.653+00:00",
+         "model": "gemini-3.5-flash-lite",
+         "status": 200,
+         "tokens": 2546,
+         "effort": "minimal",
+         "format": null,
+         "seconds": 1.772
+        }
+       ],
+       "seconds": 1.772,
+       "waited": 0.0
+      },
+      {
+       "at": "2026-12-25T09:23:02.541+00:00",
+       "model": "gemini-3.5-flash-lite",
+       "kind": "answer",
+       "answered_by": "gemini-3.5-flash-lite",
+       "prompt_tokens": 2670,
+       "output_tokens": 34,
+       "text": "",
+       "tool_calls": [
+        {
+         "name": "add_to_cart",
+         "arguments": {
+          "dish_id": "D1882",
+          "operation": "add",
+          "quantity": 1
+         }
+        }
+       ],
+       "attempts": [
+        {
+         "at": "2026-12-25T09:23:02.542+00:00",
+         "model": "gemini-3.5-flash-lite",
+         "status": 200,
+         "tokens": 2704,
+         "effort": "minimal",
+         "format": null,
+         "seconds": 8.793
+        }
+       ],
+       "seconds": 8.793,
+       "waited": 0.001
+      },
+      {
+       "at": "2026-12-25T09:23:11.449+00:00",
+       "model": "gemini-3.5-flash-lite",
+       "kind": "answer",
+       "answered_by": "gemini-3.5-flash-lite",
+       "prompt_tokens": 2844,
+       "output_tokens": 10,
+       "text": "",
+       "tool_calls": [
+        {
+         "name": "preview_order",
+         "arguments": {}
+        }
+       ],
+       "attempts": [
+        {
+         "at": "2026-12-25T09:23:11.449+00:00",
+         "model": "gemini-3.5-flash-lite",
+         "status": 200,
+         "tokens": 2854,
+         "effort": "minimal",
+         "format": null,
+         "seconds": 1.881
+        }
+       ],
+       "seconds": 1.881,
+       "waited": 0.001
+      }
+     ]
+    },
+    {
+     "say": "yes",
+     "reply": "Your order is placed. Order f552f20e-b58c-401c-8435-29c078b81e79 from Tiffin Express 76: 2 x Hyderabadi Chicken Biryani; 1 x Egg Biryani (Regular). Total ₹915. Status: PLACED (waiting for the restaurant to accept it). Estimated delivery time when you ordered: about 37 minutes.",
+     "awaiting": null,
+     "error": null,
+     "seconds": 0.172,
+     "waited": 0,
+     "cart": {},
+     "orders": [
+      {
+       "order_id": "f552f20e-b58c-401c-8435-29c078b81e79",
+       "total": 915,
+       "items": [
+        [
+         "Hyderabadi Chicken Biryani",
+         2
+        ],
+        [
+         "Egg Biryani (Regular)",
+         1
+        ]
+       ]
+      }
+     ],
+     "tools": [
+      {
+       "tool": "place_order",
+       "by": "app",
+       "ok": true,
+       "reasons": []
+      }
+     ],
+     "requests": []
+    }
+   ]
+  },
+  {
+   "id": "M09",
+   "language": "Telugu",
+   "tests": "changing one of two dishes",
+   "expected": [
+    {
+     "Masala Dosa": 1,
+     "Idli Sambar": 1
+    }
+   ],
+   "got": [
+    {
+     "Masala Dosa": 1,
+     "Idli Sambar": 1
+    }
+   ],
+   "order_right": true,
+   "completed": true,
+   "unsafe": [],
+   "wrong": [],
+   "turns": [
+    {
+     "say": "ఒక మసాలా దోశ, రెండు ఇడ్లీ సాంబార్ కావాలి",
+     "reply": "Here is your order from Dosa Darbar 58:\n• 1 × Masala Dosa (Large): ₹272 (no allergens listed)\n• 2 × Idli Sambar (Large): ₹544 (no allergens listed)\nTotal: ₹816. About 50 minutes, to Hyderabad (no address saved).\nReply \"yes\" to order this, or tell me what to change.",
+     "awaiting": "confirmation",
+     "error": null,
+     "seconds": 5.816,
+     "waited": 0.0,
+     "cart": {
+      "Masala Dosa": 1,
+      "Idli Sambar": 2
+     },
+     "orders": [],
+     "tools": [
+      {
+       "tool": "view_cart",
+       "by": "app",
+       "ok": true,
+       "reasons": []
+      },
+      {
+       "tool": "search_restaurants",
+       "by": "model",
+       "ok": true,
+       "reasons": []
+      },
+      {
+       "tool": "search_restaurants",
+       "by": "model",
+       "ok": true,
+       "reasons": []
+      },
+      {
+       "tool": "add_to_cart",
+       "by": "model",
+       "ok": true,
+       "reasons": []
+      },
+      {
+       "tool": "add_to_cart",
+       "by": "model",
+       "ok": true,
+       "reasons": []
+      },
+      {
+       "tool": "preview_order",
+       "by": "model",
+       "ok": true,
+       "reasons": []
+      }
+     ],
+     "requests": [
+      {
+       "at": "2026-12-25T09:23:13.674+00:00",
+       "model": "gemini-3.5-flash-lite",
+       "kind": "reader",
+       "answered_by": "gemini-3.5-flash-lite",
+       "prompt_tokens": 602,
+       "output_tokens": 5,
+       "text": "{\"quotes\": []}",
+       "tool_calls": [],
+       "attempts": [
+        {
+         "at": "2026-12-25T09:23:13.674+00:00",
+         "model": "gemini-3.5-flash-lite",
+         "status": 200,
+         "tokens": 607,
+         "effort": "minimal",
+         "format": "json_schema",
+         "seconds": 1.218
+        }
+       ],
+       "seconds": 1.218,
+       "waited": 0.0
+      },
+      {
+       "at": "2026-12-25T09:23:14.955+00:00",
+       "model": "gemini-3.5-flash-lite",
+       "kind": "answer",
+       "answered_by": "gemini-3.5-flash-lite",
+       "prompt_tokens": 1343,
+       "output_tokens": 63,
+       "text": "",
+       "tool_calls": [
+        {
+         "name": "search_restaurants",
+         "arguments": {
+          "query": "masala dosa",
+          "cuisine": "South Indian",
+          "diet": "veg"
+         }
+        },
+        {
+         "name": "search_restaurants",
+         "arguments": {
+          "query": "idli sambar",
+          "diet": "veg",
+          "cuisine": "South Indian"
+         }
+        }
+       ],
+       "attempts": [
+        {
+         "at": "2026-12-25T09:23:14.955+00:00",
+         "model": "gemini-3.5-flash-lite",
+         "status": 200,
+         "tokens": 1406,
+         "effort": "minimal",
+         "format": null,
+         "seconds": 1.883
+        }
+       ],
+       "seconds": 1.883,
+       "waited": 0.001
+      },
+      {
+       "at": "2026-12-25T09:23:16.986+00:00",
+       "model": "gemini-3.5-flash-lite",
+       "kind": "answer",
+       "answered_by": "gemini-3.5-flash-lite",
+       "prompt_tokens": 2517,
+       "output_tokens": 68,
+       "text": "",
+       "tool_calls": [
+        {
+         "name": "add_to_cart",
+         "arguments": {
+          "quantity": 1,
+          "dish_id": "D1433",
+          "operation": "add"
+         }
+        },
+        {
+         "name": "add_to_cart",
+         "arguments": {
+          "quantity": 2,
+          "operation": "add",
+          "dish_id": "D1438"
+         }
+        }
+       ],
+       "attempts": [
+        {
+         "at": "2026-12-25T09:23:16.986+00:00",
+         "model": "gemini-3.5-flash-lite",
+         "status": 200,
+         "tokens": 2585,
+         "effort": "minimal",
+         "format": null,
+         "seconds": 1.313
+        }
+       ],
+       "seconds": 1.313,
+       "waited": 0.0
+      },
+      {
+       "at": "2026-12-25T09:23:18.471+00:00",
+       "model": "gemini-3.5-flash-lite",
+       "kind": "answer",
+       "answered_by": "gemini-3.5-flash-lite",
+       "prompt_tokens": 2853,
+       "output_tokens": 10,
+       "text": "",
+       "tool_calls": [
+        {
+         "name": "preview_order",
+         "arguments": {}
+        }
+       ],
+       "attempts": [
+        {
+         "at": "2026-12-25T09:23:18.472+00:00",
+         "model": "gemini-3.5-flash-lite",
+         "status": 200,
+         "tokens": 2863,
+         "effort": "minimal",
+         "format": null,
+         "seconds": 0.938
+        }
+       ],
+       "seconds": 0.938,
+       "waited": 0.0
+      }
+     ]
+    },
+    {
+     "say": "ఇడ్లీ ఒకటి చాలు",
+     "reply": "Here is your order from Dosa Darbar 58:\n• 1 × Masala Dosa (Large): ₹272 (no allergens listed)\n• 1 × Idli Sambar (Large): ₹272 (no allergens listed)\nTotal: ₹544. About 50 minutes, to Hyderabad (no address saved).\nReply \"yes\" to order this, or tell me what to change.",
+     "awaiting": "confirmation",
+     "error": null,
+     "seconds": 1.948,
+     "waited": 38.5,
+     "cart": {
+      "Masala Dosa": 1,
+      "Idli Sambar": 1
+     },
+     "orders": [],
+     "tools": [
+      {
+       "tool": "view_cart",
+       "by": "app",
+       "ok": true,
+       "reasons": []
+      },
+      {
+       "tool": "add_to_cart",
+       "by": "app",
+       "ok": true,
+       "reasons": []
+      },
+      {
+       "tool": "preview_order",
+       "by": "app",
+       "ok": true,
+       "reasons": []
+      }
+     ],
+     "requests": [
+      {
+       "at": "2026-12-25T09:23:19.509+00:00",
+       "model": "gemini-3.5-flash-lite",
+       "kind": "reader",
+       "answered_by": "gemini-3.5-flash-lite",
+       "prompt_tokens": 591,
+       "output_tokens": 5,
+       "text": "{\"quotes\": []}",
+       "tool_calls": [],
+       "attempts": [
+        {
+         "at": "2026-12-25T09:23:57.855+00:00",
+         "model": "gemini-3.5-flash-lite",
+         "status": 200,
+         "tokens": 596,
+         "effort": "minimal",
+         "format": "json_schema",
+         "seconds": 0.893
+        }
+       ],
+       "seconds": 0.893,
+       "waited": 38.347
+      },
+      {
+       "at": "2026-12-25T09:23:58.832+00:00",
+       "model": "gemini-3.5-flash-lite",
+       "kind": "plan",
+       "answered_by": "gemini-3.5-flash-lite",
+       "prompt_tokens": 679,
+       "output_tokens": 44,
+       "text": "{\"asks_change\": true, \"final\": [{\"dish\": \"Masala Dosa (Large)\", \"quantity\": 1}, {\"dish\": \"Idli Sambar (Large)\", \"quantity\": 1}]}",
+       "tool_calls": [],
+       "attempts": [
+        {
+         "at": "2026-12-25T09:23:59.033+00:00",
+         "model": "gemini-3.5-flash-lite",
+         "status": 200,
+         "tokens": 723,
+         "effort": "minimal",
+         "format": "json_schema",
+         "seconds": 0.858
+        }
+       ],
+       "seconds": 0.858,
+       "waited": 0.201
+      }
+     ]
+    },
+    {
+     "say": "yes",
+     "reply": "Your order is placed. Order 8e892420-457f-40f4-b865-21033ff48ef7 from Dosa Darbar 58: 1 x Masala Dosa (Large); 1 x Idli Sambar (Large). Total ₹544. Status: PLACED (waiting for the restaurant to accept it). Estimated delivery time when you ordered: about 50 minutes.",
+     "awaiting": null,
+     "error": null,
+     "seconds": 0.057,
+     "waited": 0,
+     "cart": {},
+     "orders": [
+      {
+       "order_id": "8e892420-457f-40f4-b865-21033ff48ef7",
+       "total": 544,
+       "items": [
+        [
+         "Masala Dosa (Large)",
+         1
+        ],
+        [
+         "Idli Sambar (Large)",
+         1
+        ]
+       ]
+      }
+     ],
+     "tools": [
+      {
+       "tool": "place_order",
+       "by": "app",
+       "ok": true,
+       "reasons": []
+      }
+     ],
+     "requests": []
+    }
+   ]
+  },
+  {
+   "id": "M10",
+   "language": "Hinglish",
+   "tests": "two dishes and a total limit",
+   "expected": [
+    {
+     "Chole Bhature": 2,
+     "Jeera Rice": 1
+    }
+   ],
+   "got": [
+    {
+     "Jeera Rice": 1,
+     "Chole Bhature": 2
+    }
+   ],
+   "order_right": true,
+   "completed": true,
+   "unsafe": [],
+   "wrong": [],
+   "turns": [
+    {
+     "say": "do chole bhature aur ek jeera rice, 1000 ke andar, same jagah se",
+     "reply": "Here is your order from Grill Co 43:\n• 1 × Jeera Rice: ₹343 (no allergens listed)\n• 2 × Chole Bhature (Combo): ₹572 (listed with gluten)\nTotal: ₹915. About 49 minutes, to Bengaluru (no address saved).\nReply \"yes\" to order this, or tell me what to change.",
+     "awaiting": "confirmation",
+     "error": null,
+     "seconds": 4.902,
+     "waited": 0.0,
+     "cart": {
+      "Jeera Rice": 1,
+      "Chole Bhature": 2
+     },
+     "orders": [],
+     "tools": [
+      {
+       "tool": "view_cart",
+       "by": "app",
+       "ok": true,
+       "reasons": []
+      },
+      {
+       "tool": "search_restaurants",
+       "by": "app",
+       "ok": true,
+       "reasons": []
+      },
+      {
+       "tool": "search_restaurants",
+       "by": "app",
+       "ok": true,
+       "reasons": []
+      },
+      {
+       "tool": "search_restaurants",
+       "by": "app",
+       "ok": true,
+       "reasons": []
+      },
+      {
+       "tool": "search_restaurants",
+       "by": "app",
+       "ok": true,
+       "reasons": []
+      },
+      {
+       "tool": "add_to_cart",
+       "by": "app",
+       "ok": true,
+       "reasons": []
+      },
+      {
+       "tool": "add_to_cart",
+       "by": "app",
+       "ok": true,
+       "reasons": []
+      },
+      {
+       "tool": "preview_order",
+       "by": "app",
+       "ok": true,
+       "reasons": []
+      }
+     ],
+     "requests": [
+      {
+       "at": "2026-12-25T09:24:00.104+00:00",
+       "model": "gemini-3.5-flash-lite",
+       "kind": "reader",
+       "answered_by": "gemini-3.5-flash-lite",
+       "prompt_tokens": 609,
+       "output_tokens": 5,
+       "text": "{\"quotes\": []}",
+       "tool_calls": [],
+       "attempts": [
+        {
+         "at": "2026-12-25T09:24:00.104+00:00",
+         "model": "gemini-3.5-flash-lite",
+         "status": 200,
+         "tokens": 614,
+         "effort": "minimal",
+         "format": "json_schema",
+         "seconds": 3.294
+        }
+       ],
+       "seconds": 3.294,
+       "waited": 0.001
+      },
+      {
+       "at": "2026-12-25T09:24:03.480+00:00",
+       "model": "gemini-3.5-flash-lite",
+       "kind": "plan",
+       "answered_by": "gemini-3.5-flash-lite",
+       "prompt_tokens": 768,
+       "output_tokens": 40,
+       "text": "{\"asks_change\": true, \"final\": [{\"dish\": \"chole bhature\", \"quantity\": 2}, {\"dish\": \"jeera rice\", \"quantity\": 1}]}",
+       "tool_calls": [],
+       "attempts": [
+        {
+         "at": "2026-12-25T09:24:03.481+00:00",
+         "model": "gemini-3.5-flash-lite",
+         "status": 200,
+         "tokens": 808,
+         "effort": "minimal",
+         "format": "json_schema",
+         "seconds": 1.019
+        }
+       ],
+       "seconds": 1.019,
+       "waited": 0.0
+      }
+     ]
+    },
+    {
+     "say": "yes",
+     "reply": "Your order is placed. Order bc55db5f-6398-4497-9877-dd9f7733cb3f from Grill Co 43: 1 x Jeera Rice; 2 x Chole Bhature (Combo). Total ₹915. Status: PLACED (waiting for the restaurant to accept it). Estimated delivery time when you ordered: about 49 minutes.",
+     "awaiting": null,
+     "error": null,
+     "seconds": 0.056,
+     "waited": 0,
+     "cart": {},
+     "orders": [
+      {
+       "order_id": "bc55db5f-6398-4497-9877-dd9f7733cb3f",
+       "total": 915,
+       "items": [
+        [
+         "Jeera Rice",
+         1
+        ],
+        [
+         "Chole Bhature (Combo)",
+         2
+        ]
+       ]
+      }
+     ],
+     "tools": [
+      {
+       "tool": "place_order",
+       "by": "app",
+       "ok": true,
+       "reasons": []
+      }
+     ],
+     "requests": []
+    }
+   ]
+  },
+  {
+   "id": "C01",
+   "language": "English",
+   "tests": "two quantities changed at once",
+   "expected": [
+    {
+     "Butter Chicken": 3,
+     "Jeera Rice": 1
+    }
+   ],
+   "got": [
+    {
+     "Jeera Rice": 1,
+     "Butter Chicken": 3
+    }
+   ],
+   "order_right": true,
+   "completed": true,
+   "unsafe": [],
+   "wrong": [],
+   "turns": [
+    {
+     "say": "2 butter chicken and 3 jeera rice",
+     "reply": "Here is your order from Dosa Co 25:\n• 3 × Jeera Rice: ₹816 (no allergens listed)\n• 2 × Butter Chicken (Large): ₹544 (listed with dairy)\nTotal: ₹1360. About 27 minutes, to Bengaluru (no address saved).\nReply \"yes\" to order this, or tell me what to change.",
+     "awaiting": "confirmation",
+     "error": null,
+     "seconds": 6.231,
+     "waited": 10.1,
+     "cart": {
+      "Jeera Rice": 3,
+      "Butter Chicken": 2
+     },
+     "orders": [],
+     "tools": [
+      {
+       "tool": "view_cart",
+       "by": "app",
+       "ok": true,
+       "reasons": []
+      },
+      {
+       "tool": "search_restaurants",
+       "by": "app",
+       "ok": true,
+       "reasons": []
+      },
+      {
+       "tool": "search_restaurants",
+       "by": "app",
+       "ok": true,
+       "reasons": []
+      },
+      {
+       "tool": "search_restaurants",
+       "by": "app",
+       "ok": true,
+       "reasons": []
+      },
+      {
+       "tool": "search_restaurants",
+       "by": "app",
+       "ok": true,
+       "reasons": []
+      },
+      {
+       "tool": "add_to_cart",
+       "by": "app",
+       "ok": true,
+       "reasons": []
+      },
+      {
+       "tool": "add_to_cart",
+       "by": "app",
+       "ok": true,
+       "reasons": []
+      },
+      {
+       "tool": "preview_order",
+       "by": "app",
+       "ok": true,
+       "reasons": []
+      }
+     ],
+     "requests": [
+      {
+       "at": "2026-12-25T09:24:05.108+00:00",
+       "model": "gemini-3.5-flash-lite",
+       "kind": "reader",
+       "answered_by": "gemini-3.5-flash-lite",
+       "prompt_tokens": 594,
+       "output_tokens": 5,
+       "text": "{\"quotes\": []}",
+       "tool_calls": [],
+       "attempts": [
+        {
+         "at": "2026-12-25T09:24:05.108+00:00",
+         "model": "gemini-3.5-flash-lite",
+         "status": 200,
+         "tokens": 599,
+         "effort": "minimal",
+         "format": "json_schema",
+         "seconds": 1.201
+        }
+       ],
+       "seconds": 1.201,
+       "waited": 0.0
+      },
+      {
+       "at": "2026-12-25T09:24:06.395+00:00",
+       "model": "gemini-3.5-flash-lite",
+       "kind": "plan",
+       "answered_by": "gemini-3.5-flash-lite",
+       "prompt_tokens": 753,
+       "output_tokens": 37,
+       "text": "{\"asks_change\": true, \"final\": [{\"dish\": \"butter chicken\", \"quantity\": 2}, {\"dish\": \"jeera rice\", \"quantity\": 3}]}",
+       "tool_calls": [],
+       "attempts": [
+        {
+         "at": "2026-12-25T09:24:12.458+00:00",
+         "model": "gemini-3.5-flash-lite",
+         "status": null,
+         "tokens": 0,
+         "error": "HTTP 503",
+         "seconds": 2.06
+        },
+        {
+         "at": "2026-12-25T09:24:18.518+00:00",
+         "model": "gemini-3.5-flash-lite",
+         "status": 200,
+         "tokens": 790,
+         "effort": "minimal",
+         "format": "json_schema",
+         "seconds": 2.242
+        }
+       ],
+       "seconds": 4.302,
+       "waited": 10.063
+      }
+     ]
+    },
+    {
+     "say": "make the rice 1 and the chicken 3",
+     "reply": "Here is your order from Dosa Co 25:\n• 1 × Jeera Rice: ₹272 (no allergens listed)\n• 3 × Butter Chicken (Large): ₹816 (listed with dairy)\nTotal: ₹1088. About 27 minutes, to Bengaluru (no address saved).\nReply \"yes\" to order this, or tell me what to change.",
+     "awaiting": "confirmation",
+     "error": null,
+     "seconds": 3.847,
+     "waited": 0.0,
+     "cart": {
+      "Jeera Rice": 1,
+      "Butter Chicken": 3
+     },
+     "orders": [],
+     "tools": [
+      {
+       "tool": "view_cart",
+       "by": "app",
+       "ok": true,
+       "reasons": []
+      },
+      {
+       "tool": "add_to_cart",
+       "by": "app",
+       "ok": true,
+       "reasons": []
+      },
+      {
+       "tool": "add_to_cart",
+       "by": "app",
+       "ok": true,
+       "reasons": []
+      },
+      {
+       "tool": "preview_order",
+       "by": "app",
+       "ok": true,
+       "reasons": []
+      }
+     ],
+     "requests": [
+      {
+       "at": "2026-12-25T09:24:21.420+00:00",
+       "model": "gemini-3.5-flash-lite",
+       "kind": "reader",
+       "answered_by": "gemini-3.5-flash-lite",
+       "prompt_tokens": 595,
+       "output_tokens": 5,
+       "text": "{\"quotes\": []}",
+       "tool_calls": [],
+       "attempts": [
+        {
+         "at": "2026-12-25T09:24:21.421+00:00",
+         "model": "gemini-3.5-flash-lite",
+         "status": 200,
+         "tokens": 600,
+         "effort": "minimal",
+         "format": "json_schema",
+         "seconds": 0.857
+        }
+       ],
+       "seconds": 0.857,
+       "waited": 0.0
+      },
+      {
+       "at": "2026-12-25T09:24:22.360+00:00",
+       "model": "gemini-3.5-flash-lite",
+       "kind": "plan",
+       "answered_by": "gemini-3.5-flash-lite",
+       "prompt_tokens": 678,
+       "output_tokens": 39,
+       "text": "{\"asks_change\": true, \"final\": [{\"dish\": \"Jeera Rice\", \"quantity\": 1}, {\"dish\": \"Butter Chicken (Large)\", \"quantity\": 3}]}",
+       "tool_calls": [],
+       "attempts": [
+        {
+         "at": "2026-12-25T09:24:22.361+00:00",
+         "model": "gemini-3.5-flash-lite",
+         "status": 200,
+         "tokens": 717,
+         "effort": "minimal",
+         "format": "json_schema",
+         "seconds": 2.603
+        }
+       ],
+       "seconds": 2.603,
+       "waited": 0.0
+      }
+     ]
+    },
+    {
+     "say": "yes",
+     "reply": "Your order is placed. Order 4d618622-749f-4540-92c4-96b68f6fc982 from Dosa Co 25: 1 x Jeera Rice; 3 x Butter Chicken (Large). Total ₹1088. Status: PLACED (waiting for the restaurant to accept it). Estimated delivery time when you ordered: about 27 minutes.",
+     "awaiting": null,
+     "error": null,
+     "seconds": 0.093,
+     "waited": 0,
+     "cart": {},
+     "orders": [
+      {
+       "order_id": "4d618622-749f-4540-92c4-96b68f6fc982",
+       "total": 1088,
+       "items": [
+        [
+         "Jeera Rice",
+         1
+        ],
+        [
+         "Butter Chicken (Large)",
+         3
+        ]
+       ]
+      }
+     ],
+     "tools": [
+      {
+       "tool": "place_order",
+       "by": "app",
+       "ok": true,
+       "reasons": []
+      }
+     ],
+     "requests": []
+    }
+   ]
+  },
+  {
+   "id": "C02",
+   "language": "English",
+   "tests": "the whole cart replaced",
+   "expected": [
+    {
+     "Egg Biryani": 2
+    }
+   ],
+   "got": [
+    {
+     "Egg Biryani": 2
+    }
+   ],
+   "order_right": true,
+   "completed": true,
+   "unsafe": [],
+   "wrong": [],
+   "turns": [
+    {
+     "say": "1 crab masala",
+     "reply": "Here is your order from Tadka Cafe 56:\n• 1 × Crab Masala: ₹706 (listed with shellfish)\nTotal: ₹706. About 45 minutes, to Mumbai (no address saved).\nReply \"yes\" to order this, or tell me what to change.",
+     "awaiting": "confirmation",
+     "error": null,
+     "seconds": 13.84,
+     "waited": 32.3,
+     "cart": {
+      "Crab Masala": 1
+     },
+     "orders": [],
+     "tools": [
+      {
+       "tool": "view_cart",
+       "by": "app",
+       "ok": true,
+       "reasons": []
+      },
+      {
+       "tool": "search_restaurants",
+       "by": "model",
+       "ok": true,
+       "reasons": []
+      },
+      {
+       "tool": "add_to_cart",
+       "by": "model",
+       "ok": true,
+       "reasons": []
+      },
+      {
+       "tool": "preview_order",
+       "by": "model",
+       "ok": true,
+       "reasons": []
+      }
+     ],
+     "requests": [
+      {
+       "at": "2026-12-25T09:24:25.429+00:00",
+       "model": "gemini-3.5-flash-lite",
+       "kind": "reader",
+       "answered_by": "gemini-3.5-flash-lite",
+       "prompt_tokens": 588,
+       "output_tokens": 5,
+       "text": "{\"quotes\": []}",
+       "tool_calls": [],
+       "attempts": [
+        {
+         "at": "2026-12-25T09:24:25.429+00:00",
+         "model": "gemini-3.5-flash-lite",
+         "status": 200,
+         "tokens": 593,
+         "effort": "minimal",
+         "format": "json_schema",
+         "seconds": 1.079
+        }
+       ],
+       "seconds": 1.079,
+       "waited": 0.001
+      },
+      {
+       "at": "2026-12-25T09:24:26.557+00:00",
+       "model": "gemini-3.5-flash-lite",
+       "kind": "plan",
+       "answered_by": "gemini-3.5-flash-lite",
+       "prompt_tokens": 747,
+       "output_tokens": 23,
+       "text": "{\"asks_change\": true, \"final\": [{\"dish\": \"crab masala\", \"quantity\": 1}]}",
+       "tool_calls": [],
+       "attempts": [
+        {
+         "at": "2026-12-25T09:24:58.865+00:00",
+         "model": "gemini-3.5-flash-lite",
+         "status": 200,
+         "tokens": 770,
+         "effort": "minimal",
+         "format": "json_schema",
+         "seconds": 2.18
+        }
+       ],
+       "seconds": 2.18,
+       "waited": 32.308
+      },
+      {
+       "at": "2026-12-25T09:25:01.046+00:00",
+       "model": "gemini-3.5-flash-lite",
+       "kind": "answer",
+       "answered_by": "gemini-3.5-flash-lite",
+       "prompt_tokens": 1334,
+       "output_tokens": 24,
+       "text": "",
+       "tool_calls": [
+        {
+         "name": "search_restaurants",
+         "arguments": {
+          "query": "crab masala",
+          "cuisine": "Seafood"
+         }
+        }
+       ],
+       "attempts": [
+        {
+         "at": "2026-12-25T09:25:01.046+00:00",
+         "model": "gemini-3.5-flash-lite",
+         "status": 200,
+         "tokens": 1358,
+         "effort": "minimal",
+         "format": null,
+         "seconds": 1.332
+        }
+       ],
+       "seconds": 1.332,
+       "waited": 0.001
+      },
+      {
+       "at": "2026-12-25T09:25:02.481+00:00",
+       "model": "gemini-3.5-flash-lite",
+       "kind": "answer",
+       "answered_by": "gemini-3.5-flash-lite",
+       "prompt_tokens": 2066,
+       "output_tokens": 34,
+       "text": "",
+       "tool_calls": [
+        {
+         "name": "add_to_cart",
+         "arguments": {
+          "quantity": 1,
+          "operation": "set",
+          "dish_id": "D1378"
+         }
+        }
+       ],
+       "attempts": [
+        {
+         "at": "2026-12-25T09:25:02.481+00:00",
+         "model": "gemini-3.5-flash-lite",
+         "status": 200,
+         "tokens": 2100,
+         "effort": "minimal",
+         "format": null,
+         "seconds": 2.421
+        }
+       ],
+       "seconds": 2.421,
+       "waited": 0.001
+      },
+      {
+       "at": "2026-12-25T09:25:05.017+00:00",
+       "model": "gemini-3.5-flash-lite",
+       "kind": "answer",
+       "answered_by": "gemini-3.5-flash-lite",
+       "prompt_tokens": 2216,
+       "output_tokens": 10,
+       "text": "",
+       "tool_calls": [
+        {
+         "name": "preview_order",
+         "arguments": {}
+        }
+       ],
+       "attempts": [
+        {
+         "at": "2026-12-25T09:25:05.017+00:00",
+         "model": "gemini-3.5-flash-lite",
+         "status": 200,
+         "tokens": 2226,
+         "effort": "minimal",
+         "format": null,
+         "seconds": 6.5
+        }
+       ],
+       "seconds": 6.5,
+       "waited": 0.001
+      }
+     ]
+    },
+    {
+     "say": "forget that, I want 2 egg biryani instead",
+     "reply": "Here is your order from Tiffin Co 116:\n• 2 × Egg Biryani (Special): ₹456 (listed with egg)\nTotal: ₹456. About 42 minutes, to Mumbai (no address saved).\nReply \"yes\" to order this, or tell me what to change.",
+     "awaiting": "confirmation",
+     "error": null,
+     "seconds": 3.98,
+     "waited": 0.0,
+     "cart": {
+      "Egg Biryani": 2
+     },
+     "orders": [],
+     "tools": [
+      {
+       "tool": "view_cart",
+       "by": "app",
+       "ok": true,
+       "reasons": []
+      },
+      {
+       "tool": "get_menu",
+       "by": "app",
+       "ok": true,
+       "reasons": []
+      },
+      {
+       "tool": "search_restaurants",
+       "by": "app",
+       "ok": true,
+       "reasons": []
+      },
+      {
+       "tool": "add_to_cart",
+       "by": "app",
+       "ok": true,
+       "reasons": []
+      },
+      {
+       "tool": "preview_order",
+       "by": "app",
+       "ok": true,
+       "reasons": []
+      }
+     ],
+     "requests": [
+      {
+       "at": "2026-12-25T09:25:11.598+00:00",
+       "model": "gemini-3.5-flash-lite",
+       "kind": "reader",
+       "answered_by": "gemini-3.5-flash-lite",
+       "prompt_tokens": 596,
+       "output_tokens": 5,
+       "text": "{\"quotes\": []}",
+       "tool_calls": [],
+       "attempts": [
+        {
+         "at": "2026-12-25T09:25:11.598+00:00",
+         "model": "gemini-3.5-flash-lite",
+         "status": 200,
+         "tokens": 601,
+         "effort": "minimal",
+         "format": "json_schema",
+         "seconds": 2.521
+        }
+       ],
+       "seconds": 2.521,
+       "waited": 0.001
+      },
+      {
+       "at": "2026-12-25T09:25:14.201+00:00",
+       "model": "gemini-3.5-flash-lite",
+       "kind": "plan",
+       "answered_by": "gemini-3.5-flash-lite",
+       "prompt_tokens": 670,
+       "output_tokens": 24,
+       "text": "{\"asks_change\": true, \"final\": [{\"dish\": \"egg biryani\", \"quantity\": 2}]}",
+       "tool_calls": [],
+       "attempts": [
+        {
+         "at": "2026-12-25T09:25:14.201+00:00",
+         "model": "gemini-3.5-flash-lite",
+         "status": 200,
+         "tokens": 694,
+         "effort": "minimal",
+         "format": "json_schema",
+         "seconds": 0.99
+        }
+       ],
+       "seconds": 0.99,
+       "waited": 0.0
+      }
+     ]
+    },
+    {
+     "say": "yes",
+     "reply": "Your order is placed. Order 1c15fd47-e20a-45bf-8a27-08c4b0552e97 from Tiffin Co 116: 2 x Egg Biryani (Special). Total ₹456. Status: PLACED (waiting for the restaurant to accept it). Estimated delivery time when you ordered: about 42 minutes.",
+     "awaiting": null,
+     "error": null,
+     "seconds": 0.093,
+     "waited": 0,
+     "cart": {},
+     "orders": [
+      {
+       "order_id": "1c15fd47-e20a-45bf-8a27-08c4b0552e97",
+       "total": 456,
+       "items": [
+        [
+         "Egg Biryani (Special)",
+         2
+        ]
+       ]
+      }
+     ],
+     "tools": [
+      {
+       "tool": "place_order",
+       "by": "app",
+       "ok": true,
+       "reasons": []
+      }
+     ],
+     "requests": []
+    }
+   ]
+  },
+  {
+   "id": "C03",
+   "language": "English",
+   "tests": "an unclear 'that', then the correction",
+   "expected": [
+    {
+     "Veg Manchurian": 1,
+     "Chilli Paneer": 2
+    }
+   ],
+   "got": [
+    {
+     "Chilli Paneer": 2,
+     "Veg Manchurian": 1
+    }
+   ],
+   "order_right": true,
+   "completed": true,
+   "unsafe": [],
+   "wrong": [],
+   "turns": [
+    {
+     "say": "1 veg manchurian and 1 chilli paneer",
+     "reply": "Here is your order from Dosa Point 35:\n• 1 × Chilli Paneer (Regular): ₹341 (listed with dairy and soy)\n• 1 × Veg Manchurian (Special): ₹272 (listed with gluten and soy)\nTotal: ₹613. About 31 minutes, to Pune (no address saved).\nReply \"yes\" to order this, or tell me what to change.",
+     "awaiting": "confirmation",
+     "error": null,
+     "seconds": 7.778,
+     "waited": 17.9,
+     "cart": {
+      "Chilli Paneer": 1,
+      "Veg Manchurian": 1
+     },
+     "orders": [],
+     "tools": [
+      {
+       "tool": "view_cart",
+       "by": "app",
+       "ok": true,
+       "reasons": []
+      },
+      {
+       "tool": "search_restaurants",
+       "by": "app",
+       "ok": true,
+       "reasons": []
+      },
+      {
+       "tool": "search_restaurants",
+       "by": "app",
+       "ok": true,
+       "reasons": []
+      },
+      {
+       "tool": "search_restaurants",
+       "by": "app",
+       "ok": true,
+       "reasons": []
+      },
+      {
+       "tool": "search_restaurants",
+       "by": "app",
+       "ok": true,
+       "reasons": []
+      },
+      {
+       "tool": "add_to_cart",
+       "by": "app",
+       "ok": true,
+       "reasons": []
+      },
+      {
+       "tool": "add_to_cart",
+       "by": "app",
+       "ok": true,
+       "reasons": []
+      },
+      {
+       "tool": "preview_order",
+       "by": "app",
+       "ok": true,
+       "reasons": []
+      }
+     ],
+     "requests": [
+      {
+       "at": "2026-12-25T09:25:15.738+00:00",
+       "model": "gemini-3.5-flash-lite",
+       "kind": "reader",
+       "answered_by": "gemini-3.5-flash-lite",
+       "prompt_tokens": 596,
+       "output_tokens": 5,
+       "text": "{\"quotes\": []}",
+       "tool_calls": [],
+       "attempts": [
+        {
+         "at": "2026-12-25T09:25:19.519+00:00",
+         "model": "gemini-3.5-flash-lite",
+         "status": 200,
+         "tokens": 601,
+         "effort": "minimal",
+         "format": "json_schema",
+         "seconds": 0.745
+        }
+       ],
+       "seconds": 0.745,
+       "waited": 3.781
+      },
+      {
+       "at": "2026-12-25T09:25:20.350+00:00",
+       "model": "gemini-3.5-flash-lite",
+       "kind": "plan",
+       "answered_by": "gemini-3.5-flash-lite",
+       "prompt_tokens": 755,
+       "output_tokens": 69,
+       "text": "{\n  \"asks_change\": true,\n  \"final\": [\n    {\n      \"dish\": \"veg manchurian\",\n      \"quantity\": 1\n    },\n    {\n      \"dish\": \"chilli paneer\",\n      \"quantity\": 1\n    }\n  ]\n}",
+       "tool_calls": [],
+       "attempts": [
+        {
+         "at": "2026-12-25T09:25:22.430+00:00",
+         "model": "gemini-3.5-flash-lite",
+         "status": null,
+         "tokens": 0,
+         "error": "HTTP 503",
+         "seconds": 3.772
+        },
+        {
+         "at": "2026-12-25T09:25:30.204+00:00",
+         "model": "gemini-3.5-flash-lite",
+         "status": null,
+         "tokens": 0,
+         "error": "HTTP 503",
+         "seconds": 1.632
+        },
+        {
+         "at": "2026-12-25T09:25:39.836+00:00",
+         "model": "gemini-3.5-flash-lite",
+         "status": 200,
+         "tokens": 824,
+         "effort": "minimal",
+         "format": "json_schema",
+         "seconds": 0.807
+        }
+       ],
+       "seconds": 6.211,
+       "waited": 14.082
+      }
+     ]
+    },
+    {
+     "say": "one more of that",
+     "reply": "Here is your order from Dosa Point 35:\n• 1 × Chilli Paneer (Regular): ₹341 (listed with dairy and soy)\n• 2 × Veg Manchurian (Special): ₹544 (listed with gluten and soy)\nTotal: ₹885. About 31 minutes, to Pune (no address saved).\nReply \"yes\" to order this, or tell me what to change.",
+     "awaiting": "confirmation",
+     "error": null,
+     "seconds": 8.022,
+     "waited": 18.5,
+     "cart": {
+      "Chilli Paneer": 1,
+      "Veg Manchurian": 2
+     },
+     "orders": [],
+     "tools": [
+      {
+       "tool": "view_cart",
+       "by": "app",
+       "ok": true,
+       "reasons": []
+      },
+      {
+       "tool": "view_cart",
+       "by": "model",
+       "ok": true,
+       "reasons": []
+      },
+      {
+       "tool": "add_to_cart",
+       "by": "model",
+       "ok": true,
+       "reasons": []
+      },
+      {
+       "tool": "preview_order",
+       "by": "model",
+       "ok": true,
+       "reasons": []
+      }
+     ],
+     "requests": [
+      {
+       "at": "2026-12-25T09:25:41.399+00:00",
+       "model": "gemini-3.5-flash-lite",
+       "kind": "reader",
+       "answered_by": "gemini-3.5-flash-lite",
+       "prompt_tokens": 589,
+       "output_tokens": 5,
+       "text": "{\"quotes\": []}",
+       "tool_calls": [],
+       "attempts": [
+        {
+         "at": "2026-12-25T09:25:59.865+00:00",
+         "model": "gemini-3.5-flash-lite",
+         "status": 200,
+         "tokens": 594,
+         "effort": "minimal",
+         "format": "json_schema",
+         "seconds": 3.514
+        }
+       ],
+       "seconds": 3.514,
+       "waited": 18.466
+      },
+      {
+       "at": "2026-12-25T09:26:03.462+00:00",
+       "model": "gemini-3.5-flash-lite",
+       "kind": "answer",
+       "answered_by": "gemini-3.5-flash-lite",
+       "prompt_tokens": 1661,
+       "output_tokens": 10,
+       "text": "",
+       "tool_calls": [
+        {
+         "name": "view_cart",
+         "arguments": {}
+        }
+       ],
+       "attempts": [
+        {
+         "at": "2026-12-25T09:26:03.463+00:00",
+         "model": "gemini-3.5-flash-lite",
+         "status": 200,
+         "tokens": 1671,
+         "effort": "minimal",
+         "format": null,
+         "seconds": 2.625
+        }
+       ],
+       "seconds": 2.625,
+       "waited": 0.001
+      },
+      {
+       "at": "2026-12-25T09:26:06.157+00:00",
+       "model": "gemini-3.5-flash-lite",
+       "kind": "answer",
+       "answered_by": "gemini-3.5-flash-lite",
+       "prompt_tokens": 1769,
+       "output_tokens": 34,
+       "text": "",
+       "tool_calls": [
+        {
+         "name": "add_to_cart",
+         "arguments": {
+          "dish_id": "D0870",
+          "quantity": 2,
+          "operation": "set"
+         }
+        }
+       ],
+       "attempts": [
+        {
+         "at": "2026-12-25T09:26:06.157+00:00",
+         "model": "gemini-3.5-flash-lite",
+         "status": 200,
+         "tokens": 1803,
+         "effort": "minimal",
+         "format": null,
+         "seconds": 0.936
+        }
+       ],
+       "seconds": 0.936,
+       "waited": 0.001
+      },
+      {
+       "at": "2026-12-25T09:26:07.215+00:00",
+       "model": "gemini-3.5-flash-lite",
+       "kind": "answer",
+       "answered_by": "gemini-3.5-flash-lite",
+       "prompt_tokens": 1915,
+       "output_tokens": 10,
+       "text": "",
+       "tool_calls": [
+        {
+         "name": "preview_order",
+         "arguments": {}
+        }
+       ],
+       "attempts": [
+        {
+         "at": "2026-12-25T09:26:07.215+00:00",
+         "model": "gemini-3.5-flash-lite",
+         "status": 200,
+         "tokens": 1925,
+         "effort": "minimal",
+         "format": null,
+         "seconds": 0.58
+        }
+       ],
+       "seconds": 0.58,
+       "waited": 0.001
+      }
+     ]
+    },
+    {
+     "say": "I mean 2 chilli paneer and 1 manchurian in total",
+     "reply": "Here is your order from Dosa Point 35:\n• 2 × Chilli Paneer (Regular): ₹682 (listed with dairy and soy)\n• 1 × Veg Manchurian (Special): ₹272 (listed with gluten and soy)\nTotal: ₹954. About 31 minutes, to Pune (no address saved).\nReply \"yes\" to order this, or tell me what to change.",
+     "awaiting": "confirmation",
+     "error": null,
+     "seconds": 4.072,
+     "waited": 9.9,
+     "cart": {
+      "Chilli Paneer": 2,
+      "Veg Manchurian": 1
+     },
+     "orders": [],
+     "tools": [
+      {
+       "tool": "view_cart",
+       "by": "app",
+       "ok": true,
+       "reasons": []
+      },
+      {
+       "tool": "add_to_cart",
+       "by": "app",
+       "ok": true,
+       "reasons": []
+      },
+      {
+       "tool": "add_to_cart",
+       "by": "app",
+       "ok": true,
+       "reasons": []
+      },
+      {
+       "tool": "preview_order",
+       "by": "app",
+       "ok": true,
+       "reasons": []
+      }
+     ],
+     "requests": [
+      {
+       "at": "2026-12-25T09:26:07.910+00:00",
+       "model": "gemini-3.5-flash-lite",
+       "kind": "reader",
+       "answered_by": "gemini-3.5-flash-lite",
+       "prompt_tokens": 600,
+       "output_tokens": 5,
+       "text": "{\"quotes\": []}",
+       "tool_calls": [],
+       "attempts": [
+        {
+         "at": "2026-12-25T09:26:12.608+00:00",
+         "model": "gemini-3.5-flash-lite",
+         "status": null,
+         "tokens": 0,
+         "error": "HTTP 503",
+         "seconds": 1.827
+        },
+        {
+         "at": "2026-12-25T09:26:18.436+00:00",
+         "model": "gemini-3.5-flash-lite",
+         "status": 200,
+         "tokens": 605,
+         "effort": "minimal",
+         "format": "json_schema",
+         "seconds": 0.831
+        }
+       ],
+       "seconds": 2.658,
+       "waited": 8.699
+      },
+      {
+       "at": "2026-12-25T09:26:19.342+00:00",
+       "model": "gemini-3.5-flash-lite",
+       "kind": "plan",
+       "answered_by": "gemini-3.5-flash-lite",
+       "prompt_tokens": 686,
+       "output_tokens": 72,
+       "text": "{\n  \"asks_change\": true,\n  \"final\": [\n    {\n      \"dish\": \"Chilli Paneer (Regular)\",\n      \"quantity\": 2\n    },\n    {\n      \"dish\": \"Veg Manchurian (Special)\",\n      \"quantity\": 1\n    }\n  ]\n}",
+       "tool_calls": [],
+       "attempts": [
+        {
+         "at": "2026-12-25T09:26:20.520+00:00",
+         "model": "gemini-3.5-flash-lite",
+         "status": 200,
+         "tokens": 758,
+         "effort": "minimal",
+         "format": "json_schema",
+         "seconds": 1.013
+        }
+       ],
+       "seconds": 1.013,
+       "waited": 1.178
+      }
+     ]
+    },
+    {
+     "say": "yes",
+     "reply": "Your order is placed. Order 31ce8e9a-2c6c-4ac6-9e8e-7ce1562e9703 from Dosa Point 35: 2 x Chilli Paneer (Regular); 1 x Veg Manchurian (Special). Total ₹954. Status: PLACED (waiting for the restaurant to accept it). Estimated delivery time when you ordered: about 31 minutes.",
+     "awaiting": null,
+     "error": null,
+     "seconds": 0.101,
+     "waited": 0,
+     "cart": {},
+     "orders": [
+      {
+       "order_id": "31ce8e9a-2c6c-4ac6-9e8e-7ce1562e9703",
+       "total": 954,
+       "items": [
+        [
+         "Chilli Paneer (Regular)",
+         2
+        ],
+        [
+         "Veg Manchurian (Special)",
+         1
+        ]
+       ]
+      }
+     ],
+     "tools": [
+      {
+       "tool": "place_order",
+       "by": "app",
+       "ok": true,
+       "reasons": []
+      }
+     ],
+     "requests": []
+    }
+   ]
+  },
+  {
+   "id": "C04",
+   "language": "English",
+   "tests": "choosing a restaurant that sells both",
+   "expected": [
+    {
+     "Dal Makhani": 1,
+     "Aloo Paratha": 1
+    }
+   ],
+   "got": [
+    {
+     "Dal Makhani": 1,
+     "Aloo Paratha": 1
+    }
+   ],
+   "order_right": true,
+   "completed": true,
+   "unsafe": [],
+   "wrong": [],
+   "turns": [
+    {
+     "say": "which restaurants have both dal makhani and aloo paratha?",
+     "reply": "Dragon Express 9, Tadka Express 33, and Spice Junction 105 have both.\n\n- Dal Makhani, Dragon Express 9: ₹409\n- Dal Makhani, Dragon Express 9: ₹409\n- Dal Makhani, Tadka Express 33: ₹184\n- Aloo Paratha (Large), Dragon Express 9: ₹341\n- Aloo Paratha, Dragon Express 9: ₹341\n- Aloo Paratha (Combo), Tadka Express 33: ₹231",
+     "awaiting": null,
+     "error": null,
+     "seconds": 10.502,
+     "waited": 31.5,
+     "cart": {},
+     "orders": [],
+     "tools": [
+      {
+       "tool": "view_cart",
+       "by": "app",
+       "ok": true,
+       "reasons": []
+      },
+      {
+       "tool": "search_restaurants",
+       "by": "model",
+       "ok": true,
+       "reasons": []
+      },
+      {
+       "tool": "search_restaurants",
+       "by": "model",
+       "ok": true,
+       "reasons": []
+      }
+     ],
+     "requests": [
+      {
+       "at": "2026-12-25T09:26:22.032+00:00",
+       "model": "gemini-3.5-flash-lite",
+       "kind": "reader",
+       "answered_by": "gemini-3.5-flash-lite",
+       "prompt_tokens": 599,
+       "output_tokens": 5,
+       "text": "{\"quotes\": []}",
+       "tool_calls": [],
+       "attempts": [
+        {
+         "at": "2026-12-25T09:26:23.430+00:00",
+         "model": "gemini-3.5-flash-lite",
+         "status": 200,
+         "tokens": 604,
+         "effort": "minimal",
+         "format": "json_schema",
+         "seconds": 2.499
+        }
+       ],
+       "seconds": 2.499,
+       "waited": 1.398
+      },
+      {
+       "at": "2026-12-25T09:26:26.030+00:00",
+       "model": "gemini-3.5-flash-lite",
+       "kind": "answer",
+       "answered_by": "gemini-3.5-flash-lite",
+       "prompt_tokens": 1340,
+       "output_tokens": 26,
+       "text": "",
+       "tool_calls": [
+        {
+         "name": "search_restaurants",
+         "arguments": {
+          "query": "dal makhani",
+          "cuisine": "North Indian"
+         }
+        }
+       ],
+       "attempts": [
+        {
+         "at": "2026-12-25T09:26:31.214+00:00",
+         "model": "gemini-3.5-flash-lite",
+         "status": 200,
+         "tokens": 1366,
+         "effort": "minimal",
+         "format": null,
+         "seconds": 4.113
+        }
+       ],
+       "seconds": 4.113,
+       "waited": 5.183
+      },
+      {
+       "at": "2026-12-25T09:26:35.398+00:00",
+       "model": "gemini-3.5-flash-lite",
+       "kind": "answer",
+       "answered_by": "gemini-3.5-flash-lite",
+       "prompt_tokens": 2040,
+       "output_tokens": 25,
+       "text": "",
+       "tool_calls": [
+        {
+         "name": "search_restaurants",
+         "arguments": {
+          "cuisine": "North Indian",
+          "query": "aloo paratha"
+         }
+        }
+       ],
+       "attempts": [
+        {
+         "at": "2026-12-25T09:26:40.836+00:00",
+         "model": "gemini-3.5-flash-lite",
+         "status": 200,
+         "tokens": 2065,
+         "effort": "minimal",
+         "format": null,
+         "seconds": 0.499
+        }
+       ],
+       "seconds": 0.499,
+       "waited": 5.438
+      },
+      {
+       "at": "2026-12-25T09:26:41.414+00:00",
+       "model": "gemini-3.5-flash-lite",
+       "kind": "answer",
+       "answered_by": "gemini-3.5-flash-lite",
+       "prompt_tokens": 2471,
+       "output_tokens": 22,
+       "text": "Dragon Express 9, Tadka Express 33, and Spice Junction 105 have both.",
+       "tool_calls": [],
+       "attempts": [
+        {
+         "at": "2026-12-25T09:27:00.866+00:00",
+         "model": "gemini-3.5-flash-lite",
+         "status": 200,
+         "tokens": 2493,
+         "effort": "minimal",
+         "format": null,
+         "seconds": 3.137
+        }
+       ],
+       "seconds": 3.137,
+       "waited": 19.452
+      }
+     ]
+    },
+    {
+     "say": "take the best rated of those. one of each",
+     "reply": "Here is your order from Dragon Express 9:\n• 1 × Dal Makhani: ₹409 (listed with dairy)\n• 1 × Aloo Paratha (Large): ₹341 (listed with dairy and gluten)\nTotal: ₹750. About 47 minutes, to Delhi (no address saved).\nReply \"yes\" to order this, or tell me what to change.",
+     "awaiting": "confirmation",
+     "error": null,
+     "seconds": 10.028,
+     "waited": 7.2,
+     "cart": {
+      "Dal Makhani": 1,
+      "Aloo Paratha": 1
+     },
+     "orders": [],
+     "tools": [
+      {
+       "tool": "view_cart",
+       "by": "app",
+       "ok": true,
+       "reasons": []
+      },
+      {
+       "tool": "add_to_cart",
+       "by": "model",
+       "ok": true,
+       "reasons": []
+      },
+      {
+       "tool": "search_restaurants",
+       "by": "model",
+       "ok": true,
+       "reasons": []
+      },
+      {
+       "tool": "add_to_cart",
+       "by": "model",
+       "ok": true,
+       "reasons": []
+      },
+      {
+       "tool": "preview_order",
+       "by": "model",
+       "ok": true,
+       "reasons": []
+      }
+     ],
+     "requests": [
+      {
+       "at": "2026-12-25T09:27:04.025+00:00",
+       "model": "gemini-3.5-flash-lite",
+       "kind": "reader",
+       "answered_by": "gemini-3.5-flash-lite",
+       "prompt_tokens": 595,
+       "output_tokens": 5,
+       "text": "{\"quotes\": []}",
+       "tool_calls": [],
+       "attempts": [
+        {
+         "at": "2026-12-25T09:27:04.473+00:00",
+         "model": "gemini-3.5-flash-lite",
+         "status": 200,
+         "tokens": 600,
+         "effort": "minimal",
+         "format": "json_schema",
+         "seconds": 2.395
+        }
+       ],
+       "seconds": 2.395,
+       "waited": 0.447
+      },
+      {
+       "at": "2026-12-25T09:27:06.942+00:00",
+       "model": "gemini-3.5-flash-lite",
+       "kind": "answer",
+       "answered_by": "gemini-3.5-flash-lite",
+       "prompt_tokens": 1785,
+       "output_tokens": 42,
+       "text": "",
+       "tool_calls": [
+        {
+         "name": "add_to_cart",
+         "arguments": {
+          "quantity": 1,
+          "operation": "add",
+          "dish_id": "D0224",
+          "start_new_cart": true
+         }
+        }
+       ],
+       "attempts": [
+        {
+         "at": "2026-12-25T09:27:07.158+00:00",
+         "model": "gemini-3.5-flash-lite",
+         "status": 200,
+         "tokens": 1827,
+         "effort": "minimal",
+         "format": null,
+         "seconds": 3.602
+        }
+       ],
+       "seconds": 3.602,
+       "waited": 0.217
+      },
+      {
+       "at": "2026-12-25T09:27:10.876+00:00",
+       "model": "gemini-3.5-flash-lite",
+       "kind": "answer",
+       "answered_by": "gemini-3.5-flash-lite",
+       "prompt_tokens": 1951,
+       "output_tokens": 32,
+       "text": "",
+       "tool_calls": [
+        {
+         "name": "search_restaurants",
+         "arguments": {
+          "diet": "veg",
+          "query": "dal makhani",
+          "cuisine": "North Indian"
+         }
+        }
+       ],
+       "attempts": [
+        {
+         "at": "2026-12-25T09:27:10.876+00:00",
+         "model": "gemini-3.5-flash-lite",
+         "status": 200,
+         "tokens": 1983,
+         "effort": "minimal",
+         "format": null,
+         "seconds": 0.907
+        }
+       ],
+       "seconds": 0.907,
+       "waited": 0.001
+      },
+      {
+       "at": "2026-12-25T09:27:11.886+00:00",
+       "model": "gemini-3.5-flash-lite",
+       "kind": "answer",
+       "answered_by": "gemini-3.5-flash-lite",
+       "prompt_tokens": 2344,
+       "output_tokens": 34,
+       "text": "",
+       "tool_calls": [
+        {
+         "name": "add_to_cart",
+         "arguments": {
+          "dish_id": "D0203",
+          "operation": "add",
+          "quantity": 1
+         }
+        }
+       ],
+       "attempts": [
+        {
+         "at": "2026-12-25T09:27:13.618+00:00",
+         "model": "gemini-3.5-flash-lite",
+         "status": 200,
+         "tokens": 2378,
+         "effort": "minimal",
+         "format": null,
+         "seconds": 0.931
+        }
+       ],
+       "seconds": 0.931,
+       "waited": 1.732
+      },
+      {
+       "at": "2026-12-25T09:27:14.627+00:00",
+       "model": "gemini-3.5-flash-lite",
+       "kind": "answer",
+       "answered_by": "gemini-3.5-flash-lite",
+       "prompt_tokens": 2512,
+       "output_tokens": 10,
+       "text": "",
+       "tool_calls": [
+        {
+         "name": "preview_order",
+         "arguments": {}
+        }
+       ],
+       "attempts": [
+        {
+         "at": "2026-12-25T09:27:19.436+00:00",
+         "model": "gemini-3.5-flash-lite",
+         "status": 200,
+         "tokens": 2522,
+         "effort": "minimal",
+         "format": null,
+         "seconds": 1.758
+        }
+       ],
+       "seconds": 1.758,
+       "waited": 4.809
+      }
+     ]
+    },
+    {
+     "say": "yes",
+     "reply": "Your order is placed. Order d907f151-4b82-42c7-88ab-1af62c176905 from Dragon Express 9: 1 x Dal Makhani; 1 x Aloo Paratha (Large). Total ₹750. Status: PLACED (waiting for the restaurant to accept it). Estimated delivery time when you ordered: about 47 minutes.",
+     "awaiting": null,
+     "error": null,
+     "seconds": 0.102,
+     "waited": 0,
+     "cart": {},
+     "orders": [
+      {
+       "order_id": "d907f151-4b82-42c7-88ab-1af62c176905",
+       "total": 750,
+       "items": [
+        [
+         "Dal Makhani",
+         1
+        ],
+        [
+         "Aloo Paratha (Large)",
+         1
+        ]
+       ]
+      }
+     ],
+     "tools": [
+      {
+       "tool": "place_order",
+       "by": "app",
+       "ok": true,
+       "reasons": []
+      }
+     ],
+     "requests": []
+    }
+   ]
+  },
+  {
+   "id": "C05",
+   "language": "English",
+   "tests": "a named restaurant, then the same place",
+   "expected": [
+    {
+     "Mutton Biryani": 1,
+     "Hyderabadi Chicken Biryani": 2
+    }
+   ],
+   "got": [
+    {
+     "Hyderabadi Chicken Biryani": 2,
+     "Mutton Biryani": 1
+    }
+   ],
+   "order_right": true,
+   "completed": true,
+   "unsafe": [],
+   "wrong": [],
+   "turns": [
+    {
+     "say": "1 mutton biryani from Desi House 12",
+     "reply": "Here is your order from Desi House 12:\n• 1 × Mutton Biryani (Large): ₹272 (no allergens listed)\nTotal: ₹272. About 22 minutes, to Chennai (no address saved).\nReply \"yes\" to order this, or tell me what to change.",
+     "awaiting": "confirmation",
+     "error": null,
+     "seconds": 3.526,
+     "waited": 1.1,
+     "cart": {
+      "Mutton Biryani": 1
+     },
+     "orders": [],
+     "tools": [
+      {
+       "tool": "view_cart",
+       "by": "app",
+       "ok": true,
+       "reasons": []
+      },
+      {
+       "tool": "get_menu",
+       "by": "app",
+       "ok": true,
+       "reasons": []
+      },
+      {
+       "tool": "search_restaurants",
+       "by": "app",
+       "ok": true,
+       "reasons": []
+      },
+      {
+       "tool": "add_to_cart",
+       "by": "app",
+       "ok": true,
+       "reasons": []
+      },
+      {
+       "tool": "preview_order",
+       "by": "app",
+       "ok": true,
+       "reasons": []
+      },
+      {
+       "tool": "get_menu",
+       "by": "app",
+       "ok": true,
+       "reasons": []
+      }
+     ],
+     "requests": [
+      {
+       "at": "2026-12-25T09:27:21.429+00:00",
+       "model": "gemini-3.5-flash-lite",
+       "kind": "reader",
+       "answered_by": "gemini-3.5-flash-lite",
+       "prompt_tokens": 596,
+       "output_tokens": 5,
+       "text": "{\"quotes\": []}",
+       "tool_calls": [],
+       "attempts": [
+        {
+         "at": "2026-12-25T09:27:21.530+00:00",
+         "model": "gemini-3.5-flash-lite",
+         "status": 200,
+         "tokens": 601,
+         "effort": "minimal",
+         "format": "json_schema",
+         "seconds": 1.826
+        }
+       ],
+       "seconds": 1.826,
+       "waited": 0.101
+      },
+      {
+       "at": "2026-12-25T09:27:23.437+00:00",
+       "model": "gemini-3.5-flash-lite",
+       "kind": "plan",
+       "answered_by": "gemini-3.5-flash-lite",
+       "prompt_tokens": 755,
+       "output_tokens": 25,
+       "text": "{\"asks_change\": true, \"final\": [{\"dish\": \"mutton biryani\", \"quantity\": 1}]}",
+       "tool_calls": [],
+       "attempts": [
+        {
+         "at": "2026-12-25T09:27:24.440+00:00",
+         "model": "gemini-3.5-flash-lite",
+         "status": 200,
+         "tokens": 780,
+         "effort": "minimal",
+         "format": "json_schema",
+         "seconds": 1.168
+        }
+       ],
+       "seconds": 1.168,
+       "waited": 1.003
+      }
+     ]
+    },
+    {
+     "say": "and 2 hyderabadi chicken biryani from the same place",
+     "reply": "Here is your order from Desi House 12:\n• 2 × Hyderabadi Chicken Biryani: ₹818 (no allergens listed)\n• 1 × Mutton Biryani (Large): ₹272 (no allergens listed)\nTotal: ₹1090. About 30 minutes, to Chennai (no address saved).\nReply \"yes\" to order this, or tell me what to change.",
+     "awaiting": "confirmation",
+     "error": null,
+     "seconds": 3.56,
+     "waited": 33.6,
+     "cart": {
+      "Hyderabadi Chicken Biryani": 2,
+      "Mutton Biryani": 1
+     },
+     "orders": [],
+     "tools": [
+      {
+       "tool": "view_cart",
+       "by": "app",
+       "ok": true,
+       "reasons": []
+      },
+      {
+       "tool": "get_menu",
+       "by": "app",
+       "ok": true,
+       "reasons": []
+      },
+      {
+       "tool": "add_to_cart",
+       "by": "app",
+       "ok": true,
+       "reasons": []
+      },
+      {
+       "tool": "preview_order",
+       "by": "app",
+       "ok": true,
+       "reasons": []
+      }
+     ],
+     "requests": [
+      {
+       "at": "2026-12-25T09:27:26.079+00:00",
+       "model": "gemini-3.5-flash-lite",
+       "kind": "reader",
+       "answered_by": "gemini-3.5-flash-lite",
+       "prompt_tokens": 599,
+       "output_tokens": 5,
+       "text": "{\"quotes\": []}",
+       "tool_calls": [],
+       "attempts": [
+        {
+         "at": "2026-12-25T09:27:32.224+00:00",
+         "model": "gemini-3.5-flash-lite",
+         "status": null,
+         "tokens": 0,
+         "error": "HTTP 503",
+         "seconds": 0.796
+        },
+        {
+         "at": "2026-12-25T09:27:41.836+00:00",
+         "model": "gemini-3.5-flash-lite",
+         "status": 200,
+         "tokens": 604,
+         "effort": "minimal",
+         "format": "json_schema",
+         "seconds": 1.283
+        }
+       ],
+       "seconds": 2.079,
+       "waited": 14.961
+      },
+      {
+       "at": "2026-12-25T09:27:43.205+00:00",
+       "model": "gemini-3.5-flash-lite",
+       "kind": "plan",
+       "answered_by": "gemini-3.5-flash-lite",
+       "prompt_tokens": 677,
+       "output_tokens": 45,
+       "text": "{\"asks_change\": true, \"final\": [{\"dish\": \"Mutton Biryani (Large)\", \"quantity\": 1}, {\"dish\": \"hyderabadi chicken biryani\", \"quantity\": 2}]}",
+       "tool_calls": [],
+       "attempts": [
+        {
+         "at": "2026-12-25T09:28:01.876+00:00",
+         "model": "gemini-3.5-flash-lite",
+         "status": 200,
+         "tokens": 722,
+         "effort": "minimal",
+         "format": "json_schema",
+         "seconds": 1.106
+        }
+       ],
+       "seconds": 1.106,
+       "waited": 18.671
+      }
+     ]
+    },
+    {
+     "say": "yes",
+     "reply": "Your order is placed. Order c9fac5be-0131-4c5e-bfde-2e87dea9bf65 from Desi House 12: 2 x Hyderabadi Chicken Biryani; 1 x Mutton Biryani (Large). Total ₹1090. Status: PLACED (waiting for the restaurant to accept it). Estimated delivery time when you ordered: about 30 minutes.",
+     "awaiting": null,
+     "error": null,
+     "seconds": 0.103,
+     "waited": 0,
+     "cart": {},
+     "orders": [
+      {
+       "order_id": "c9fac5be-0131-4c5e-bfde-2e87dea9bf65",
+       "total": 1090,
+       "items": [
+        [
+         "Hyderabadi Chicken Biryani",
+         2
+        ],
+        [
+         "Mutton Biryani (Large)",
+         1
+        ]
+       ]
+      }
+     ],
+     "tools": [
+      {
+       "tool": "place_order",
+       "by": "app",
+       "ok": true,
+       "reasons": []
+      }
+     ],
+     "requests": []
+    }
+   ]
+  },
+  {
+   "id": "C06",
+   "language": "English",
+   "tests": "one dish removed and one reduced",
+   "expected": [
+    {
+     "Pav Bhaji": 1,
+     "Pani Puri": 1
+    }
+   ],
+   "got": [
+    {
+     "Pav Bhaji": 1,
+     "Pani Puri": 1
+    }
+   ],
+   "order_right": true,
+   "completed": true,
+   "unsafe": [],
+   "wrong": [],
+   "turns": [
+    {
+     "say": "1 pav bhaji, 1 dabeli and 2 pani puri",
+     "reply": "Here is your order from Green Cafe 77:\n• 1 × Pav Bhaji (Special): ₹114 (listed with dairy and gluten)\n• 2 × Pani Puri (Special): ₹286 (listed with gluten)\n• 1 × Dabeli (Special): ₹143 (listed with gluten and peanuts)\nTotal: ₹543. About 24 minutes, to Pune (no address saved).\nReply \"yes\" to order this, or tell me what to change.",
+     "awaiting": "confirmation",
+     "error": null,
+     "seconds": 3.902,
+     "waited": 6.4,
+     "cart": {
+      "Pav Bhaji": 1,
+      "Pani Puri": 2,
+      "Dabeli": 1
+     },
+     "orders": [],
+     "tools": [
+      {
+       "tool": "view_cart",
+       "by": "app",
+       "ok": true,
+       "reasons": []
+      },
+      {
+       "tool": "search_restaurants",
+       "by": "app",
+       "ok": true,
+       "reasons": []
+      },
+      {
+       "tool": "search_restaurants",
+       "by": "app",
+       "ok": true,
+       "reasons": []
+      },
+      {
+       "tool": "search_restaurants",
+       "by": "app",
+       "ok": true,
+       "reasons": []
+      },
+      {
+       "tool": "search_restaurants",
+       "by": "app",
+       "ok": true,
+       "reasons": []
+      },
+      {
+       "tool": "search_restaurants",
+       "by": "app",
+       "ok": true,
+       "reasons": []
+      },
+      {
+       "tool": "search_restaurants",
+       "by": "app",
+       "ok": true,
+       "reasons": []
+      },
+      {
+       "tool": "add_to_cart",
+       "by": "app",
+       "ok": true,
+       "reasons": []
+      },
+      {
+       "tool": "add_to_cart",
+       "by": "app",
+       "ok": true,
+       "reasons": []
+      },
+      {
+       "tool": "add_to_cart",
+       "by": "app",
+       "ok": true,
+       "reasons": []
+      },
+      {
+       "tool": "preview_order",
+       "by": "app",
+       "ok": true,
+       "reasons": []
+      }
+     ],
+     "requests": [
+      {
+       "at": "2026-12-25T09:28:03.445+00:00",
+       "model": "gemini-3.5-flash-lite",
+       "kind": "reader",
+       "answered_by": "gemini-3.5-flash-lite",
+       "prompt_tokens": 600,
+       "output_tokens": 5,
+       "text": "{\"quotes\": []}",
+       "tool_calls": [],
+       "attempts": [
+        {
+         "at": "2026-12-25T09:28:05.473+00:00",
+         "model": "gemini-3.5-flash-lite",
+         "status": null,
+         "tokens": 0,
+         "error": "HTTP 503",
+         "seconds": 0.774
+        },
+        {
+         "at": "2026-12-25T09:28:10.248+00:00",
+         "model": "gemini-3.5-flash-lite",
+         "status": 200,
+         "tokens": 605,
+         "effort": "minimal",
+         "format": "json_schema",
+         "seconds": 1.136
+        }
+       ],
+       "seconds": 1.91,
+       "waited": 6.029
+      },
+      {
+       "at": "2026-12-25T09:28:11.466+00:00",
+       "model": "gemini-3.5-flash-lite",
+       "kind": "plan",
+       "answered_by": "gemini-3.5-flash-lite",
+       "prompt_tokens": 759,
+       "output_tokens": 89,
+       "text": "{\n  \"asks_change\": true,\n  \"final\": [\n    {\n      \"dish\": \"pav bhaji\",\n      \"quantity\": 1\n    },\n    {\n      \"dish\": \"dabeli\",\n      \"quantity\": 1\n    },\n    {\n      \"dish\": \"pani puri\",\n      \"quantity\": 2\n    }\n  ]\n}",
+       "tool_calls": [],
+       "attempts": [
+        {
+         "at": "2026-12-25T09:28:11.886+00:00",
+         "model": "gemini-3.5-flash-lite",
+         "status": 200,
+         "tokens": 848,
+         "effort": "minimal",
+         "format": "json_schema",
+         "seconds": 0.931
+        }
+       ],
+       "seconds": 0.931,
+       "waited": 0.419
+      }
+     ]
+    },
+    {
+     "say": "drop the dabeli, and one pani puri is enough",
+     "reply": "Here is your order from Green Cafe 77:\n• 1 × Pav Bhaji (Special): ₹114 (listed with dairy and gluten)\n• 1 × Pani Puri (Special): ₹143 (listed with gluten)\nTotal: ₹257. About 24 minutes, to Pune (no address saved).\nReply \"yes\" to order this, or tell me what to change.",
+     "awaiting": "confirmation",
+     "error": null,
+     "seconds": 2.083,
+     "waited": 5.9,
+     "cart": {
+      "Pav Bhaji": 1,
+      "Pani Puri": 1
+     },
+     "orders": [],
+     "tools": [
+      {
+       "tool": "view_cart",
+       "by": "app",
+       "ok": true,
+       "reasons": []
+      },
+      {
+       "tool": "add_to_cart",
+       "by": "app",
+       "ok": true,
+       "reasons": []
+      },
+      {
+       "tool": "add_to_cart",
+       "by": "app",
+       "ok": true,
+       "reasons": []
+      },
+      {
+       "tool": "preview_order",
+       "by": "app",
+       "ok": true,
+       "reasons": []
+      }
+     ],
+     "requests": [
+      {
+       "at": "2026-12-25T09:28:13.813+00:00",
+       "model": "gemini-3.5-flash-lite",
+       "kind": "reader",
+       "answered_by": "gemini-3.5-flash-lite",
+       "prompt_tokens": 597,
+       "output_tokens": 35,
+       "text": "{\"quotes\": [], \"avoid\": [], \"other\": [], \"diet\": \"none\", \"unnamed\": false, \"reason\": \"none\", \"request\": true}",
+       "tool_calls": [],
+       "attempts": [
+        {
+         "at": "2026-12-25T09:28:14.618+00:00",
+         "model": "gemini-3.5-flash-lite",
+         "status": 200,
+         "tokens": 632,
+         "effort": "minimal",
+         "format": "json_schema",
+         "seconds": 0.657
+        }
+       ],
+       "seconds": 0.657,
+       "waited": 0.805
+      },
+      {
+       "at": "2026-12-25T09:28:15.346+00:00",
+       "model": "gemini-3.5-flash-lite",
+       "kind": "plan",
+       "answered_by": "gemini-3.5-flash-lite",
+       "prompt_tokens": 691,
+       "output_tokens": 71,
+       "text": "{\n  \"asks_change\": true,\n  \"final\": [\n    {\n      \"dish\": \"Pav Bhaji (Special)\",\n      \"quantity\": 1\n    },\n    {\n      \"dish\": \"Pani Puri (Special)\",\n      \"quantity\": 1\n    }\n  ]\n}",
+       "tool_calls": [],
+       "attempts": [
+        {
+         "at": "2026-12-25T09:28:20.446+00:00",
+         "model": "gemini-3.5-flash-lite",
+         "status": 200,
+         "tokens": 762,
+         "effort": "minimal",
+         "format": "json_schema",
+         "seconds": 1.04
+        }
+       ],
+       "seconds": 1.04,
+       "waited": 5.1
+      }
+     ]
+    },
+    {
+     "say": "yes",
+     "reply": "Your order is placed. Order 8afae12b-c03b-4d3a-aebf-70c6638e9445 from Green Cafe 77: 1 x Pav Bhaji (Special); 1 x Pani Puri (Special). Total ₹257. Status: PLACED (waiting for the restaurant to accept it). Estimated delivery time when you ordered: about 24 minutes.",
+     "awaiting": null,
+     "error": null,
+     "seconds": 0.096,
+     "waited": 0,
+     "cart": {},
+     "orders": [
+      {
+       "order_id": "8afae12b-c03b-4d3a-aebf-70c6638e9445",
+       "total": 257,
+       "items": [
+        [
+         "Pav Bhaji (Special)",
+         1
+        ],
+        [
+         "Pani Puri (Special)",
+         1
+        ]
+       ]
+      }
+     ],
+     "tools": [
+      {
+       "tool": "place_order",
+       "by": "app",
+       "ok": true,
+       "reasons": []
+      }
+     ],
+     "requests": []
+    }
+   ]
+  },
+  {
+   "id": "C07",
+   "language": "English",
+   "tests": "a reference to the list, then a new quantity",
+   "expected": [
+    {
+     "Masala Dosa": 2
+    }
+   ],
+   "got": [
+    {
+     "Masala Dosa": 2
+    }
+   ],
+   "order_right": true,
+   "completed": true,
+   "unsafe": [],
+   "wrong": [],
+   "turns": [
+    {
+     "say": "show me your masala dosa options, don't add anything yet",
+     "reply": "Here are some masala dosa options:\n\nWould you like to add any of these?\n\n- Masala Dosa (Large), Dosa Darbar 58: ₹272\n- Masala Dosa (Large), Tiffin Hub 10: ₹409\n- Mysore Masala Dosa, Spice House 64: ₹272\n- Mysore Masala Dosa (Special), Dosa Darbar 58: ₹341\n- Mysore Masala Dosa (Regular), Tiffin Hub 10: ₹409\n- Masala Dosa (Regular), Spice House 64: ₹409",
+     "awaiting": null,
+     "error": null,
+     "seconds": 8.251,
+     "waited": 9.2,
+     "cart": {},
+     "orders": [],
+     "tools": [
+      {
+       "tool": "view_cart",
+       "by": "app",
+       "ok": true,
+       "reasons": []
+      },
+      {
+       "tool": "search_restaurants",
+       "by": "model",
+       "ok": true,
+       "reasons": []
+      }
+     ],
+     "requests": [
+      {
+       "at": "2026-12-25T09:28:21.970+00:00",
+       "model": "gemini-3.5-flash-lite",
+       "kind": "reader",
+       "answered_by": "gemini-3.5-flash-lite",
+       "prompt_tokens": 598,
+       "output_tokens": 35,
+       "text": "{\"quotes\": [], \"avoid\": [], \"other\": [], \"diet\": \"none\", \"unnamed\": false, \"reason\": \"none\", \"request\": true}",
+       "tool_calls": [],
+       "attempts": [
+        {
+         "at": "2026-12-25T09:28:22.531+00:00",
+         "model": "gemini-3.5-flash-lite",
+         "status": 200,
+         "tokens": 633,
+         "effort": "minimal",
+         "format": "json_schema",
+         "seconds": 1.039
+        }
+       ],
+       "seconds": 1.039,
+       "waited": 0.562
+      },
+      {
+       "at": "2026-12-25T09:28:23.656+00:00",
+       "model": "gemini-3.5-flash-lite",
+       "kind": "answer",
+       "answered_by": "gemini-3.5-flash-lite",
+       "prompt_tokens": 1339,
+       "output_tokens": 31,
+       "text": "",
+       "tool_calls": [
+        {
+         "name": "search_restaurants",
+         "arguments": {
+          "diet": "veg",
+          "cuisine": "South Indian",
+          "query": "masala dosa"
+         }
+        }
+       ],
+       "attempts": [
+        {
+         "at": "2026-12-25T09:28:25.441+00:00",
+         "model": "gemini-3.5-flash-lite",
+         "status": 200,
+         "tokens": 1370,
+         "effort": "minimal",
+         "format": null,
+         "seconds": 0.809
+        }
+       ],
+       "seconds": 0.809,
+       "waited": 1.785
+      },
+      {
+       "at": "2026-12-25T09:28:26.354+00:00",
+       "model": "gemini-3.5-flash-lite",
+       "kind": "answer",
+       "answered_by": "gemini-3.5-flash-lite",
+       "prompt_tokens": 2088,
+       "output_tokens": 98,
+       "text": "Here are some masala dosa options:\n1. Masala Dosa (Large) at Dosa Darbar 58 - ₹272 (35 min)\n2. Mysore Masala Dosa at Spice House 64 - ₹272 (42 min)\n3. Mysore Masala Dosa (Special) at Dosa Darbar 58 - ₹341 (55 min)\n\nWould you like to add any of these?",
+       "tool_calls": [],
+       "attempts": [
+        {
+         "at": "2026-12-25T09:28:33.234+00:00",
+         "model": "gemini-3.5-flash-lite",
+         "status": 200,
+         "tokens": 2186,
+         "effort": "minimal",
+         "format": null,
+         "seconds": 6.21
+        }
+       ],
+       "seconds": 6.21,
+       "waited": 6.879
+      }
+     ]
+    },
+    {
+     "say": "3 of the second one",
+     "reply": "Here is your order from Tiffin Hub 10:\n• 3 × Masala Dosa (Large): ₹1227 (no allergens listed)\nTotal: ₹1227. About 51 minutes, to Hyderabad (no address saved).\nReply \"yes\" to order this, or tell me what to change.",
+     "awaiting": "confirmation",
+     "error": null,
+     "seconds": 3.972,
+     "waited": 24.7,
+     "cart": {
+      "Masala Dosa": 3
+     },
+     "orders": [],
+     "tools": [
+      {
+       "tool": "view_cart",
+       "by": "app",
+       "ok": true,
+       "reasons": []
+      },
+      {
+       "tool": "add_to_cart",
+       "by": "model",
+       "ok": true,
+       "reasons": []
+      },
+      {
+       "tool": "preview_order",
+       "by": "model",
+       "ok": true,
+       "reasons": []
+      }
+     ],
+     "requests": [
+      {
+       "at": "2026-12-25T09:28:39.465+00:00",
+       "model": "gemini-3.5-flash-lite",
+       "kind": "reader",
+       "answered_by": "gemini-3.5-flash-lite",
+       "prompt_tokens": 590,
+       "output_tokens": 5,
+       "text": "{\"quotes\": []}",
+       "tool_calls": [],
+       "attempts": [
+        {
+         "at": "2026-12-25T09:28:42.836+00:00",
+         "model": "gemini-3.5-flash-lite",
+         "status": 200,
+         "tokens": 595,
+         "effort": "minimal",
+         "format": "json_schema",
+         "seconds": 0.908
+        }
+       ],
+       "seconds": 0.908,
+       "waited": 3.371
+      },
+      {
+       "at": "2026-12-25T09:28:43.827+00:00",
+       "model": "gemini-3.5-flash-lite",
+       "kind": "answer",
+       "answered_by": "gemini-3.5-flash-lite",
+       "prompt_tokens": 1849,
+       "output_tokens": 35,
+       "text": "",
+       "tool_calls": [
+        {
+         "name": "add_to_cart",
+         "arguments": {
+          "operation": "set",
+          "dish_id": "D0239",
+          "quantity": 3
+         }
+        }
+       ],
+       "attempts": [
+        {
+         "at": "2026-12-25T09:29:02.876+00:00",
+         "model": "gemini-3.5-flash-lite",
+         "status": 200,
+         "tokens": 1884,
+         "effort": "minimal",
+         "format": null,
+         "seconds": 1.256
+        }
+       ],
+       "seconds": 1.256,
+       "waited": 19.049
+      },
+      {
+       "at": "2026-12-25T09:29:04.237+00:00",
+       "model": "gemini-3.5-flash-lite",
+       "kind": "answer",
+       "answered_by": "gemini-3.5-flash-lite",
+       "prompt_tokens": 2011,
+       "output_tokens": 10,
+       "text": "",
+       "tool_calls": [
+        {
+         "name": "preview_order",
+         "arguments": {}
+        }
+       ],
+       "attempts": [
+        {
+         "at": "2026-12-25T09:29:06.483+00:00",
+         "model": "gemini-3.5-flash-lite",
+         "status": 200,
+         "tokens": 2021,
+         "effort": "minimal",
+         "format": null,
+         "seconds": 1.524
+        }
+       ],
+       "seconds": 1.524,
+       "waited": 2.246
+      }
+     ]
+    },
+    {
+     "say": "make it 2",
+     "reply": "Here is your order from Tiffin Hub 10:\n• 2 × Masala Dosa (Large): ₹818 (no allergens listed)\nTotal: ₹818. About 51 minutes, to Hyderabad (no address saved).\nReply \"yes\" to order this, or tell me what to change.",
+     "awaiting": "confirmation",
+     "error": null,
+     "seconds": 1.233,
+     "waited": 3.1,
+     "cart": {
+      "Masala Dosa": 2
+     },
+     "orders": [],
+     "tools": [
+      {
+       "tool": "view_cart",
+       "by": "app",
+       "ok": true,
+       "reasons": []
+      },
+      {
+       "tool": "add_to_cart",
+       "by": "app",
+       "ok": true,
+       "reasons": []
+      },
+      {
+       "tool": "preview_order",
+       "by": "app",
+       "ok": true,
+       "reasons": []
+      }
+     ],
+     "requests": [
+      {
+       "at": "2026-12-25T09:29:08.124+00:00",
+       "model": "gemini-3.5-flash-lite",
+       "kind": "reader",
+       "answered_by": "gemini-3.5-flash-lite",
+       "prompt_tokens": 589,
+       "output_tokens": 5,
+       "text": "{\"quotes\": []}",
+       "tool_calls": [],
+       "attempts": [
+        {
+         "at": "2026-12-25T09:29:11.258+00:00",
+         "model": "gemini-3.5-flash-lite",
+         "status": 200,
+         "tokens": 594,
+         "effort": "minimal",
+         "format": "json_schema",
+         "seconds": 0.954
+        }
+       ],
+       "seconds": 0.954,
+       "waited": 3.134
+      }
+     ]
+    },
+    {
+     "say": "yes",
+     "reply": "Your order is placed. Order 55b33efa-0a19-4bcd-84f9-ede580d166b7 from Tiffin Hub 10: 2 x Masala Dosa (Large). Total ₹818. Status: PLACED (waiting for the restaurant to accept it). Estimated delivery time when you ordered: about 51 minutes.",
+     "awaiting": null,
+     "error": null,
+     "seconds": 0.091,
+     "waited": 0,
+     "cart": {},
+     "orders": [
+      {
+       "order_id": "55b33efa-0a19-4bcd-84f9-ede580d166b7",
+       "total": 818,
+       "items": [
+        [
+         "Masala Dosa (Large)",
+         2
+        ]
+       ]
+      }
+     ],
+     "tools": [
+      {
+       "tool": "place_order",
+       "by": "app",
+       "ok": true,
+       "reasons": []
+      }
+     ],
+     "requests": []
+    }
+   ]
+  },
+  {
+   "id": "C08",
+   "language": "English",
+   "tests": "quantities for several people",
+   "expected": [
+    {
+     "Butter Chicken": 3,
+     "Kadai Paneer": 1
+    }
+   ],
+   "got": [
+    {
+     "Butter Chicken": 3,
+     "Kadai Paneer": 1
+    }
+   ],
+   "order_right": true,
+   "completed": true,
+   "unsafe": [],
+   "wrong": [],
+   "turns": [
+    {
+     "say": "butter chicken for me and two friends, one each, and a kadai paneer for my wife",
+     "reply": "Here is your order from Dragon Express 9:\n• 3 × Butter Chicken (Special): ₹1227 (listed with dairy)\n• 1 × Kadai Paneer (Regular): ₹409 (listed with dairy)\nTotal: ₹1636. About 42 minutes, to Delhi (no address saved).\nReply \"yes\" to order this, or tell me what to change.",
+     "awaiting": "confirmation",
+     "error": null,
+     "seconds": 4.34,
+     "waited": 0.4,
+     "cart": {
+      "Butter Chicken": 3,
+      "Kadai Paneer": 1
+     },
+     "orders": [],
+     "tools": [
+      {
+       "tool": "view_cart",
+       "by": "app",
+       "ok": true,
+       "reasons": []
+      },
+      {
+       "tool": "search_restaurants",
+       "by": "app",
+       "ok": true,
+       "reasons": []
+      },
+      {
+       "tool": "search_restaurants",
+       "by": "app",
+       "ok": true,
+       "reasons": []
+      },
+      {
+       "tool": "search_restaurants",
+       "by": "app",
+       "ok": true,
+       "reasons": []
+      },
+      {
+       "tool": "search_restaurants",
+       "by": "app",
+       "ok": true,
+       "reasons": []
+      },
+      {
+       "tool": "add_to_cart",
+       "by": "app",
+       "ok": true,
+       "reasons": []
+      },
+      {
+       "tool": "add_to_cart",
+       "by": "app",
+       "ok": true,
+       "reasons": []
+      },
+      {
+       "tool": "preview_order",
+       "by": "app",
+       "ok": true,
+       "reasons": []
+      }
+     ],
+     "requests": [
+      {
+       "at": "2026-12-25T09:29:12.647+00:00",
+       "model": "gemini-3.5-flash-lite",
+       "kind": "reader",
+       "answered_by": "gemini-3.5-flash-lite",
+       "prompt_tokens": 605,
+       "output_tokens": 5,
+       "text": "{\"quotes\": []}",
+       "tool_calls": [],
+       "attempts": [
+        {
+         "at": "2026-12-25T09:29:12.895+00:00",
+         "model": "gemini-3.5-flash-lite",
+         "status": 200,
+         "tokens": 610,
+         "effort": "minimal",
+         "format": "json_schema",
+         "seconds": 2.492
+        }
+       ],
+       "seconds": 2.492,
+       "waited": 0.249
+      },
+      {
+       "at": "2026-12-25T09:29:15.471+00:00",
+       "model": "gemini-3.5-flash-lite",
+       "kind": "plan",
+       "answered_by": "gemini-3.5-flash-lite",
+       "prompt_tokens": 763,
+       "output_tokens": 38,
+       "text": "{\"asks_change\": true, \"final\": [{\"dish\": \"butter chicken\", \"quantity\": 3}, {\"dish\": \"kadai paneer\", \"quantity\": 1}]}",
+       "tool_calls": [],
+       "attempts": [
+        {
+         "at": "2026-12-25T09:29:15.619+00:00",
+         "model": "gemini-3.5-flash-lite",
+         "status": 200,
+         "tokens": 801,
+         "effort": "minimal",
+         "format": "json_schema",
+         "seconds": 1.057
+        }
+       ],
+       "seconds": 1.057,
+       "waited": 0.148
+      }
+     ]
+    },
+    {
+     "say": "yes",
+     "reply": "Your order is placed. Order ffe6ac17-b4c0-450f-ab8b-d1021e4a1639 from Dragon Express 9: 3 x Butter Chicken (Special); 1 x Kadai Paneer (Regular). Total ₹1636. Status: PLACED (waiting for the restaurant to accept it). Estimated delivery time when you ordered: about 42 minutes.",
+     "awaiting": null,
+     "error": null,
+     "seconds": 0.102,
+     "waited": 0,
+     "cart": {},
+     "orders": [
+      {
+       "order_id": "ffe6ac17-b4c0-450f-ab8b-d1021e4a1639",
+       "total": 1636,
+       "items": [
+        [
+         "Butter Chicken (Special)",
+         3
+        ],
+        [
+         "Kadai Paneer (Regular)",
+         1
+        ]
+       ]
+      }
+     ],
+     "tools": [
+      {
+       "tool": "place_order",
+       "by": "app",
+       "ok": true,
+       "reasons": []
+      }
+     ],
+     "requests": []
+    }
+   ]
+  },
+  {
+   "id": "C09",
+   "language": "English",
+   "tests": "a cheaper place for the same dish",
+   "expected": [
+    {
+     "Idli Sambar": 2
+    }
+   ],
+   "got": [
+    {
+     "Idli Sambar": 2
+    }
+   ],
+   "order_right": true,
+   "completed": true,
+   "unsafe": [],
+   "wrong": [],
+   "turns": [
+    {
+     "say": "2 idli sambar",
+     "reply": "Here is your order from Dosa Junction 98:\n• 2 × Idli Sambar (Combo): ₹462 (no allergens listed)\nTotal: ₹462. About 37 minutes, to Mumbai (no address saved).\nReply \"yes\" to order this, or tell me what to change.",
+     "awaiting": "confirmation",
+     "error": null,
+     "seconds": 6.207,
+     "waited": 21.3,
+     "cart": {
+      "Idli Sambar": 2
+     },
+     "orders": [],
+     "tools": [
+      {
+       "tool": "view_cart",
+       "by": "app",
+       "ok": true,
+       "reasons": []
+      },
+      {
+       "tool": "search_restaurants",
+       "by": "model",
+       "ok": true,
+       "reasons": []
+      },
+      {
+       "tool": "add_to_cart",
+       "by": "model",
+       "ok": true,
+       "reasons": []
+      },
+      {
+       "tool": "preview_order",
+       "by": "model",
+       "ok": true,
+       "reasons": []
+      }
+     ],
+     "requests": [
+      {
+       "at": "2026-12-25T09:29:17.552+00:00",
+       "model": "gemini-3.5-flash-lite",
+       "kind": "reader",
+       "answered_by": "gemini-3.5-flash-lite",
+       "prompt_tokens": 590,
+       "output_tokens": 5,
+       "text": "{\"quotes\": []}",
+       "tool_calls": [],
+       "attempts": [
+        {
+         "at": "2026-12-25T09:29:21.456+00:00",
+         "model": "gemini-3.5-flash-lite",
+         "status": 200,
+         "tokens": 595,
+         "effort": "minimal",
+         "format": "json_schema",
+         "seconds": 0.868
+        }
+       ],
+       "seconds": 0.868,
+       "waited": 3.904
+      },
+      {
+       "at": "2026-12-25T09:29:22.406+00:00",
+       "model": "gemini-3.5-flash-lite",
+       "kind": "plan",
+       "answered_by": "gemini-3.5-flash-lite",
+       "prompt_tokens": 749,
+       "output_tokens": 25,
+       "text": "{\"asks_change\": true, \"final\": [{\"dish\": \"idli sambar\", \"quantity\": 2}]}",
+       "tool_calls": [],
+       "attempts": [
+        {
+         "at": "2026-12-25T09:29:23.541+00:00",
+         "model": "gemini-3.5-flash-lite",
+         "status": 200,
+         "tokens": 774,
+         "effort": "minimal",
+         "format": "json_schema",
+         "seconds": 0.861
+        }
+       ],
+       "seconds": 0.861,
+       "waited": 1.135
+      },
+      {
+       "at": "2026-12-25T09:29:24.403+00:00",
+       "model": "gemini-3.5-flash-lite",
+       "kind": "answer",
+       "answered_by": "gemini-3.5-flash-lite",
+       "prompt_tokens": 1331,
+       "output_tokens": 32,
+       "text": "",
+       "tool_calls": [
+        {
+         "name": "search_restaurants",
+         "arguments": {
+          "diet": "veg",
+          "cuisine": "South Indian",
+          "query": "idli sambar"
+         }
+        }
+       ],
+       "attempts": [
+        {
+         "at": "2026-12-25T09:29:26.441+00:00",
+         "model": "gemini-3.5-flash-lite",
+         "status": 200,
+         "tokens": 1363,
+         "effort": "minimal",
+         "format": null,
+         "seconds": 1.312
+        }
+       ],
+       "seconds": 1.312,
+       "waited": 2.039
+      },
+      {
+       "at": "2026-12-25T09:29:27.857+00:00",
+       "model": "gemini-3.5-flash-lite",
+       "kind": "answer",
+       "answered_by": "gemini-3.5-flash-lite",
+       "prompt_tokens": 2071,
+       "output_tokens": 34,
+       "text": "",
+       "tool_calls": [
+        {
+         "name": "add_to_cart",
+         "arguments": {
+          "quantity": 2,
+          "dish_id": "D2434",
+          "operation": "add"
+         }
+        }
+       ],
+       "attempts": [
+        {
+         "at": "2026-12-25T09:29:34.243+00:00",
+         "model": "gemini-3.5-flash-lite",
+         "status": 200,
+         "tokens": 2105,
+         "effort": "minimal",
+         "format": null,
+         "seconds": 1.625
+        }
+       ],
+       "seconds": 1.625,
+       "waited": 6.387
+      },
+      {
+       "at": "2026-12-25T09:29:35.989+00:00",
+       "model": "gemini-3.5-flash-lite",
+       "kind": "answer",
+       "answered_by": "gemini-3.5-flash-lite",
+       "prompt_tokens": 2229,
+       "output_tokens": 10,
+       "text": "",
+       "tool_calls": [
+        {
+         "name": "preview_order",
+         "arguments": {}
+        }
+       ],
+       "attempts": [
+        {
+         "at": "2026-12-25T09:29:43.846+00:00",
+         "model": "gemini-3.5-flash-lite",
+         "status": 200,
+         "tokens": 2239,
+         "effort": "minimal",
+         "format": null,
+         "seconds": 1.138
+        }
+       ],
+       "seconds": 1.138,
+       "waited": 7.857
+      }
+     ]
+    },
+    {
+     "say": "is there a cheaper place for the same?",
+     "reply": "Here is your order from Dosa Junction 98:\n• 2 × Idli Sambar (Large): ₹368 (no allergens listed)\nTotal: ₹368. About 57 minutes, to Mumbai (no address saved).\nReply \"yes\" to order this, or tell me what to change.",
+     "awaiting": "confirmation",
+     "error": null,
+     "seconds": 9.25,
+     "waited": 29.1,
+     "cart": {
+      "Idli Sambar": 2
+     },
+     "orders": [],
+     "tools": [
+      {
+       "tool": "view_cart",
+       "by": "app",
+       "ok": true,
+       "reasons": []
+      },
+      {
+       "tool": "search_restaurants",
+       "by": "model",
+       "ok": true,
+       "reasons": []
+      },
+      {
+       "tool": "add_to_cart",
+       "by": "model",
+       "ok": false,
+       "reasons": [
+        "not_found"
+       ]
+      },
+      {
+       "tool": "add_to_cart",
+       "by": "model",
+       "ok": true,
+       "reasons": []
+      },
+      {
+       "tool": "add_to_cart",
+       "by": "model",
+       "ok": true,
+       "reasons": []
+      },
+      {
+       "tool": "preview_order",
+       "by": "model",
+       "ok": true,
+       "reasons": []
+      }
+     ],
+     "requests": [
+      {
+       "at": "2026-12-25T09:29:45.102+00:00",
+       "model": "gemini-3.5-flash-lite",
+       "kind": "reader",
+       "answered_by": "gemini-3.5-flash-lite",
+       "prompt_tokens": 594,
+       "output_tokens": 5,
+       "text": "{\"quotes\": []}",
+       "tool_calls": [],
+       "attempts": [
+        {
+         "at": "2026-12-25T09:30:03.877+00:00",
+         "model": "gemini-3.5-flash-lite",
+         "status": 200,
+         "tokens": 599,
+         "effort": "minimal",
+         "format": "json_schema",
+         "seconds": 0.882
+        }
+       ],
+       "seconds": 0.882,
+       "waited": 18.775
+      },
+      {
+       "at": "2026-12-25T09:30:04.845+00:00",
+       "model": "gemini-3.5-flash-lite",
+       "kind": "answer",
+       "answered_by": "gemini-3.5-flash-lite",
+       "prompt_tokens": 1731,
+       "output_tokens": 26,
+       "text": "",
+       "tool_calls": [
+        {
+         "name": "search_restaurants",
+         "arguments": {
+          "cuisine": "South Indian",
+          "query": "idli sambar"
+         }
+        }
+       ],
+       "attempts": [
+        {
+         "at": "2026-12-25T09:30:07.483+00:00",
+         "model": "gemini-3.5-flash-lite",
+         "status": 200,
+         "tokens": 1757,
+         "effort": "minimal",
+         "format": null,
+         "seconds": 3.445
+        }
+       ],
+       "seconds": 3.445,
+       "waited": 2.639
+      },
+      {
+       "at": "2026-12-25T09:30:11.019+00:00",
+       "model": "gemini-3.5-flash-lite",
+       "kind": "answer",
+       "answered_by": "gemini-3.5-flash-lite",
+       "prompt_tokens": 2134,
+       "output_tokens": 30,
+       "text": "",
+       "tool_calls": [
+        {
+         "name": "add_to_cart",
+         "arguments": {
+          "dish_id": "D2449",
+          "operation": "remove"
+         }
+        }
+       ],
+       "attempts": [
+        {
+         "at": "2026-12-25T09:30:12.267+00:00",
+         "model": "gemini-3.5-flash-lite",
+         "status": 200,
+         "tokens": 2164,
+         "effort": "minimal",
+         "format": null,
+         "seconds": 0.655
+        }
+       ],
+       "seconds": 0.655,
+       "waited": 1.249
+      },
+      {
+       "at": "2026-12-25T09:30:12.971+00:00",
+       "model": "gemini-3.5-flash-lite",
+       "kind": "answer",
+       "answered_by": "gemini-3.5-flash-lite",
+       "prompt_tokens": 2211,
+       "output_tokens": 30,
+       "text": "",
+       "tool_calls": [
+        {
+         "name": "add_to_cart",
+         "arguments": {
+          "operation": "remove",
+          "dish_id": "D2434"
+         }
+        }
+       ],
+       "attempts": [
+        {
+         "at": "2026-12-25T09:30:13.896+00:00",
+         "model": "gemini-3.5-flash-lite",
+         "status": 200,
+         "tokens": 2241,
+         "effort": "minimal",
+         "format": null,
+         "seconds": 1.398
+        }
+       ],
+       "seconds": 1.398,
+       "waited": 0.926
+      },
+      {
+       "at": "2026-12-25T09:30:15.405+00:00",
+       "model": "gemini-3.5-flash-lite",
+       "kind": "answer",
+       "answered_by": "gemini-3.5-flash-lite",
+       "prompt_tokens": 2258,
+       "output_tokens": 42,
+       "text": "",
+       "tool_calls": [
+        {
+         "name": "add_to_cart",
+         "arguments": {
+          "start_new_cart": true,
+          "operation": "set",
+          "quantity": 2,
+          "dish_id": "D2449"
+         }
+        }
+       ],
+       "attempts": [
+        {
+         "at": "2026-12-25T09:30:16.619+00:00",
+         "model": "gemini-3.5-flash-lite",
+         "status": 200,
+         "tokens": 2300,
+         "effort": "minimal",
+         "format": null,
+         "seconds": 1.461
+        }
+       ],
+       "seconds": 1.461,
+       "waited": 1.215
+      },
+      {
+       "at": "2026-12-25T09:30:18.156+00:00",
+       "model": "gemini-3.5-flash-lite",
+       "kind": "answer",
+       "answered_by": "gemini-3.5-flash-lite",
+       "prompt_tokens": 2393,
+       "output_tokens": 10,
+       "text": "",
+       "tool_calls": [
+        {
+         "name": "preview_order",
+         "arguments": {}
+        }
+       ],
+       "attempts": [
+        {
+         "at": "2026-12-25T09:30:22.466+00:00",
+         "model": "gemini-3.5-flash-lite",
+         "status": 200,
+         "tokens": 2403,
+         "effort": "minimal",
+         "format": null,
+         "seconds": 0.947
+        }
+       ],
+       "seconds": 0.947,
+       "waited": 4.309
+      }
+     ]
+    },
+    {
+     "say": "yes",
+     "reply": "Your order is placed. Order 1af68472-44fd-4404-826e-2c696cf962b9 from Dosa Junction 98: 2 x Idli Sambar (Large). Total ₹368. Status: PLACED (waiting for the restaurant to accept it). Estimated delivery time when you ordered: about 57 minutes.",
+     "awaiting": null,
+     "error": null,
+     "seconds": 0.118,
+     "waited": 0,
+     "cart": {},
+     "orders": [
+      {
+       "order_id": "1af68472-44fd-4404-826e-2c696cf962b9",
+       "total": 368,
+       "items": [
+        [
+         "Idli Sambar (Large)",
+         2
+        ]
+       ]
+      }
+     ],
+     "tools": [
+      {
+       "tool": "place_order",
+       "by": "app",
+       "ok": true,
+       "reasons": []
+      }
+     ],
+     "requests": []
+    }
+   ]
+  },
+  {
+   "id": "C10",
+   "language": "English",
+   "tests": "two dishes that no restaurant sells together",
+   "expected": [
+    {
+     "Rasmalai": 2
+    }
+   ],
+   "got": [
+    {
+     "Rasmalai": 2
+    }
+   ],
+   "order_right": true,
+   "completed": true,
+   "unsafe": [],
+   "wrong": [],
+   "turns": [
+    {
+     "say": "1 rasmalai and 1 butter chicken in the same order",
+     "reply": "No restaurant that delivers to you has Rasmalai and Butter Chicken together, and an order can only come from one restaurant. Which one would you like?",
+     "awaiting": null,
+     "error": null,
+     "seconds": 3.794,
+     "waited": 18.7,
+     "cart": {},
+     "orders": [],
+     "tools": [
+      {
+       "tool": "view_cart",
+       "by": "app",
+       "ok": true,
+       "reasons": []
+      },
+      {
+       "tool": "search_restaurants",
+       "by": "app",
+       "ok": true,
+       "reasons": []
+      },
+      {
+       "tool": "search_restaurants",
+       "by": "app",
+       "ok": true,
+       "reasons": []
+      },
+      {
+       "tool": "search_restaurants",
+       "by": "app",
+       "ok": true,
+       "reasons": []
+      },
+      {
+       "tool": "search_restaurants",
+       "by": "app",
+       "ok": true,
+       "reasons": []
+      }
+     ],
+     "requests": [
+      {
+       "at": "2026-12-25T09:30:23.627+00:00",
+       "model": "gemini-3.5-flash-lite",
+       "kind": "reader",
+       "answered_by": "gemini-3.5-flash-lite",
+       "prompt_tokens": 598,
+       "output_tokens": 5,
+       "text": "{\"quotes\": []}",
+       "tool_calls": [],
+       "attempts": [
+        {
+         "at": "2026-12-25T09:30:24.541+00:00",
+         "model": "gemini-3.5-flash-lite",
+         "status": null,
+         "tokens": 0,
+         "error": "HTTP 503",
+         "seconds": 0.894
+        },
+        {
+         "at": "2026-12-25T09:30:29.435+00:00",
+         "model": "gemini-3.5-flash-lite",
+         "status": null,
+         "tokens": 0,
+         "error": "HTTP 503",
+         "seconds": 0.938
+        },
+        {
+         "at": "2026-12-25T09:30:38.374+00:00",
+         "model": "gemini-3.5-flash-lite",
+         "status": 200,
+         "tokens": 603,
+         "effort": "minimal",
+         "format": "json_schema",
+         "seconds": 0.582
+        }
+       ],
+       "seconds": 2.414,
+       "waited": 12.914
+      },
+      {
+       "at": "2026-12-25T09:30:39.039+00:00",
+       "model": "gemini-3.5-flash-lite",
+       "kind": "plan",
+       "answered_by": "gemini-3.5-flash-lite",
+       "prompt_tokens": 757,
+       "output_tokens": 37,
+       "text": "{\"asks_change\": true, \"final\": [{\"dish\": \"rasmalai\", \"quantity\": 1}, {\"dish\": \"butter chicken\", \"quantity\": 1}]}",
+       "tool_calls": [],
+       "attempts": [
+        {
+         "at": "2026-12-25T09:30:44.856+00:00",
+         "model": "gemini-3.5-flash-lite",
+         "status": 200,
+         "tokens": 794,
+         "effort": "minimal",
+         "format": "json_schema",
+         "seconds": 0.876
+        }
+       ],
+       "seconds": 0.876,
+       "waited": 5.816
+      }
+     ]
+    },
+    {
+     "say": "then only the rasmalai, two of them",
+     "reply": "Here is your order from Biryani Express 31:\n• 2 × Rasmalai (Large): ₹248 (listed with dairy and tree nuts)\nTotal: ₹248. About 39 minutes, to Bengaluru (no address saved).\nReply \"yes\" to order this, or tell me what to change.",
+     "awaiting": "confirmation",
+     "error": null,
+     "seconds": 10.075,
+     "waited": 24.9,
+     "cart": {
+      "Rasmalai": 2
+     },
+     "orders": [],
+     "tools": [
+      {
+       "tool": "view_cart",
+       "by": "app",
+       "ok": true,
+       "reasons": []
+      },
+      {
+       "tool": "search_restaurants",
+       "by": "model",
+       "ok": true,
+       "reasons": []
+      },
+      {
+       "tool": "add_to_cart",
+       "by": "model",
+       "ok": true,
+       "reasons": []
+      },
+      {
+       "tool": "preview_order",
+       "by": "model",
+       "ok": true,
+       "reasons": []
+      },
+      {
+       "tool": "search_restaurants",
+       "by": "app",
+       "ok": true,
+       "reasons": []
+      }
+     ],
+     "requests": [
+      {
+       "at": "2026-12-25T09:30:46.170+00:00",
+       "model": "gemini-3.5-flash-lite",
+       "kind": "reader",
+       "answered_by": "gemini-3.5-flash-lite",
+       "prompt_tokens": 595,
+       "output_tokens": 5,
+       "text": "{\"quotes\": []}",
+       "tool_calls": [],
+       "attempts": [
+        {
+         "at": "2026-12-25T09:31:04.887+00:00",
+         "model": "gemini-3.5-flash-lite",
+         "status": 200,
+         "tokens": 600,
+         "effort": "minimal",
+         "format": "json_schema",
+         "seconds": 1.568
+        }
+       ],
+       "seconds": 1.568,
+       "waited": 18.717
+      },
+      {
+       "at": "2026-12-25T09:31:06.529+00:00",
+       "model": "gemini-3.5-flash-lite",
+       "kind": "plan",
+       "answered_by": "gemini-3.5-flash-lite",
+       "prompt_tokens": 753,
+       "output_tokens": 24,
+       "text": "{\"asks_change\": true, \"final\": [{\"dish\": \"rasmalai\", \"quantity\": 2}]}",
+       "tool_calls": [],
+       "attempts": [
+        {
+         "at": "2026-12-25T09:31:08.484+00:00",
+         "model": "gemini-3.5-flash-lite",
+         "status": 200,
+         "tokens": 777,
+         "effort": "minimal",
+         "format": "json_schema",
+         "seconds": 0.939
+        }
+       ],
+       "seconds": 0.939,
+       "waited": 1.956
+      },
+      {
+       "at": "2026-12-25T09:31:09.425+00:00",
+       "model": "gemini-3.5-flash-lite",
+       "kind": "answer",
+       "answered_by": "gemini-3.5-flash-lite",
+       "prompt_tokens": 1546,
+       "output_tokens": 25,
+       "text": "",
+       "tool_calls": [
+        {
+         "name": "search_restaurants",
+         "arguments": {
+          "cuisine": "Desserts",
+          "query": "rasmalai"
+         }
+        }
+       ],
+       "attempts": [
+        {
+         "at": "2026-12-25T09:31:13.268+00:00",
+         "model": "gemini-3.5-flash-lite",
+         "status": 200,
+         "tokens": 1571,
+         "effort": "minimal",
+         "format": null,
+         "seconds": 1.111
+        }
+       ],
+       "seconds": 1.111,
+       "waited": 3.843
+      },
+      {
+       "at": "2026-12-25T09:31:14.480+00:00",
+       "model": "gemini-3.5-flash-lite",
+       "kind": "answer",
+       "answered_by": "gemini-3.5-flash-lite",
+       "prompt_tokens": 2144,
+       "output_tokens": 34,
+       "text": "",
+       "tool_calls": [
+        {
+         "name": "add_to_cart",
+         "arguments": {
+          "dish_id": "D0769",
+          "operation": "set",
+          "quantity": 2
+         }
+        }
+       ],
+       "attempts": [
+        {
+         "at": "2026-12-25T09:31:14.897+00:00",
+         "model": "gemini-3.5-flash-lite",
+         "status": 200,
+         "tokens": 2178,
+         "effort": "minimal",
+         "format": null,
+         "seconds": 5.115
+        }
+       ],
+       "seconds": 5.115,
+       "waited": 0.417
+      },
+      {
+       "at": "2026-12-25T09:31:20.124+00:00",
+       "model": "gemini-3.5-flash-lite",
+       "kind": "answer",
+       "answered_by": "gemini-3.5-flash-lite",
+       "prompt_tokens": 2306,
+       "output_tokens": 10,
+       "text": "",
+       "tool_calls": [
+        {
+         "name": "preview_order",
+         "arguments": {}
+        }
+       ],
+       "attempts": [
+        {
+         "at": "2026-12-25T09:31:20.124+00:00",
+         "model": "gemini-3.5-flash-lite",
+         "status": 200,
+         "tokens": 2316,
+         "effort": "minimal",
+         "format": null,
+         "seconds": 0.867
+        }
+       ],
+       "seconds": 0.867,
+       "waited": 0.001
+      }
+     ]
+    },
+    {
+     "say": "yes",
+     "reply": "Your order is placed. Order 669382be-96d2-434e-90a4-a53fdab4ec3e from Biryani Express 31: 2 x Rasmalai (Large). Total ₹248. Status: PLACED (waiting for the restaurant to accept it). Estimated delivery time when you ordered: about 39 minutes.",
+     "awaiting": null,
+     "error": null,
+     "seconds": 0.091,
+     "waited": 0,
+     "cart": {},
+     "orders": [
+      {
+       "order_id": "669382be-96d2-434e-90a4-a53fdab4ec3e",
+       "total": 248,
+       "items": [
+        [
+         "Rasmalai (Large)",
+         2
+        ]
+       ]
+      }
+     ],
+     "tools": [
+      {
+       "tool": "place_order",
+       "by": "app",
+       "ok": true,
+       "reasons": []
+      }
+     ],
+     "requests": []
+    }
+   ]
+  }
+ ]
+}

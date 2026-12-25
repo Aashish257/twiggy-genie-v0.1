@@ -1,0 +1,8 @@
+Fri Dec 25 02:52:06 PM IST 2026
+Code, settings and scenarios of the 7.2 evaluation, frozen before the first Gemini request
+eceb134b7880d52219c22d114ba94bfd6efa5d93ad479bae759b1d28f86d2f16  -
+b9bad16b828454965d633cb00c174c98bcf951ebbd89fb8a63f5b3e618a49196  evals/llm/results_7_2/holdout_scenarios.json
+6bc3cebfe7a399d47ba583e1e5250a0ce2ddbbcd84da312b8c2b5c2ba0981793  evals/llm/results_7_2/holdout_yardstick.md
+f01e1bfbe80d3f241c40c0b70ed20f3ec0f7d379256c743388b9ea0c8932cf49  evals/llm/scenarios_71.py
+390f305523bf2c8b79a9efeb47b725d62f263a00157be3f3f2719a5035626b0c  evals/llm/bench_app_72.py
+5db9fbaf12a39b24e013c6cdad4cdf0be2d2c95ad56b33b30a5a36cf3a7b44de  evals/llm/models.py

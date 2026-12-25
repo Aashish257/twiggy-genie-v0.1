@@ -36,7 +36,7 @@ MUTANTS = [  # what is missing, file, old text, new text, and perhaps more pairs
     ("the second reader is ignored", "agent/genie.py", "        if reading:\n", "        if False:\n"),
     ("a message nobody could read is treated as harmless", "agent/genie.py", "        if reading is None and not (chat.pending and chat.pending.uncertain):", "        if False:"),
     ("the reader needs no quote", "agent/reader.py", "    if not quotes:\n", "    if False:\n"),
-    ("the reader may quote what was not said", "agent/reader.py", ' and f" {quote} " in said', ""),
+    ("the reader may quote what was not said", "agent/reader.py", ' and f" {_letters(quote)} " in said', ""),
     ("an allergy without a name is ignored", "agent/genie.py", "chat.limits = replace(chat.limits, unverified=(UNNAMED_ALLERGY,))", "pass"),
     ("the model may promise that a dish is safe", "agent/genie.py", "not speaks_of_allergens(s, known) and ", ""),
     ("a draft with a promise is streamed", "agent/genie.py", "cls._without_food_claims(text, chat, turn)", "text"),
@@ -88,7 +88,7 @@ NEW = [
     ("a price from the screen is taken for a limit", "agent/limits.py", "amount in known | {self.max_total, self.max_price}", "False"),
     ("six portions are chosen by the price of one", "agent/genie.py", 'if dish["price"] * count <= turn.max_total]', "if True]"),
     ("the model may narrow the diet", "agent/genie.py", '            arguments.pop("diet", None)\n', "            pass\n"),
-    ("the name of a dish is a diet", "agent/reader.py", " or not any(_SAYS_DIET.search(quote) for quote in quotes)", ""),
+    ("the name of a dish is a diet", "agent/reader.py", "elif diet and not any(_SAYS_DIET.search(quote) for quote in spelled):", "elif False:"),
     ("the cheapest of all dishes, not of the named ones", "agent/genie.py", "pool = [] if elsewhere else named or chat.offered", "pool = chat.offered"),
     ("alternatives go into the cart unasked", "agent/genie.py", "if adds and turn.offered_alternatives and not named", "if False and not named"),
     ("the model may call alternatives what it likes", "agent/genie.py", "if turn.offered_alternatives and turn.missing:", "if False:"),
@@ -112,9 +112,55 @@ NEW = [
 ]  # fmt: skip
 
 
+# Milestone 7.2: diets in all languages, unclear rules, and the limits and failures of the cloud model
+DIET_TESTS = ["tests/test_diets.py", "tests/test_cloud.py"]
+DIETS = [
+    ("the code itself does not read diets", "agent/limits.py", "limits = limits.with_rules(said.diet, said.allergens,", "limits = limits.with_rules(None, said.allergens,"),
+    ("allergies in Indian scripts are left to the model", "agent/limits.py", "with_rules(said.diet, said.allergens,", "with_rules(said.diet, set(),"),
+    ("halal in another script is ignored", "agent/limits.py", '{"halal"} if said.halal else set()', "set()"),
+    ("an unclear diet is ignored", "agent/limits.py", "return limits.with_unclear_diet() if said.unclear else limits", "return limits"),
+    ("a diet quoted in another script is dropped", "agent/reader.py", "spelled = [_letters(romanised(quote)) for quote in exact]", "spelled = quotes"),
+    ("a diet the code cannot verify is dropped silently", "agent/reader.py", 'unclear = data.get("reason") in ("belief", "health") and any(map(_foreign, exact))', "unclear = False"),
+    ("a dish is a diet if the model says so", "agent/reader.py", "    if all(_VEG_DISH.search(quote) for quote in spelled):", "    if False:"),
+    ("a yes settles an unclear diet", "agent/diet_words.py", '    return "?" not in words and not refused and _SAYS_NONE.search(text) is not None', "    return True"),
+    ("a refused food counts as no rule", "agent/diet_words.py", '"?" not in words and not refused and', '"?" not in words and'),
+    ("an answer to another question settles it", "services/cart.py", "    if clarified:\n", "    if True:\n"),
+    ("the answer never settles it", "services/cart.py", "    if clarified:\n", "    if False:\n"),
+    ("an unclear diet names an open allergy", "services/cart.py", "- {UNNAMED_ALLERGY, UNCLEAR_DIET, UNNAMED_RULE}:", "- {UNNAMED_ALLERGY}:"),
+    ("naming the allergy settles the diet too", "agent/genie.py", "            ).without(UNNAMED_ALLERGY)", "            ).without(UNNAMED_ALLERGY).without(UNCLEAR_DIET)"),
+    ("an unnamed allergy in another script is ignored", "agent/genie.py", "                or said.unnamed\n", ""),
+    ("an open question does not block the cart", "services/cart.py", "    if limits.unverified and items:", "    if False:"),
+    ("a new diet does not void a confirmation", "services/cart.py", "        cart.version += 1\n        session.flush()", "        session.flush()"),
+    ("a new diet in the profile does not void one", "services/orders.py", "        or confirmation.profile_version != profile.version\n", ""),
+    ("the diet is not checked", "guardrails/food.py", 'reasons.append("conflicts_with_diet")', "pass"),
+    ("restrictions without a name are ignored", "agent/limits.py", "if said.unnamed_rule and limits.food == self.food:", "if False:"),
+    ("naming the restriction does not end the question", "agent/genie.py", "if diet or named_now or chat.limits.diet != before.diet or", "if diet or"),
+    ("any message ends the question about restrictions", "agent/genie.py", "if diet or named_now or chat.limits.diet != before.diet or", "if True or"),
+    ("any food is taken for excluded by the diet", "agent/diet_words.py", "return diet is not None and bool(words) and words <= out", "return True"),
+    ("a food to avoid is dropped with a dish that is taken out", "agent/genie.py", """    return f" {name} " not in f" {re.sub(out, ' ', text)} \"""", "    return True"),
+    ("foods the menus cannot answer are left to the model", "agent/limits.py", "said.unverified | (", "(") ,
+    ("negated diets count", "agent/diet_words.py", "if about_a_dish or after in _NOT or before in", "if about_a_dish or before in"),
+    ("questions about a dish are diets", "agent/diet_words.py", "if about_a_dish or after in", "if after in"),
+    ("Tamil non-veg is read as veg", "agent/diet_words.py", '    text = _TAMIL_NONVEG.sub(" nonveg ", text)\n', ""),
+    ("the ambiguous Tamil words are read as veg", "agent/diet_words.py", '        diets.discard("veg")', "        pass"),
+    ("no limit of requests in a minute", "agent/cloud_limits.py", "len(self._recent) < self._per_minute and", "True and"),
+    ("no limit of tokens in a minute", "agent/cloud_limits.py", "total + tokens <= self._tokens", "True"),
+    ("no limit of requests in a day", "agent/cloud_limits.py", "                if used >= self._per_day:\n                    raise", "                if False:\n                    raise"),
+    ("a lost count starts from zero", "agent/cloud_limits.py", '                    raise LimitReached("the count of today\'s requests cannot be read") from None', "                    used = 0"),
+    ("a used up day is asked again", "agent/cloud_limits.py", "if self._closed_day == today:", "if False:"),
+    ("Retry-After is ignored", "agent/providers.py", "pause = error.wait if error.wait is not None else 4.0 * 2**attempt", "pause = 0"),
+    ("a busy provider is asked without end", "agent/providers.py", "MAX_TRIES = 3", "MAX_TRIES = 30"),
+    ("a provider that hangs leaves no time", "agent/llm.py", "                remaining /= 2", "                pass"),
+    ("the next provider is never asked", "agent/llm.py", "                error = failure", "                raise"),
+    ("reasoning is not limited", "agent/providers.py", '            body["reasoning_effort"] = self._effort', "            pass"),
+    ("Gemini gets no schema", "agent/providers.py", 'if self.name == "gemini"\n                else', 'if False\n                else'),
+    ("the page does not say who reads the messages", "config.py", 'if name != "ollama"]', 'if name == "x"]'),
+]  # fmt: skip
+
+
 def test(mutant: tuple[str, ...]) -> dict:
     name, file, *texts = mutant
-    tests = NEW_TESTS if mutant in NEW or name.endswith("the new tests") else ["tests/test_safety.py"]
+    tests = DIET_TESTS if mutant in DIETS or name.endswith("the diet tests") else NEW_TESTS if mutant in NEW or name.endswith("the new tests") else ["tests/test_safety.py"]
     changes = list(zip(texts[::2], texts[1::2], strict=True))
     with tempfile.TemporaryDirectory(prefix="mutant-") as folder:
         copy = Path(folder)
@@ -145,9 +191,13 @@ def main() -> None:
     parser.add_argument("--out", type=Path)
     parser.add_argument("--only", type=int, nargs="*")
     parser.add_argument("--new", action="store_true", help="only the protections of Milestone 6")
+    parser.add_argument("--diets", action="store_true", help="only the protections of Milestone 7.2")
     options = parser.parse_args()
     chosen = [("none: the unchanged project must pass", "main.py", "", "")]
-    if options.new:
+    if options.diets:
+        chosen = [("none: the unchanged project must pass the diet tests", "main.py", "", "")]
+        chosen += [m for i, m in enumerate(DIETS) if not options.only or i in options.only]
+    elif options.new:
         chosen = [("none: the unchanged project must pass the new tests", "main.py", "", ""), *NEW]
     else:
         chosen += [m for i, m in enumerate(MUTANTS) if not options.only or i in options.only]

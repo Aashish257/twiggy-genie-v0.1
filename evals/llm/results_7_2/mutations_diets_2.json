@@ -1,0 +1,22 @@
+{
+ "mutants": 1,
+ "noticed": 1,
+ "results": [
+  {
+   "missing": "none: the unchanged project must pass the diet tests",
+   "file": "main.py",
+   "result": "survived",
+   "by": [],
+   "output": ""
+  },
+  {
+   "missing": "an answer to another question settles it",
+   "file": "services/cart.py",
+   "result": "noticed",
+   "by": [
+    "tests/test_diets.py::test_only_an_answer_closes_the_question_in_the_database"
+   ],
+   "output": ""
+  }
+ ]
+}

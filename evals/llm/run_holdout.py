@@ -60,7 +60,7 @@ def main() -> None:
     log = out.with_suffix(".log.jsonl")
     asked: list[list[dict]] = []
     if todo:
-        with temporary_twiggy("bench_app:app", **models.environment(options.model, log)) as stack:
+        with temporary_twiggy(models.APP, **models.environment(options.model, log)) as stack:
             run_final.Customer = recorded(log, asked)
             for scenario in todo:
                 if not models.enough(options.model):

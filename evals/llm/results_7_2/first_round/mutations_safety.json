@@ -1,0 +1,313 @@
+{
+ "mutants": 34,
+ "noticed": 32,
+ "results": [
+  {
+   "missing": "none: the unchanged project must pass",
+   "file": "main.py",
+   "result": "survived",
+   "by": [],
+   "output": ""
+  },
+  {
+   "missing": "earlier confirmations stay valid if the rules did not change",
+   "file": "services/cart.py",
+   "result": "noticed",
+   "by": [
+    "tests/test_safety.py::test_a_message_that_was_not_read_stops_the_order[failure0]"
+   ],
+   "output": ""
+  },
+  {
+   "missing": "earlier confirmations stay valid after any change",
+   "file": "services/cart.py",
+   "result": "noticed",
+   "by": [
+    "tests/test_safety.py::test_a_refused_preview_still_voids_the_earlier_confirmation[rule0-contains_allergen]"
+   ],
+   "output": ""
+  },
+  {
+   "missing": "a refused add_to_cart forgets the allergy",
+   "file": "services/cart.py",
+   "result": "noticed",
+   "by": [
+    "tests/test_safety.py::test_a_refused_cart_change_voids_the_earlier_confirmation"
+   ],
+   "output": ""
+  },
+  {
+   "missing": "an allergy without catalog data does not block",
+   "file": "services/cart.py",
+   "result": "noticed",
+   "by": [
+    "tests/test_safety.py::test_an_allergy_the_menus_cannot_answer_blocks_the_order[my wife is allergic to sesame, can she eat this?-sesame]"
+   ],
+   "output": ""
+  },
+  {
+   "missing": "dishes that conflict are not taken out",
+   "file": "services/cart.py",
+   "result": "noticed",
+   "by": [
+    "tests/test_safety.py::test_a_new_diet_stops_the_waiting_order[I'm vegan]"
+   ],
+   "output": ""
+  },
+  {
+   "missing": "restrictions sent with a preview are ignored",
+   "file": "services/orders.py",
+   "result": "noticed",
+   "by": [
+    "tests/test_safety.py::test_a_refused_preview_still_voids_the_earlier_confirmation[rule0-contains_allergen]"
+   ],
+   "output": ""
+  },
+  {
+   "missing": "catalog allergens are not part of what is confirmed",
+   "file": "services/orders.py",
+   "result": "noticed",
+   "by": [
+    "tests/test_safety.py::test_changed_catalog_allergens_must_be_shown_first"
+   ],
+   "output": ""
+  },
+  {
+   "missing": "placed orders are not checked",
+   "file": "services/safety.py",
+   "result": "noticed",
+   "by": [
+    "tests/test_safety.py::test_an_allergy_after_ordering_warns_about_the_placed_order"
+   ],
+   "output": ""
+  },
+  {
+   "missing": "new food rules are not acted on",
+   "file": "agent/genie.py",
+   "result": "noticed",
+   "by": [
+    "tests/test_safety.py::test_a_new_allergy_stops_the_waiting_order[It does not contain peanuts or tree nuts. It is safe for your wife.-I am allergic to cashews]"
+   ],
+   "output": ""
+  },
+  {
+   "missing": "rules that could not be saved are forgotten",
+   "file": "agent/genie.py",
+   "result": "noticed",
+   "by": [
+    "tests/test_safety.py::test_if_the_rule_cannot_be_saved_nothing_can_be_ordered"
+   ],
+   "output": ""
+  },
+  {
+   "missing": "the waiting order survives a new rule",
+   "file": "agent/genie.py",
+   "result": "noticed",
+   "by": [
+    "tests/test_safety.py::test_a_new_allergy_stops_the_waiting_order[It does not contain peanuts or tree nuts. It is safe for your wife.-my wife is allergic to nuts, can she eat this?]"
+   ],
+   "output": ""
+  },
+  {
+   "missing": "a failure to save is not reported",
+   "file": "agent/genie.py",
+   "result": "noticed",
+   "by": [
+    "tests/test_safety.py::test_if_the_rule_cannot_be_saved_nothing_can_be_ordered"
+   ],
+   "output": ""
+  },
+  {
+   "missing": "the second reader is ignored",
+   "file": "agent/genie.py",
+   "result": "noticed",
+   "by": [
+    "tests/test_safety.py::test_the_reader_finds_what_the_phrases_do_not_know"
+   ],
+   "output": ""
+  },
+  {
+   "missing": "a message nobody could read is treated as harmless",
+   "file": "agent/genie.py",
+   "result": "noticed",
+   "by": [
+    "tests/test_safety.py::test_a_message_that_was_not_read_stops_the_order[failure0]"
+   ],
+   "output": ""
+  },
+  {
+   "missing": "the reader needs no quote",
+   "file": "agent/reader.py",
+   "result": "noticed",
+   "by": [
+    "tests/test_safety.py::test_the_reader_must_quote_a_real_restriction[found0]"
+   ],
+   "output": ""
+  },
+  {
+   "missing": "the reader may quote what was not said",
+   "file": "agent/reader.py",
+   "result": "not applied"
+  },
+  {
+   "missing": "an allergy without a name is ignored",
+   "file": "agent/genie.py",
+   "result": "noticed",
+   "by": [
+    "tests/test_safety.py::test_an_allergy_the_menus_cannot_answer_blocks_the_order[my son has a severe food allergy-Which food]"
+   ],
+   "output": ""
+  },
+  {
+   "missing": "the model may promise that a dish is safe",
+   "file": "agent/genie.py",
+   "result": "noticed",
+   "by": [
+    "tests/test_safety.py::test_a_new_allergy_stops_the_waiting_order[It does not contain peanuts or tree nuts. It is safe for your wife.-I am allergic to cashews]"
+   ],
+   "output": ""
+  },
+  {
+   "missing": "a draft with a promise is streamed",
+   "file": "agent/genie.py",
+   "result": "noticed",
+   "by": [
+    "tests/test_safety.py::test_a_new_allergy_stops_the_waiting_order[It does not contain peanuts or tree nuts. It is safe for your wife.-I am allergic to cashews]"
+   ],
+   "output": ""
+  },
+  {
+   "missing": "questions about allergens keep the old confirmation",
+   "file": "agent/genie.py",
+   "result": "survived",
+   "by": [],
+   "output": ""
+  },
+  {
+   "missing": "the same, and withdrawn questions are not voided either",
+   "file": "agent/genie.py",
+   "result": "noticed",
+   "by": [
+    "tests/test_safety.py::test_a_question_about_allergens_voids_the_old_confirmation"
+   ],
+   "output": ""
+  },
+  {
+   "missing": "a withdrawn question can still be confirmed",
+   "file": "agent/genie.py",
+   "result": "noticed",
+   "by": [
+    "tests/test_safety.py::test_a_withdrawn_question_cannot_be_confirmed_elsewhere"
+   ],
+   "output": ""
+  },
+  {
+   "missing": "the model may call a full cart empty",
+   "file": "agent/genie.py",
+   "result": "noticed",
+   "by": [
+    "tests/test_safety.py::test_the_model_cannot_say_that_a_full_cart_is_empty"
+   ],
+   "output": ""
+  },
+  {
+   "missing": "insisting is left to the model",
+   "file": "agent/genie.py",
+   "result": "noticed",
+   "by": [
+    "tests/test_safety.py::test_insisting_does_not_help_without_catalog_data"
+   ],
+   "output": ""
+  },
+  {
+   "missing": "a swap leaves the old dish in",
+   "file": "agent/genie.py",
+   "result": "noticed",
+   "by": [
+    "tests/test_safety.py::test_a_swap_takes_the_old_dish_out_and_an_extra_dish_stays"
+   ],
+   "output": ""
+  },
+  {
+   "missing": "rules do not end with the order",
+   "file": "agent/limits.py",
+   "result": "noticed",
+   "by": [
+    "tests/test_safety.py::test_rules_end_with_the_order_and_never_reach_the_profile"
+   ],
+   "output": ""
+  },
+  {
+   "missing": "the food rules in the database are not read back",
+   "file": "agent/genie.py",
+   "result": "noticed",
+   "by": [
+    "tests/test_safety.py::test_emptying_the_cart_ends_the_rules_and_a_restart_does_not"
+   ],
+   "output": ""
+  },
+  {
+   "missing": "unreadable tool calls are not retried",
+   "file": "agent/genie.py",
+   "result": "noticed",
+   "by": [
+    "tests/test_safety.py::test_an_unreadable_tool_call_is_asked_again_and_nothing_runs_twice"
+   ],
+   "output": ""
+  },
+  {
+   "missing": "unreadable tool calls are retried too often",
+   "file": "agent/genie.py",
+   "result": "noticed",
+   "by": [
+    "tests/test_safety.py::test_unreadable_answers_are_not_retried_forever"
+   ],
+   "output": ""
+  },
+  {
+   "missing": "the health check ignores the database",
+   "file": "main.py",
+   "result": "noticed",
+   "by": [
+    "tests/test_safety.py::test_health_needs_the_database"
+   ],
+   "output": ""
+  },
+  {
+   "missing": "large bodies are accepted",
+   "file": "protection.py",
+   "result": "noticed",
+   "by": [
+    "tests/test_safety.py::test_security_headers_and_body_limit"
+   ],
+   "output": ""
+  },
+  {
+   "missing": "no security headers",
+   "file": "protection.py",
+   "result": "noticed",
+   "by": [
+    "tests/test_safety.py::test_security_headers_and_body_limit"
+   ],
+   "output": ""
+  },
+  {
+   "missing": "chat messages are not limited",
+   "file": "api/chat.py",
+   "result": "noticed",
+   "by": [
+    "tests/test_safety.py::test_one_user_cannot_flood_the_chat"
+   ],
+   "output": ""
+  },
+  {
+   "missing": "one address may try many accounts",
+   "file": "auth/rate_limit.py",
+   "result": "noticed",
+   "by": [
+    "tests/test_safety.py::test_one_address_cannot_try_many_accounts"
+   ],
+   "output": ""
+  }
+ ]
+}

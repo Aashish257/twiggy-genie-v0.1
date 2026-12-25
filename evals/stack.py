@@ -53,7 +53,10 @@ def temporary_twiggy(module: str = "app.main:app", **environment: str) -> Iterat
             probe.bind(("127.0.0.1", 0))
             port = probe.getsockname()[1]
         base = f"http://127.0.0.1:{port}"
-        settings = {"DATABASE_URL": own, "MCP_URL": f"{base}/mcp"} | environment
+        # Local unless a caller or the shell says otherwise, whatever .env has for demonstrations
+        local = {"LLM_PROVIDER": "ollama", "LLM_FALLBACKS": ""}
+        settings = {"DATABASE_URL": own, "MCP_URL": f"{base}/mcp"}
+        settings |= {name: os.environ.get(name, value) for name, value in local.items()} | environment
         with tempfile.TemporaryFile() as log:
             server = subprocess.Popen(
                 [sys.executable, "-m", "uvicorn", module, "--app-dir", os.environ.get("TWIGGY_APP_DIR", "backend"),
