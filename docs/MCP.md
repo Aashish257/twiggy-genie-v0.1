@@ -1,6 +1,6 @@
 # MCP server
 
-Endpoint: `http://localhost:8000/mcp` · Transport: Streamable HTTP, stateless · Sign-in: `Authorization: Bearer <token>`
+Endpoint: `http://localhost:8000/mcp`, or `/mcp` at the address of the public site · Transport: Streamable HTTP, stateless · Sign-in: `Authorization: Bearer <token>`
 
 The token decides who the user is. A user ID in the arguments is an error.
 

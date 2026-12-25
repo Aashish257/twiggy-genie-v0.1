@@ -1,6 +1,6 @@
 # REST API
 
-Base URL: `http://localhost:8000`. Interactive documentation: `/docs`. Bodies and answers are JSON. Prices are whole rupees.
+Base URL: `http://localhost:8000`. Interactive documentation: `/docs` (not on the public site; the schema is at `/openapi.json`). Bodies and answers are JSON. Prices are whole rupees.
 
 ## Signing in
 

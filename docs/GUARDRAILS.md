@@ -8,6 +8,8 @@ All of these are code. None depends on the model following its prompt. "Backend"
 | Never a dish against the diet | Same | Same. A request can make the profile stricter, never looser |
 | An allergy mentioned late still counts | Backend: `services/safety.py` | It is saved with the cart, the cart is checked again, and every earlier confirmation stops working |
 | An allergy that cannot be checked | Backend and agent | The menus record seven allergens. Anything else (sesame, mushroom) or an unnamed allergy blocks the order. "Just order it" does not change that. Only emptying the cart in the cart panel ends the rule |
+| A diet in the chat, in six languages | Agent: `diet_words.py`, `limits.py`. Backend: `services/safety.py` | Read by code, not by the model, and saved with the cart |
+| A diet or food rule that is unclear | Backend: `services/orders.py`, `services/cart.py` | Blocks the order until the user explains it. Also for other MCP clients |
 | No order without a confirmation | Backend: `services/orders.py` | Single-use ID, valid for 5 minutes, bound to user, cart, profile, prices and address |
 | No order without a yes from the user | Agent: `consent.py`, `genie.py` | The model never sees the ID. Only a message that is nothing but a yes, straight after a summary written by code, places the order |
 | Usual budget | Backend: `guardrails/budget.py` | Going over it needs its own approval |
@@ -40,7 +42,8 @@ All of these are code. None depends on the model following its prompt. "Backend"
 | --- | --- |
 | Model and tool calls for each message | 8 and 10 |
 | Time for each message | 90 s |
-| Chat messages | 30 a minute, one at a time for each user |
+| Chat messages | 30 a minute, one at a time for each user. On the public site 30 a day |
+| Requests to Gemini, for all users | 10 a minute, 200,000 tokens a minute, 400 a day |
 | Request body | 64 KB, `/mcp` 256 KB |
 | Failed sign-ins in 15 minutes | 10 for each account and address, 50 for each address |
 | New accounts, test tokens | 20 and 120 a minute for each address |

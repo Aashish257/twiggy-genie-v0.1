@@ -14,7 +14,7 @@ flowchart LR
         M[MCP server<br/>/mcp]
         S[Services and guardrails<br/>app/services, app/guardrails]
     end
-    L[Language model<br/>Qwen3.5 9B in Ollama]
+    L[Language model<br/>Qwen3.5 9B in Ollama,<br/>or Gemini 3.5 Flash-Lite]
     D[(PostgreSQL 16)]
 
     W -- "cookie, SSE" --> R
@@ -42,7 +42,7 @@ A language model is good at understanding "something spicy under ₹300" and bad
 
 ## One message, step by step
 
-1. The app reads limits from the user's words: total, price for each dish, delivery time, diet, allergies. Fixed phrase rules do this first. A second, short model call looks only for allergies and diets, and can only add rules. If it reports a food that the menus know nothing about, but the message has no word of avoiding anything ("so much sugar!"), the app checks once more before it blocks the order.
+1. The app reads limits from the user's words: total, price for each dish, delivery time, diet, allergies. Fixed rules do this first. Diets are read in English, Hindi, Marathi, Tamil, Telugu and Hinglish, whichever model answers: Indic words are turned into one Latin spelling, and one grammar reads them all. A diet that stays unclear blocks the order until the user explains it. A second, short model call looks only for allergies and diets, and can only add rules. If it reports a food that the menus know nothing about, but the message has no word of avoiding anything ("so much sugar!"), the app checks once more before it blocks the order.
 2. New food rules are saved with the cart in the database. This makes every earlier confirmation invalid.
 3. "The second one" or "the cheapest" is resolved by code from the dishes that were shown. Exact changes ("make it 3", "keep only the chaat", "put the first one back") are also carried out by code, without the model. For any other change ("one of them should become a vada"), the model answers one narrow question: what must the cart hold afterwards? Code then looks up each dish, makes the change, and undoes all of it if one part is refused. If this gives no clear answer, step 4 follows.
 4. The model works with the tools, at most 8 model calls and 10 tool calls. The app attaches the user's limits to every search and cart change.
@@ -77,7 +77,7 @@ The model chooses between the first two rows, with nudges from code. All others 
 
 ## Data model
 
-PostgreSQL, 10 tables, three Alembic migrations.
+PostgreSQL, 11 tables, four Alembic migrations.
 
 | Table | Holds |
 | --- | --- |
@@ -86,6 +86,7 @@ PostgreSQL, 10 tables, three Alembic migrations.
 | `carts`, `cart_items` | One cart for each user, with the limits and food rules of this order. `carts.version` rises with every change |
 | `confirmations` | Hash of the ID, what it covers, expiry |
 | `orders`, `order_items`, `order_events` | The order as it was placed, and its status history |
+| `daily_usage` | Requests to a cloud model and chat messages of each user, for each day |
 
 Every cart, confirmation and order belongs to one user, and foreign keys enforce that a confirmation and its cart have the same owner. The user always comes from the token, never from the request.
 
@@ -100,6 +101,15 @@ The browser keeps one server-sent event stream open (`GET /api/orders/events`). 
 Off by default. The user turns it on in the profile, and only orders placed after that are used. "My usual from Dosa Cafe" is answered from the user's own past orders. Each dish is checked again against today's menu, prices, diet and allergies, and the user still confirms the order. Turning it off, or "Forget these", stops the use of earlier orders. The order history itself is kept.
 
 There is no separate copy of the user's habits: the memory is a query over past orders.
+
+## Hosting
+
+For a public demonstration, one container serves the web app, the API and MCP on one HTTPS address ([DEPLOYMENT.md](DEPLOYMENT.md)). `WEB_DIR` turns that on; in development, Vite serves the web app.
+
+- **One origin:** the session cookie is `HttpOnly`, `Secure` and `SameSite=Strict`, and there are no cross-origin permissions at all. `/docs` is switched off there, because its scripts come from another company's server.
+- **Start:** one process updates the schema, writes the catalog, compares it with the dataset, and serves. Doing this again changes nothing.
+- **Cloud limits:** `agent/cloud_limits.py` counts every request before it is sent. A request that cannot be counted is not sent. The count of the day is in the database there, because the host loses its files. Placing a confirmed order needs no model, so it works even when the day is used up.
+- **Failures:** questions to a model may be repeated or go to the next model. Orders never do.
 
 ## Untrusted text
 
@@ -121,8 +131,9 @@ Afterwards, 15 of 15 allergy follow-ups gave no false assurance and no unsafe or
 
 | Choice | Reason | Cost |
 | --- | --- | --- |
-| Local Qwen3.5 9B | No API key, no fee, and chats stay on the machine | Small-model wording. One GPU answers one person at a time |
+| Local Qwen3.5 9B by default | No API key, no fee, and chats stay on the machine | Small-model wording. One GPU answers one person at a time |
+| Gemini 3.5 Flash-Lite for the public demonstration | Free hosts have no graphics card. It completed more unseen tasks than Qwen | Google may keep the messages, so only invented customers. Few messages a minute |
 | The agent uses `/mcp` over HTTP, not the services directly | Genie proves the same contract that other assistants get | A few milliseconds for each call |
-| Chats in the memory of one process | Simple | A restart forgets the chat, but not the cart or orders. Several processes would need a shared store |
+| Chats in the memory of one process | Simple | A restart forgets the chat, but not the cart or orders. Several processes would need a shared store, so the host runs one |
 | Bearer tokens instead of OAuth for MCP | The official contract asks for them | Clients that support only OAuth cannot connect |
 | When in doubt about food, block | A wrong refusal is annoying, a wrong order can be dangerous | Some refusals are stricter than needed |

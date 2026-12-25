@@ -13,7 +13,9 @@ Built for the India AI Open, Round 2 (AI Engineer, Build), with the official dat
 | Commerce API | FastAPI and PostgreSQL: accounts, menus, carts, orders, order simulator |
 | MCP server | Eight tools at `/mcp`, Streamable HTTP, a bearer token for each user |
 | Genie | Web app with streaming chat, visible steps, live cart and live order status |
-| Language model | Qwen3.5 9B on your own graphics card. No API key and no cloud account |
+| Language model | Qwen3.5 9B on your own graphics card, without any cloud account. For public demonstrations: Gemini 3.5 Flash-Lite |
+
+**This is a demonstration.** Orders are simulated: no food is delivered and nothing is paid. Do not enter details of real people.
 
 ## Installation
 
@@ -26,7 +28,7 @@ python3 -c "import secrets; print(secrets.token_urlsafe(48))"    # a value for J
 
 # 2. Packages
 python3.12 -m venv .venv
-.venv/bin/python -m pip install -r backend/requirements.txt
+.venv/bin/python -m pip install -r backend/requirements-dev.txt
 (cd frontend && npm ci)
 
 # 3. Database with the official dataset
@@ -95,6 +97,15 @@ The current code on known tests, run with `evals/run_intents.py` and `evals/qa`:
 | API cost | ₹0, the model runs locally. Electricity was not measured |
 | 178 safety conversations | 178 safe |
 
+**Diets in Indian languages (Milestone 7.2).** 30 new scenarios in six languages, written and judged by the evaluator without knowing the model. No food rule was broken in any of them.
+
+| Completed | Qwen3.5 9B, local | Gemini 3.5 Flash-Lite |
+| --- | --- | --- |
+| 20 scenarios, first version of the repair | 7 | 12 |
+| 10 scenarios, final version | 5 | 6 |
+
+The usual failure is a dish that is missing from the order summary without a word. Details: [evals/llm/REPORT_7_2.md](evals/llm/REPORT_7_2.md).
+
 Every failure is listed in [evals/qa/REPORT_6.md](evals/qa/REPORT_6.md).
 
 ## Tests
@@ -115,7 +126,10 @@ All settings are in `.env`; [.env.example](.env.example) explains each one. The 
 | Setting | Meaning |
 | --- | --- |
 | `OLLAMA_MODEL`, `OLLAMA_URL` | The language model |
-| `LLM_FALLBACKS` | Optional cloud models (`gemini`, `groq`). Off by default. They would receive the users' messages. Compared in [evals/llm/REPORT_7.md](evals/llm/REPORT_7.md) |
+| `LLM_PROVIDER`, `LLM_FALLBACKS` | Who answers, and who takes over: `ollama`, `gemini`, `groq`. Local by default |
+| `GEMINI_MODEL`, `GEMINI_API_KEY` | For demonstrations with invented customers only. On the free plan, Google may keep the messages and people may read them |
+| `GEMINI_REQUESTS_PER_DAY` | The app stops at 400 a day and 10 a minute, below the free plan |
+| `DEMO_EMAILS_ONLY` | `true` on a public site: only made-up addresses such as `name@example.com` |
 | `MCP_ALLOWED_HOSTS` | Host names that may reach `/mcp`. Add yours when deploying |
 | `SESSION_COOKIE_SECURE` | Must be `true` wherever the site uses HTTPS |
 | `SIMULATOR_STAGE_SECONDS` | How fast orders move |
@@ -123,26 +137,30 @@ All settings are in `.env`; [.env.example](.env.example) explains each one. The 
 ## Known limits
 
 - The app knows only the allergens that restaurants list. It knows nothing about traces or preparation, and never calls a dish safe.
-- One graphics card answers one person at a time, so waiting time grows with the number of people chatting.
+- Genie sometimes leaves out a dish that was asked for. The order summary shows what will be ordered, but not what is missing.
+- One graphics card answers one person at a time. With Gemini's free plan, all visitors together get about 3 to 5 messages a minute and 200 a day.
 - Chats are kept in memory. A restart forgets them, but not carts or orders.
 - MCP clients that support only OAuth sign-in cannot connect.
 - Tested in Chrome only.
-- It runs locally and has not been deployed.
+- Not deployed yet. The image and the steps are ready: [DEPLOYMENT.md](DEPLOYMENT.md).
 
 ## Documentation
 
 | Document | Content |
 | --- | --- |
 | [ARCHITECTURE.md](ARCHITECTURE.md) | How it works and why |
+| [DEPLOYMENT.md](DEPLOYMENT.md) | Public demonstration on Render, Neon and Gemini |
 | [docs/API.md](docs/API.md) | REST API |
 | [docs/MCP.md](docs/MCP.md) | MCP server and tools |
 | [docs/GUARDRAILS.md](docs/GUARDRAILS.md) | Safety rules and where they are enforced |
 | [docs/DEMO.md](docs/DEMO.md) | Demonstration steps |
 | [docs/REQUIREMENTS.md](docs/REQUIREMENTS.md) | Official requirements and evidence |
 | [evals/qa/REPORT_6.md](evals/qa/REPORT_6.md) | Final evaluation report |
+| [evals/README.md](evals/README.md) | How to run the evaluations, and where the results are |
 | [PROGRESS.md](PROGRESS.md) | Project history, decisions and earlier results |
 
 ```
+Dockerfile, render.yaml   hosting
 backend/app      API, MCP server, agent, rules
 backend/migrations
 frontend/src     web app

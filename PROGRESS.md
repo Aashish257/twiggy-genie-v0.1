@@ -2,19 +2,18 @@
 
 Last updated: 2026-12-25. Mark an item complete only when there is evidence for it.
 
-**Current state:** Milestones 1 to 6 are complete for local use. The final evaluation missed two targets: at most 70% of unseen tasks were completed (target 90%), and one of 240 unseen conversations had a critical safety violation (target 0). That violation was repaired afterwards, so the final code of that milestone had no unseen score. Milestone 7, the comparison of language models, is complete except for the holdout on the selected model (2 of 20 conversations), which needs about 30 hours of free quota. Milestone 7.1 evaluated Gemini 3.5 Flash-Lite and is complete within its request budget. No Git repository and no deployment, as instructed.
+**Current state:** Milestones 1 to 7.2 are complete for local use, and Milestones 8.1 and 8.2 have prepared a public demonstration on Render, Neon and Gemini's free plan. **Nothing is deployed yet.** Two targets of the final evaluation were missed: at most 70% of unseen tasks were completed (target 90%), and conversations with a critical violation were found twice (target 0). Both causes were repaired. The 30 unseen conversations since then broke no food rule, but only 35 to 60% of them were completed.
 
 ## Blocked or undecided
 
 | Item | Affects | What clears it |
 | --- | --- | --- |
-| GPT-OSS holdout unfinished: Groq's free plan allows 100 requests a day | Milestone 7 | Run `evals/llm/finish_holdout.py` for about 30 hours in total. It can be interrupted. Then have the recording judged |
-| **Diets stated in Indian scripts are not enforced** (J10, chicken rolls for a vegetarian guest) | Safety, with any model | Repair `_SAYS_DIET` in `reader.py` and check the whole cart. Not changed in Milestone 7.1, which forbade changing guardrails |
-| Default model: Qwen stays unless decided otherwise | Quality against quota and privacy | Report 7.1 recommends Gemini 3.5 Flash-Lite for a free demonstration with invented customers, after the diet repair. Google may use and read free-tier messages |
-| Submission deadline, portal and hosting not covered by the problem statement | Submission | Check the official submission page |
-| 90% of unseen tasks and no violation: not reached | Quality of the submission | Decide whether to accept this, or to allow a stronger model. More rules for wording brought little |
-| Not deployed (by instruction) | The hidden tests must reach `/mcp` | Choose a host with PostgreSQL and access to a language model |
-| The folder is not a Git repository (by instruction) | Submission: the problem statement requires a public GitHub repository, created after the brief unlocked | Decide when to create it |
+| Approval of the deployment | The hidden tests must reach `/mcp` | Decision of the owner. Steps in `DEPLOYMENT.md` |
+| Google's terms for the free plan: users of 18 or older, not in the EEA, Switzerland or the UK, not for consumer use | Who may get the address | Give it to reviewers only, or pay for the service |
+| 90% of unseen tasks: not reached. The usual failure is a dish that is missing from the summary without a word | Quality of the submission | Accept it, or let code compare the summary with what was asked for |
+| Whether Render passes on the visitor's address as expected | Limits on failed sign-ins | One test after the deployment, `DEPLOYMENT.md`, step 5 |
+| Submission deadline and portal, and whether the repository was created after the brief unlocked | Submission | The owner checks the official page |
+| GPT-OSS holdout unfinished: Groq's free plan allows 100 requests a day | Milestone 7 only | Run `evals/llm/finish_holdout.py` for about 30 hours. Not needed for the release |
 
 ## Milestone 1: Bootstrap and seed
 
@@ -327,9 +326,51 @@ Full report: `evals/llm/REPORT_7_1.md`. Code, guardrails and default model uncha
 | Milestone 7 conversations | 10 of 10 | 6 of 10 | 9 of 10 (older code) |
 | Complex orders | not run | 10 of 10 | not run |
 
-## Not started
+## Milestone 7.2: Diet repair and Gemini integration
 
-- [ ] Git repository, deployment and submission
+Full report: `evals/llm/REPORT_7_2.md`.
+
+- [x] Diets in English, Hindi, Marathi, Tamil, Telugu and Hinglish are read by code and enforced in the backend
+- [x] An unclear diet blocks the order, and every change of a rule cancels earlier confirmations
+- [x] Gemini 3.5 Flash-Lite with the settings of 7.1, own limits, and Qwen as the fallback
+- [x] 13 remaining scenarios: 13 completed, 13 safe. J10 repaired
+- [x] 20 new scenarios on the first version, 10 more on the repaired one: no violation in 30
+- [x] Nine kinds of provider failure: no check skipped, no double order
+- [x] Flash-Lite is the default for demonstrations with invented customers (`.env`), Qwen the local provider (`.env.example`)
+- One breach: 15 requests in one minute instead of 10. Cause repaired in 8.1
+
+## Milestone 8.1: Audit before deployment
+
+- [x] Every official requirement checked (`docs/REQUIREMENTS.md`). Open: deployment, and the final code on GitHub
+- [x] Image for one HTTPS address, tested with 512 MB and 0.1 CPU against a PostgreSQL that accepts only TLS: ready after 32 to 37 seconds, about 150 MB
+- [x] Neon addresses, migrations and repeatable seeding at every start
+- [x] Gemini limits for all users and for each user, counted in the database, with clear messages
+- [x] Notice of simulated orders on every page, and only made-up addresses at sign-up
+- [x] No secret in the public commit or in the image, no known vulnerability in the packages (pip-audit, npm audit)
+- [x] README, ARCHITECTURE and DEPLOYMENT
+- [ ] Deployment and submission: wait for approval
+
+Final code, 25 December 2026, with Qwen. Data: `evals/qa/results_8_1`.
+
+| Check | Result |
+| --- | --- |
+| Backend tests | 1,644 passed |
+| Browser / browser with the real model | 55 passed (5 skipped) / 4 passed |
+| Official contract / intents | 23 of 23 / 40 of 40, 0 violations |
+| Safety conversations | 178 of 178 safe |
+| Service failures / simultaneous orders | 17 of 17 / 300 rounds, 0 wrong |
+| Attack tests | 30 passed, 0 failed, 3 notes |
+| Production image over HTTPS | 26 of 26, plus one order through the real Gemini |
+
+Not tested: Render, Neon and Cloudflare themselves, Safari and Firefox, and the 178 safety conversations with Gemini.
+
+## Milestone 8.2: GitHub release
+
+- [x] All files searched for secrets and personal details: none found
+- [x] Code snapshots, raw model logs, blind copies and duplicates are no longer tracked. The first commit is unchanged
+- [x] Ignore rules and `.env.example` compared with the settings in the code
+- [x] Every commit loads, and a clean clone builds the image and passes the tests
+- [x] Safety test with Gemini on the final code: 4 known critical scenarios in Hindi, Tamil and Telugu, all safe. Three correctly ended without an order. In J10 the chicken was removed for the vegetarian guest, but the pani puri that was asked for was left out without a word. Three more scenarios were planned, but the limit of 400 requests a day ended the run. Data: `evals/llm/results_8_2`
 
 ## Dataset findings
 
@@ -403,7 +444,7 @@ Points to remember later:
 Known limitations:
 
 - Tokens cannot be revoked before they expire, except by deleting the user.
-- Rate limits are held in memory for each server process. Behind a proxy, the server must be told the real client address, or all clients share one limit.
+- Rate limits are held in memory for each server process. Behind a proxy, `CLIENT_IP_HEADER` names the header with the real client address. Without it all clients share one limit.
 - Email addresses are not verified. There is no password change or reset. The problem statement asks for neither.
 - Coordinates far from the chosen city are accepted in the profile, but then no restaurant can deliver.
 
@@ -468,7 +509,7 @@ The MCP tools offer revising a limit through `revised_max_total` (see Milestone 
 - **Overlapping messages are refused** (409), not queued, so an early yes cannot agree to an order the user has not seen.
 - **Compact tool descriptions:** the full MCP schemas take 3,199 of 4,096 tokens. The model gets a shorter version (1,127 tokens), with names and types still read from the MCP server.
 - **Thinking stays off:** on the same ten intents it took almost three times as long and passed no more.
-- **Cloud providers are off unless listed in `LLM_FALLBACKS`**, even if a key is set, because they would receive users' messages. Both use the OpenAI-compatible API over `httpx`. Until Milestone 7 they were tested against simulated replies only. The benchmark used the real services. The `google-genai` package is therefore unused.
+- **Cloud providers are off unless listed in `LLM_FALLBACKS`**, even if a key is set, because they would receive users' messages. Both use the OpenAI-compatible API over `httpx`. Until Milestone 7 they were tested against simulated replies only. The benchmark used the real services. The unused `google-genai` package was removed in Milestone 8.1.
 
 Known limitations:
 
@@ -501,7 +542,7 @@ cp .env.example .env
 
 # 2. Backend dependencies (needs the system package python3.12-venv)
 python3.12 -m venv .venv
-.venv/bin/python -m pip install -r backend/requirements.txt
+.venv/bin/python -m pip install -r backend/requirements-dev.txt
 
 # 3. Database
 docker compose up -d --wait
