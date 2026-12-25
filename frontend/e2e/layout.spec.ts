@@ -99,3 +99,32 @@ for (const width of [320, 768, 1024, 1920]) {
     await check(page, `w${width}-preview`)
   })
 }
+
+test('a long chat scrolls by itself and never moves the page', async ({ page, diner }) => {
+  await script('long chat', SEARCH, 'These masala dosas fit. Which one sounds good?')
+  const user = await diner()
+  const log = page.getByRole('log')
+  for (let sent = 1; sent <= 4; sent++) {
+    await user.say('long chat')
+    await expect(page.getByRole('group', { name: 'Suggestions' })).toHaveCount(sent)
+    await expect(log).toHaveAttribute('aria-busy', 'false')
+  }
+  const pageMoves = () =>
+    page.evaluate(() => {
+      window.scrollTo(0, 100_000)
+      const { scrollHeight, clientHeight } = document.documentElement
+      return { below: scrollHeight - clientHeight, moved: window.scrollY }
+    })
+  expect(await log.evaluate((element) => element.scrollHeight > window.innerHeight)).toBe(true)
+  expect(await pageMoves()).toEqual({ below: 0, moved: 0 })
+  if (test.info().project.name === 'desktop') {
+    // Scrolling with the mouse over the cart
+    await page.getByRole('complementary').hover()
+    await page.mouse.wheel(0, 3000)
+    await expect(page.getByRole('banner')).toBeInViewport({ ratio: 1 })
+  }
+  await user.go('Orders')
+  expect(await pageMoves()).toEqual({ below: 0, moved: 0 })
+  await user.go('Profile')
+  expect(await pageMoves()).toEqual({ below: 0, moved: 0 })
+})

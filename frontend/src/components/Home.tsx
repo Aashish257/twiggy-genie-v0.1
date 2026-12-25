@@ -107,6 +107,7 @@ export function Home({ profile, onProfile, onSignOut }: Props) {
       </a>
     ))
 
+  // Every scrolling area is `relative`. Otherwise the hidden labels in it (sr-only) lengthen the page.
   return (
     <div className="flex h-dvh flex-col">
       <header className="flex min-h-16 shrink-0 items-center gap-4 border-b border-line bg-card px-4">
@@ -164,7 +165,7 @@ export function Home({ profile, onProfile, onSignOut }: Props) {
             />
           </div>
           {path && (
-            <div className="min-h-0 grow overflow-y-auto [scrollbar-gutter:stable]">
+            <div className="relative min-h-0 grow overflow-y-auto [scrollbar-gutter:stable]">
               <div className="mx-auto max-w-3xl px-4 pb-8">
                 {path === 'cart' && (
                   <div className="rounded-xl border border-line bg-card p-4">
@@ -196,7 +197,7 @@ export function Home({ profile, onProfile, onSignOut }: Props) {
         {path !== 'cart' && (
           <aside
             aria-labelledby="cart-title"
-            className="hidden w-88 shrink-0 overflow-y-auto border-l border-line bg-card p-5 lg:block"
+            className="relative hidden w-88 shrink-0 overflow-y-auto border-l border-line bg-card p-5 lg:block"
           >
             <h2 id="cart-title" className="mb-3 text-xl font-bold">
               Your cart

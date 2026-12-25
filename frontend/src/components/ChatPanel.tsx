@@ -58,7 +58,7 @@ export function ChatPanel({ visible, chat, cart, orders, profile, usual }: Panel
           if (at.clientHeight)
             atEnd.current = at.scrollHeight - at.scrollTop - at.clientHeight < 80
         }}
-        className="min-h-0 grow overflow-y-auto [scrollbar-gutter:stable]"
+        className="relative min-h-0 grow overflow-y-auto [scrollbar-gutter:stable]"
       >
         <div className="mx-auto max-w-3xl space-y-6 px-4 py-6">
           {chat.loadFailed && (
