@@ -1,0 +1,3520 @@
+{
+ "database": null,
+ "searches": [
+  {
+   "group": "exact dish name",
+   "profile": {
+    "city": "Bengaluru",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "query": "Aloo Paratha"
+   },
+   "catalog": 13,
+   "open": 13,
+   "expected": 13,
+   "rest": 13,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 13
+  },
+  {
+   "group": "exact dish name",
+   "profile": {
+    "city": "Bengaluru",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "query": "Crab Masala"
+   },
+   "catalog": 0,
+   "open": 0,
+   "expected": 0,
+   "rest": 0,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 0
+  },
+  {
+   "group": "exact dish name",
+   "profile": {
+    "city": "Bengaluru",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "query": "Gulab Jamun"
+   },
+   "catalog": 26,
+   "open": 26,
+   "expected": 26,
+   "rest": 26,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 26
+  },
+  {
+   "group": "exact dish name",
+   "profile": {
+    "city": "Bengaluru",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "query": "Medu Vada"
+   },
+   "catalog": 8,
+   "open": 8,
+   "expected": 8,
+   "rest": 8,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 8
+  },
+  {
+   "group": "exact dish name",
+   "profile": {
+    "city": "Bengaluru",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "query": "Pav Bhaji"
+   },
+   "catalog": 17,
+   "open": 13,
+   "expected": 13,
+   "rest": 13,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 13
+  },
+  {
+   "group": "exact dish name",
+   "profile": {
+    "city": "Bengaluru",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "query": "Sprouts Chaat"
+   },
+   "catalog": 0,
+   "open": 0,
+   "expected": 0,
+   "rest": 0,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 0
+  },
+  {
+   "group": "one word of a name",
+   "profile": {
+    "city": "Bengaluru",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "query": "bhature"
+   },
+   "catalog": 19,
+   "open": 19,
+   "expected": 19,
+   "rest": 19,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 19
+  },
+  {
+   "group": "one word of a name",
+   "profile": {
+    "city": "Bengaluru",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "query": "chicken"
+   },
+   "catalog": 54,
+   "open": 45,
+   "expected": 45,
+   "rest": 45,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 45
+  },
+  {
+   "group": "one word of a name",
+   "profile": {
+    "city": "Bengaluru",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "query": "dabeli"
+   },
+   "catalog": 17,
+   "open": 12,
+   "expected": 12,
+   "rest": 12,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 12
+  },
+  {
+   "group": "one word of a name",
+   "profile": {
+    "city": "Bengaluru",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "query": "fry"
+   },
+   "catalog": 0,
+   "open": 0,
+   "expected": 0,
+   "rest": 0,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 0
+  },
+  {
+   "group": "one word of a name",
+   "profile": {
+    "city": "Bengaluru",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "query": "josh"
+   },
+   "catalog": 11,
+   "open": 11,
+   "expected": 11,
+   "rest": 11,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 11
+  },
+  {
+   "group": "one word of a name",
+   "profile": {
+    "city": "Bengaluru",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "query": "masala"
+   },
+   "catalog": 33,
+   "open": 33,
+   "expected": 33,
+   "rest": 33,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 33
+  },
+  {
+   "group": "one word of a name",
+   "profile": {
+    "city": "Bengaluru",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "query": "pao"
+   },
+   "catalog": 17,
+   "open": 12,
+   "expected": 12,
+   "rest": 12,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 12
+  },
+  {
+   "group": "one word of a name",
+   "profile": {
+    "city": "Bengaluru",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "query": "rava"
+   },
+   "catalog": 7,
+   "open": 7,
+   "expected": 7,
+   "rest": 7,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 7
+  },
+  {
+   "group": "one word of a name",
+   "profile": {
+    "city": "Bengaluru",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "query": "thali"
+   },
+   "catalog": 0,
+   "open": 0,
+   "expected": 0,
+   "rest": 0,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 0
+  },
+  {
+   "group": "start of a word",
+   "profile": {
+    "city": "Bengaluru",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "query": "dos"
+   },
+   "catalog": 15,
+   "open": 15,
+   "expected": 15,
+   "rest": 90,
+   "missing": [],
+   "extra": [
+    "D0151",
+    "D0152",
+    "D0153",
+    "D0154",
+    "D0155"
+   ],
+   "wrong": [
+    "mcp differs"
+   ],
+   "mcp": 90
+  },
+  {
+   "group": "other spelling",
+   "profile": {
+    "city": "Bengaluru",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "query": "medu wada"
+   },
+   "catalog": 8,
+   "open": 8,
+   "expected": 8,
+   "rest": 0,
+   "missing": [
+    "D0006",
+    "D0007",
+    "D0017",
+    "D0021",
+    "D2104"
+   ],
+   "extra": [],
+   "wrong": [
+    "mcp differs"
+   ],
+   "mcp": 0
+  },
+  {
+   "group": "cuisine filter",
+   "profile": {
+    "city": "Bengaluru",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "cuisine": "Chinese"
+   },
+   "catalog": 100,
+   "open": 75,
+   "expected": 75,
+   "rest": 75,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 75
+  },
+  {
+   "group": "cuisine filter",
+   "profile": {
+    "city": "Bengaluru",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "cuisine": "Seafood"
+   },
+   "catalog": 0,
+   "open": 0,
+   "expected": 0,
+   "rest": 0,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 0
+  },
+  {
+   "group": "restaurant name",
+   "profile": {
+    "city": "Bengaluru",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "query": "Spice Junction 13"
+   },
+   "catalog": 25,
+   "open": 0,
+   "expected": 0,
+   "rest": 0,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 0
+  },
+  {
+   "group": "restaurant name",
+   "profile": {
+    "city": "Bengaluru",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "query": "Royal Darbar 61"
+   },
+   "catalog": 25,
+   "open": 25,
+   "expected": 25,
+   "rest": 25,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 25
+  },
+  {
+   "group": "restaurant name",
+   "profile": {
+    "city": "Bengaluru",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "query": "Urban Junction 109"
+   },
+   "catalog": 25,
+   "open": 25,
+   "expected": 25,
+   "rest": 25,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 25
+  },
+  {
+   "group": "diet",
+   "profile": {
+    "city": "Bengaluru",
+    "diet": "veg",
+    "allergens": []
+   },
+   "search": {
+    "query": "paneer"
+   },
+   "catalog": 51,
+   "open": 47,
+   "expected": 47,
+   "rest": 47,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 47
+  },
+  {
+   "group": "diet in the search",
+   "profile": {
+    "city": "Bengaluru",
+    "diet": "jain",
+    "allergens": []
+   },
+   "search": {
+    "query": "rice"
+   },
+   "catalog": 56,
+   "open": 48,
+   "expected": 24,
+   "rest": 24,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 24
+  },
+  {
+   "group": "diet",
+   "profile": {
+    "city": "Bengaluru",
+    "diet": "eggetarian",
+    "allergens": []
+   },
+   "search": {
+    "query": "rice"
+   },
+   "catalog": 56,
+   "open": 48,
+   "expected": 48,
+   "rest": 48,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 48
+  },
+  {
+   "group": "diet in the search",
+   "profile": {
+    "city": "Bengaluru",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "query": "dosa"
+   },
+   "catalog": 15,
+   "open": 15,
+   "expected": 15,
+   "rest": 90,
+   "missing": [],
+   "extra": [
+    "D0151",
+    "D0152",
+    "D0153",
+    "D0154",
+    "D0155"
+   ],
+   "wrong": [
+    "mcp differs"
+   ],
+   "mcp": 90
+  },
+  {
+   "group": "allergen",
+   "profile": {
+    "city": "Bengaluru",
+    "diet": "nonveg",
+    "allergens": [
+     "egg"
+    ]
+   },
+   "search": {},
+   "catalog": 500,
+   "open": 450,
+   "expected": 401,
+   "rest": 401,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 401
+  },
+  {
+   "group": "allergen",
+   "profile": {
+    "city": "Bengaluru",
+    "diet": "nonveg",
+    "allergens": [
+     "soy"
+    ]
+   },
+   "search": {},
+   "catalog": 500,
+   "open": 450,
+   "expected": 375,
+   "rest": 375,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 375
+  },
+  {
+   "group": "price",
+   "profile": {
+    "city": "Bengaluru",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "query": "biryani",
+    "max_price": 300
+   },
+   "catalog": 0,
+   "open": 0,
+   "expected": 0,
+   "rest": 25,
+   "missing": [],
+   "extra": [
+    "D0751",
+    "D0752",
+    "D0753",
+    "D0754",
+    "D0755"
+   ],
+   "wrong": [
+    "mcp differs"
+   ],
+   "mcp": 25
+  },
+  {
+   "group": "spice",
+   "profile": {
+    "city": "Bengaluru",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "max_spice": 1
+   },
+   "catalog": 500,
+   "open": 450,
+   "expected": 200,
+   "rest": 200,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 200
+  },
+  {
+   "group": "exact dish name",
+   "profile": {
+    "city": "Mumbai",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "query": "Chicken Kathi Roll"
+   },
+   "catalog": 8,
+   "open": 8,
+   "expected": 8,
+   "rest": 8,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 8
+  },
+  {
+   "group": "exact dish name",
+   "profile": {
+    "city": "Mumbai",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "query": "Egg Fried Rice"
+   },
+   "catalog": 5,
+   "open": 5,
+   "expected": 5,
+   "rest": 5,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 5
+  },
+  {
+   "group": "exact dish name",
+   "profile": {
+    "city": "Mumbai",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "query": "Kadai Paneer"
+   },
+   "catalog": 0,
+   "open": 0,
+   "expected": 0,
+   "rest": 0,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 0
+  },
+  {
+   "group": "exact dish name",
+   "profile": {
+    "city": "Mumbai",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "query": "Paneer Biryani"
+   },
+   "catalog": 18,
+   "open": 18,
+   "expected": 18,
+   "rest": 18,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 18
+  },
+  {
+   "group": "exact dish name",
+   "profile": {
+    "city": "Mumbai",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "query": "Rasmalai"
+   },
+   "catalog": 0,
+   "open": 0,
+   "expected": 0,
+   "rest": 0,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 0
+  },
+  {
+   "group": "exact dish name",
+   "profile": {
+    "city": "Mumbai",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "query": "Veg Manchurian"
+   },
+   "catalog": 4,
+   "open": 4,
+   "expected": 4,
+   "rest": 4,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 4
+  },
+  {
+   "group": "one word of a name",
+   "profile": {
+    "city": "Mumbai",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "query": "brownie"
+   },
+   "catalog": 0,
+   "open": 0,
+   "expected": 0,
+   "rest": 0,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 0
+  },
+  {
+   "group": "one word of a name",
+   "profile": {
+    "city": "Mumbai",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "query": "chole"
+   },
+   "catalog": 0,
+   "open": 0,
+   "expected": 0,
+   "rest": 0,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 0
+  },
+  {
+   "group": "one word of a name",
+   "profile": {
+    "city": "Mumbai",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "query": "egg"
+   },
+   "catalog": 25,
+   "open": 25,
+   "expected": 25,
+   "rest": 25,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 25
+  },
+  {
+   "group": "one word of a name",
+   "profile": {
+    "city": "Mumbai",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "query": "hyderabadi"
+   },
+   "catalog": 23,
+   "open": 23,
+   "expected": 23,
+   "rest": 23,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 23
+  },
+  {
+   "group": "one word of a name",
+   "profile": {
+    "city": "Mumbai",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "query": "kung"
+   },
+   "catalog": 4,
+   "open": 4,
+   "expected": 4,
+   "rest": 4,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 4
+  },
+  {
+   "group": "one word of a name",
+   "profile": {
+    "city": "Mumbai",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "query": "mysore"
+   },
+   "catalog": 16,
+   "open": 12,
+   "expected": 12,
+   "rest": 12,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 12
+  },
+  {
+   "group": "one word of a name",
+   "profile": {
+    "city": "Mumbai",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "query": "prawn"
+   },
+   "catalog": 25,
+   "open": 18,
+   "expected": 18,
+   "rest": 18,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 18
+  },
+  {
+   "group": "one word of a name",
+   "profile": {
+    "city": "Mumbai",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "query": "salad"
+   },
+   "catalog": 49,
+   "open": 49,
+   "expected": 49,
+   "rest": 49,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 49
+  },
+  {
+   "group": "one word of a name",
+   "profile": {
+    "city": "Mumbai",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "query": "veg"
+   },
+   "catalog": 50,
+   "open": 45,
+   "expected": 45,
+   "rest": 45,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 45
+  },
+  {
+   "group": "other spelling",
+   "profile": {
+    "city": "Mumbai",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "query": "briyani"
+   },
+   "catalog": 100,
+   "open": 100,
+   "expected": 100,
+   "rest": 0,
+   "missing": [
+    "D0476",
+    "D0477",
+    "D0478",
+    "D0479",
+    "D0480"
+   ],
+   "extra": [],
+   "wrong": [
+    "mcp differs"
+   ],
+   "mcp": 0
+  },
+  {
+   "group": "other spelling",
+   "profile": {
+    "city": "Mumbai",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "query": "non veg biryani"
+   },
+   "catalog": 43,
+   "open": 43,
+   "expected": 43,
+   "rest": 0,
+   "missing": [
+    "D0476",
+    "D0478",
+    "D0479",
+    "D0484",
+    "D0485"
+   ],
+   "extra": [],
+   "wrong": [
+    "mcp differs"
+   ],
+   "mcp": 0
+  },
+  {
+   "group": "cuisine filter",
+   "profile": {
+    "city": "Mumbai",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "cuisine": "Healthy"
+   },
+   "catalog": 125,
+   "open": 125,
+   "expected": 125,
+   "rest": 125,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 125
+  },
+  {
+   "group": "cuisine filter",
+   "profile": {
+    "city": "Mumbai",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "cuisine": "Street Food"
+   },
+   "catalog": 50,
+   "open": 50,
+   "expected": 50,
+   "rest": 50,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 50
+  },
+  {
+   "group": "restaurant name",
+   "profile": {
+    "city": "Mumbai",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "query": "Dosa Point 38"
+   },
+   "catalog": 25,
+   "open": 25,
+   "expected": 25,
+   "rest": 25,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 25
+  },
+  {
+   "group": "restaurant name",
+   "profile": {
+    "city": "Mumbai",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "query": "Tadka Co 86"
+   },
+   "catalog": 25,
+   "open": 25,
+   "expected": 25,
+   "rest": 25,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 25
+  },
+  {
+   "group": "diet",
+   "profile": {
+    "city": "Mumbai",
+    "diet": "veg",
+    "allergens": []
+   },
+   "search": {
+    "query": "dosa"
+   },
+   "catalog": 32,
+   "open": 24,
+   "expected": 24,
+   "rest": 97,
+   "missing": [],
+   "extra": [
+    "D0027",
+    "D0029",
+    "D0030",
+    "D0031",
+    "D0033"
+   ],
+   "wrong": [
+    "mcp differs"
+   ],
+   "mcp": 97
+  },
+  {
+   "group": "diet in the search",
+   "profile": {
+    "city": "Mumbai",
+    "diet": "jain",
+    "allergens": []
+   },
+   "search": {
+    "query": "biryani"
+   },
+   "catalog": 100,
+   "open": 100,
+   "expected": 0,
+   "rest": 0,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 0
+  },
+  {
+   "group": "diet",
+   "profile": {
+    "city": "Mumbai",
+    "diet": "eggetarian",
+    "allergens": []
+   },
+   "search": {
+    "query": "biryani"
+   },
+   "catalog": 100,
+   "open": 100,
+   "expected": 57,
+   "rest": 57,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 57
+  },
+  {
+   "group": "diet",
+   "profile": {
+    "city": "Mumbai",
+    "diet": "eggetarian",
+    "allergens": []
+   },
+   "search": {},
+   "catalog": 500,
+   "open": 450,
+   "expected": 301,
+   "rest": 301,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 301
+  },
+  {
+   "group": "diet in the search",
+   "profile": {
+    "city": "Mumbai",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "query": "paneer"
+   },
+   "catalog": 47,
+   "open": 47,
+   "expected": 47,
+   "rest": 47,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 47
+  },
+  {
+   "group": "allergen",
+   "profile": {
+    "city": "Mumbai",
+    "diet": "nonveg",
+    "allergens": [
+     "peanut"
+    ]
+   },
+   "search": {},
+   "catalog": 500,
+   "open": 450,
+   "expected": 411,
+   "rest": 411,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 411
+  },
+  {
+   "group": "price",
+   "profile": {
+    "city": "Mumbai",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "max_price": 150
+   },
+   "catalog": 500,
+   "open": 450,
+   "expected": 25,
+   "rest": 25,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 25
+  },
+  {
+   "group": "price",
+   "profile": {
+    "city": "Mumbai",
+    "diet": "veg",
+    "allergens": []
+   },
+   "search": {
+    "min_price": 500
+   },
+   "catalog": 500,
+   "open": 450,
+   "expected": 9,
+   "rest": 9,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 9
+  },
+  {
+   "group": "exact dish name",
+   "profile": {
+    "city": "Delhi",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "query": "Aloo Paratha"
+   },
+   "catalog": 14,
+   "open": 14,
+   "expected": 14,
+   "rest": 14,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 14
+  },
+  {
+   "group": "exact dish name",
+   "profile": {
+    "city": "Delhi",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "query": "Crab Masala"
+   },
+   "catalog": 14,
+   "open": 14,
+   "expected": 14,
+   "rest": 14,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 14
+  },
+  {
+   "group": "exact dish name",
+   "profile": {
+    "city": "Delhi",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "query": "Gulab Jamun"
+   },
+   "catalog": 23,
+   "open": 17,
+   "expected": 17,
+   "rest": 17,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 17
+  },
+  {
+   "group": "exact dish name",
+   "profile": {
+    "city": "Delhi",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "query": "Medu Vada"
+   },
+   "catalog": 0,
+   "open": 0,
+   "expected": 0,
+   "rest": 0,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 0
+  },
+  {
+   "group": "exact dish name",
+   "profile": {
+    "city": "Delhi",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "query": "Pav Bhaji"
+   },
+   "catalog": 21,
+   "open": 17,
+   "expected": 17,
+   "rest": 17,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 17
+  },
+  {
+   "group": "exact dish name",
+   "profile": {
+    "city": "Delhi",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "query": "Sprouts Chaat"
+   },
+   "catalog": 5,
+   "open": 5,
+   "expected": 5,
+   "rest": 5,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 5
+  },
+  {
+   "group": "one word of a name",
+   "profile": {
+    "city": "Delhi",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "query": "bhature"
+   },
+   "catalog": 11,
+   "open": 11,
+   "expected": 11,
+   "rest": 11,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 11
+  },
+  {
+   "group": "one word of a name",
+   "profile": {
+    "city": "Delhi",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "query": "chicken"
+   },
+   "catalog": 53,
+   "open": 49,
+   "expected": 49,
+   "rest": 49,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 49
+  },
+  {
+   "group": "one word of a name",
+   "profile": {
+    "city": "Delhi",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "query": "dabeli"
+   },
+   "catalog": 21,
+   "open": 17,
+   "expected": 17,
+   "rest": 17,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 17
+  },
+  {
+   "group": "one word of a name",
+   "profile": {
+    "city": "Delhi",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "query": "fry"
+   },
+   "catalog": 13,
+   "open": 13,
+   "expected": 13,
+   "rest": 13,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 13
+  },
+  {
+   "group": "one word of a name",
+   "profile": {
+    "city": "Delhi",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "query": "josh"
+   },
+   "catalog": 13,
+   "open": 13,
+   "expected": 13,
+   "rest": 13,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 13
+  },
+  {
+   "group": "one word of a name",
+   "profile": {
+    "city": "Delhi",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "query": "masala"
+   },
+   "catalog": 25,
+   "open": 25,
+   "expected": 25,
+   "rest": 25,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 25
+  },
+  {
+   "group": "one word of a name",
+   "profile": {
+    "city": "Delhi",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "query": "pao"
+   },
+   "catalog": 16,
+   "open": 16,
+   "expected": 16,
+   "rest": 16,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 16
+  },
+  {
+   "group": "one word of a name",
+   "profile": {
+    "city": "Delhi",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "query": "rava"
+   },
+   "catalog": 0,
+   "open": 0,
+   "expected": 0,
+   "rest": 0,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 0
+  },
+  {
+   "group": "one word of a name",
+   "profile": {
+    "city": "Delhi",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "query": "thali"
+   },
+   "catalog": 11,
+   "open": 11,
+   "expected": 11,
+   "rest": 11,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 11
+  },
+  {
+   "group": "start of a word",
+   "profile": {
+    "city": "Delhi",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "query": "dos"
+   },
+   "catalog": 0,
+   "open": 0,
+   "expected": 0,
+   "rest": 75,
+   "missing": [],
+   "extra": [
+    "D0501",
+    "D0502",
+    "D0503",
+    "D0504",
+    "D0505"
+   ],
+   "wrong": [
+    "mcp differs"
+   ],
+   "mcp": 75
+  },
+  {
+   "group": "other spelling",
+   "profile": {
+    "city": "Delhi",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "query": "medu wada"
+   },
+   "catalog": 0,
+   "open": 0,
+   "expected": 0,
+   "rest": 0,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 0
+  },
+  {
+   "group": "cuisine filter",
+   "profile": {
+    "city": "Delhi",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "cuisine": "Chinese"
+   },
+   "catalog": 100,
+   "open": 100,
+   "expected": 100,
+   "rest": 100,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 100
+  },
+  {
+   "group": "cuisine filter",
+   "profile": {
+    "city": "Delhi",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "cuisine": "Seafood"
+   },
+   "catalog": 50,
+   "open": 50,
+   "expected": 50,
+   "rest": 50,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 50
+  },
+  {
+   "group": "restaurant name",
+   "profile": {
+    "city": "Delhi",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "query": "Spice Kitchen 15"
+   },
+   "catalog": 25,
+   "open": 25,
+   "expected": 25,
+   "rest": 25,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 25
+  },
+  {
+   "group": "restaurant name",
+   "profile": {
+    "city": "Delhi",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "query": "Tiffin Darbar 63"
+   },
+   "catalog": 25,
+   "open": 25,
+   "expected": 25,
+   "rest": 25,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 25
+  },
+  {
+   "group": "restaurant name",
+   "profile": {
+    "city": "Delhi",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "query": "Sweet Co 111"
+   },
+   "catalog": 25,
+   "open": 25,
+   "expected": 25,
+   "rest": 25,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 25
+  },
+  {
+   "group": "diet",
+   "profile": {
+    "city": "Delhi",
+    "diet": "veg",
+    "allergens": []
+   },
+   "search": {
+    "query": "paneer"
+   },
+   "catalog": 43,
+   "open": 43,
+   "expected": 43,
+   "rest": 43,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 43
+  },
+  {
+   "group": "diet in the search",
+   "profile": {
+    "city": "Delhi",
+    "diet": "jain",
+    "allergens": []
+   },
+   "search": {
+    "query": "rice"
+   },
+   "catalog": 44,
+   "open": 44,
+   "expected": 12,
+   "rest": 12,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 12
+  },
+  {
+   "group": "diet",
+   "profile": {
+    "city": "Delhi",
+    "diet": "eggetarian",
+    "allergens": []
+   },
+   "search": {
+    "query": "rice"
+   },
+   "catalog": 44,
+   "open": 44,
+   "expected": 44,
+   "rest": 44,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 44
+  },
+  {
+   "group": "diet in the search",
+   "profile": {
+    "city": "Delhi",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "query": "dosa"
+   },
+   "catalog": 0,
+   "open": 0,
+   "expected": 0,
+   "rest": 75,
+   "missing": [],
+   "extra": [
+    "D0501",
+    "D0502",
+    "D0503",
+    "D0504",
+    "D0505"
+   ],
+   "wrong": [
+    "mcp differs"
+   ],
+   "mcp": 75
+  },
+  {
+   "group": "allergen",
+   "profile": {
+    "city": "Delhi",
+    "diet": "nonveg",
+    "allergens": [
+     "egg"
+    ]
+   },
+   "search": {},
+   "catalog": 500,
+   "open": 450,
+   "expected": 404,
+   "rest": 404,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 404
+  },
+  {
+   "group": "allergen",
+   "profile": {
+    "city": "Delhi",
+    "diet": "nonveg",
+    "allergens": [
+     "soy"
+    ]
+   },
+   "search": {},
+   "catalog": 500,
+   "open": 450,
+   "expected": 350,
+   "rest": 350,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 350
+  },
+  {
+   "group": "price",
+   "profile": {
+    "city": "Delhi",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "query": "biryani",
+    "max_price": 300
+   },
+   "catalog": 0,
+   "open": 0,
+   "expected": 0,
+   "rest": 25,
+   "missing": [],
+   "extra": [
+    "D2301",
+    "D2302",
+    "D2303",
+    "D2304",
+    "D2305"
+   ],
+   "wrong": [
+    "mcp differs"
+   ],
+   "mcp": 25
+  },
+  {
+   "group": "spice",
+   "profile": {
+    "city": "Delhi",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "max_spice": 1
+   },
+   "catalog": 500,
+   "open": 450,
+   "expected": 147,
+   "rest": 147,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 147
+  },
+  {
+   "group": "exact dish name",
+   "profile": {
+    "city": "Hyderabad",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "query": "Chicken Kathi Roll"
+   },
+   "catalog": 0,
+   "open": 0,
+   "expected": 0,
+   "rest": 0,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 0
+  },
+  {
+   "group": "exact dish name",
+   "profile": {
+    "city": "Hyderabad",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "query": "Egg Fried Rice"
+   },
+   "catalog": 0,
+   "open": 0,
+   "expected": 0,
+   "rest": 0,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 0
+  },
+  {
+   "group": "exact dish name",
+   "profile": {
+    "city": "Hyderabad",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "query": "Kadai Paneer"
+   },
+   "catalog": 0,
+   "open": 0,
+   "expected": 0,
+   "rest": 0,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 0
+  },
+  {
+   "group": "exact dish name",
+   "profile": {
+    "city": "Hyderabad",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "query": "Paneer Biryani"
+   },
+   "catalog": 25,
+   "open": 19,
+   "expected": 19,
+   "rest": 19,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 19
+  },
+  {
+   "group": "exact dish name",
+   "profile": {
+    "city": "Hyderabad",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "query": "Rasmalai"
+   },
+   "catalog": 0,
+   "open": 0,
+   "expected": 0,
+   "rest": 0,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 0
+  },
+  {
+   "group": "exact dish name",
+   "profile": {
+    "city": "Hyderabad",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "query": "Veg Manchurian"
+   },
+   "catalog": 0,
+   "open": 0,
+   "expected": 0,
+   "rest": 0,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 0
+  },
+  {
+   "group": "one word of a name",
+   "profile": {
+    "city": "Hyderabad",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "query": "brownie"
+   },
+   "catalog": 0,
+   "open": 0,
+   "expected": 0,
+   "rest": 0,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 0
+  },
+  {
+   "group": "one word of a name",
+   "profile": {
+    "city": "Hyderabad",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "query": "chole"
+   },
+   "catalog": 0,
+   "open": 0,
+   "expected": 0,
+   "rest": 0,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 0
+  },
+  {
+   "group": "one word of a name",
+   "profile": {
+    "city": "Hyderabad",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "query": "egg"
+   },
+   "catalog": 24,
+   "open": 20,
+   "expected": 20,
+   "rest": 20,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 20
+  },
+  {
+   "group": "one word of a name",
+   "profile": {
+    "city": "Hyderabad",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "query": "hyderabadi"
+   },
+   "catalog": 24,
+   "open": 20,
+   "expected": 20,
+   "rest": 20,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 20
+  },
+  {
+   "group": "one word of a name",
+   "profile": {
+    "city": "Hyderabad",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "query": "kung"
+   },
+   "catalog": 0,
+   "open": 0,
+   "expected": 0,
+   "rest": 0,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 0
+  },
+  {
+   "group": "one word of a name",
+   "profile": {
+    "city": "Hyderabad",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "query": "mysore"
+   },
+   "catalog": 18,
+   "open": 18,
+   "expected": 18,
+   "rest": 18,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 18
+  },
+  {
+   "group": "one word of a name",
+   "profile": {
+    "city": "Hyderabad",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "query": "prawn"
+   },
+   "catalog": 32,
+   "open": 32,
+   "expected": 32,
+   "rest": 32,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 32
+  },
+  {
+   "group": "one word of a name",
+   "profile": {
+    "city": "Hyderabad",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "query": "salad"
+   },
+   "catalog": 49,
+   "open": 49,
+   "expected": 49,
+   "rest": 49,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 49
+  },
+  {
+   "group": "one word of a name",
+   "profile": {
+    "city": "Hyderabad",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "query": "veg"
+   },
+   "catalog": 58,
+   "open": 54,
+   "expected": 54,
+   "rest": 54,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 54
+  },
+  {
+   "group": "other spelling",
+   "profile": {
+    "city": "Hyderabad",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "query": "briyani"
+   },
+   "catalog": 125,
+   "open": 100,
+   "expected": 100,
+   "rest": 0,
+   "missing": [
+    "D0076",
+    "D0077",
+    "D0078",
+    "D0079",
+    "D0080"
+   ],
+   "extra": [],
+   "wrong": [
+    "mcp differs"
+   ],
+   "mcp": 0
+  },
+  {
+   "group": "other spelling",
+   "profile": {
+    "city": "Hyderabad",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "query": "non veg biryani"
+   },
+   "catalog": 51,
+   "open": 40,
+   "expected": 40,
+   "rest": 0,
+   "missing": [
+    "D0082",
+    "D0083",
+    "D0086",
+    "D0089",
+    "D0090"
+   ],
+   "extra": [],
+   "wrong": [
+    "mcp differs"
+   ],
+   "mcp": 0
+  },
+  {
+   "group": "cuisine filter",
+   "profile": {
+    "city": "Hyderabad",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "cuisine": "Healthy"
+   },
+   "catalog": 125,
+   "open": 125,
+   "expected": 125,
+   "rest": 125,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 125
+  },
+  {
+   "group": "cuisine filter",
+   "profile": {
+    "city": "Hyderabad",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "cuisine": "Street Food"
+   },
+   "catalog": 0,
+   "open": 0,
+   "expected": 0,
+   "rest": 0,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 0
+  },
+  {
+   "group": "restaurant name",
+   "profile": {
+    "city": "Hyderabad",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "query": "Sweet Express 40"
+   },
+   "catalog": 25,
+   "open": 25,
+   "expected": 25,
+   "rest": 25,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 25
+  },
+  {
+   "group": "restaurant name",
+   "profile": {
+    "city": "Hyderabad",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "query": "Masala Express 88"
+   },
+   "catalog": 25,
+   "open": 25,
+   "expected": 25,
+   "rest": 25,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 25
+  },
+  {
+   "group": "diet",
+   "profile": {
+    "city": "Hyderabad",
+    "diet": "veg",
+    "allergens": []
+   },
+   "search": {
+    "query": "dosa"
+   },
+   "catalog": 35,
+   "open": 35,
+   "expected": 35,
+   "rest": 50,
+   "missing": [],
+   "extra": [
+    "D1426",
+    "D1429",
+    "D1430",
+    "D1431",
+    "D1432"
+   ],
+   "wrong": [
+    "mcp differs"
+   ],
+   "mcp": 50
+  },
+  {
+   "group": "diet in the search",
+   "profile": {
+    "city": "Hyderabad",
+    "diet": "jain",
+    "allergens": []
+   },
+   "search": {
+    "query": "biryani"
+   },
+   "catalog": 125,
+   "open": 100,
+   "expected": 0,
+   "rest": 28,
+   "missing": [],
+   "extra": [
+    "D1730",
+    "D1731",
+    "D1733",
+    "D1734",
+    "D1735"
+   ],
+   "wrong": [
+    "mcp differs"
+   ],
+   "mcp": 28
+  },
+  {
+   "group": "diet",
+   "profile": {
+    "city": "Hyderabad",
+    "diet": "eggetarian",
+    "allergens": []
+   },
+   "search": {
+    "query": "biryani"
+   },
+   "catalog": 125,
+   "open": 100,
+   "expected": 60,
+   "rest": 99,
+   "missing": [],
+   "extra": [
+    "D1726",
+    "D1730",
+    "D1731",
+    "D1732",
+    "D1733"
+   ],
+   "wrong": [
+    "mcp differs"
+   ],
+   "mcp": 99
+  },
+  {
+   "group": "diet",
+   "profile": {
+    "city": "Hyderabad",
+    "diet": "eggetarian",
+    "allergens": []
+   },
+   "search": {},
+   "catalog": 500,
+   "open": 475,
+   "expected": 298,
+   "rest": 298,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 298
+  },
+  {
+   "group": "diet in the search",
+   "profile": {
+    "city": "Hyderabad",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "query": "paneer"
+   },
+   "catalog": 49,
+   "open": 43,
+   "expected": 43,
+   "rest": 43,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 43
+  },
+  {
+   "group": "allergen",
+   "profile": {
+    "city": "Hyderabad",
+    "diet": "nonveg",
+    "allergens": [
+     "peanut"
+    ]
+   },
+   "search": {},
+   "catalog": 500,
+   "open": 475,
+   "expected": 458,
+   "rest": 458,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 458
+  },
+  {
+   "group": "price",
+   "profile": {
+    "city": "Hyderabad",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "max_price": 150
+   },
+   "catalog": 500,
+   "open": 475,
+   "expected": 0,
+   "rest": 0,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 0
+  },
+  {
+   "group": "price",
+   "profile": {
+    "city": "Hyderabad",
+    "diet": "veg",
+    "allergens": []
+   },
+   "search": {
+    "min_price": 500
+   },
+   "catalog": 500,
+   "open": 475,
+   "expected": 8,
+   "rest": 8,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 8
+  },
+  {
+   "group": "exact dish name",
+   "profile": {
+    "city": "Chennai",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "query": "Aloo Paratha"
+   },
+   "catalog": 3,
+   "open": 0,
+   "expected": 0,
+   "rest": 0,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 0
+  },
+  {
+   "group": "exact dish name",
+   "profile": {
+    "city": "Chennai",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "query": "Crab Masala"
+   },
+   "catalog": 28,
+   "open": 28,
+   "expected": 28,
+   "rest": 28,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 28
+  },
+  {
+   "group": "exact dish name",
+   "profile": {
+    "city": "Chennai",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "query": "Gulab Jamun"
+   },
+   "catalog": 0,
+   "open": 0,
+   "expected": 0,
+   "rest": 0,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 0
+  },
+  {
+   "group": "exact dish name",
+   "profile": {
+    "city": "Chennai",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "query": "Medu Vada"
+   },
+   "catalog": 17,
+   "open": 17,
+   "expected": 17,
+   "rest": 17,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 17
+  },
+  {
+   "group": "exact dish name",
+   "profile": {
+    "city": "Chennai",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "query": "Pav Bhaji"
+   },
+   "catalog": 0,
+   "open": 0,
+   "expected": 0,
+   "rest": 0,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 0
+  },
+  {
+   "group": "exact dish name",
+   "profile": {
+    "city": "Chennai",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "query": "Sprouts Chaat"
+   },
+   "catalog": 21,
+   "open": 21,
+   "expected": 21,
+   "rest": 21,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 21
+  },
+  {
+   "group": "one word of a name",
+   "profile": {
+    "city": "Chennai",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "query": "bhature"
+   },
+   "catalog": 2,
+   "open": 0,
+   "expected": 0,
+   "rest": 0,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 0
+  },
+  {
+   "group": "one word of a name",
+   "profile": {
+    "city": "Chennai",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "query": "chicken"
+   },
+   "catalog": 69,
+   "open": 67,
+   "expected": 67,
+   "rest": 67,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 67
+  },
+  {
+   "group": "one word of a name",
+   "profile": {
+    "city": "Chennai",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "query": "dabeli"
+   },
+   "catalog": 0,
+   "open": 0,
+   "expected": 0,
+   "rest": 0,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 0
+  },
+  {
+   "group": "one word of a name",
+   "profile": {
+    "city": "Chennai",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "query": "fry"
+   },
+   "catalog": 25,
+   "open": 25,
+   "expected": 25,
+   "rest": 25,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 25
+  },
+  {
+   "group": "one word of a name",
+   "profile": {
+    "city": "Chennai",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "query": "josh"
+   },
+   "catalog": 4,
+   "open": 0,
+   "expected": 0,
+   "rest": 0,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 0
+  },
+  {
+   "group": "one word of a name",
+   "profile": {
+    "city": "Chennai",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "query": "masala"
+   },
+   "catalog": 69,
+   "open": 65,
+   "expected": 65,
+   "rest": 108,
+   "missing": [],
+   "extra": [
+    "D0426",
+    "D0427",
+    "D0428",
+    "D0429",
+    "D0430"
+   ],
+   "wrong": [
+    "mcp differs"
+   ],
+   "mcp": 108
+  },
+  {
+   "group": "one word of a name",
+   "profile": {
+    "city": "Chennai",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "query": "pao"
+   },
+   "catalog": 4,
+   "open": 4,
+   "expected": 4,
+   "rest": 4,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 4
+  },
+  {
+   "group": "one word of a name",
+   "profile": {
+    "city": "Chennai",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "query": "rava"
+   },
+   "catalog": 19,
+   "open": 19,
+   "expected": 19,
+   "rest": 19,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 19
+  },
+  {
+   "group": "one word of a name",
+   "profile": {
+    "city": "Chennai",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "query": "thali"
+   },
+   "catalog": 24,
+   "open": 24,
+   "expected": 24,
+   "rest": 24,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 24
+  },
+  {
+   "group": "start of a word",
+   "profile": {
+    "city": "Chennai",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "query": "dos"
+   },
+   "catalog": 37,
+   "open": 37,
+   "expected": 37,
+   "rest": 37,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 37
+  },
+  {
+   "group": "other spelling",
+   "profile": {
+    "city": "Chennai",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "query": "medu wada"
+   },
+   "catalog": 17,
+   "open": 17,
+   "expected": 17,
+   "rest": 0,
+   "missing": [
+    "D0434",
+    "D0439",
+    "D0444",
+    "D0449",
+    "D1028"
+   ],
+   "extra": [],
+   "wrong": [
+    "mcp differs"
+   ],
+   "mcp": 0
+  },
+  {
+   "group": "cuisine filter",
+   "profile": {
+    "city": "Chennai",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "cuisine": "Chinese"
+   },
+   "catalog": 25,
+   "open": 25,
+   "expected": 25,
+   "rest": 25,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 25
+  },
+  {
+   "group": "cuisine filter",
+   "profile": {
+    "city": "Chennai",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "cuisine": "Seafood"
+   },
+   "catalog": 100,
+   "open": 100,
+   "expected": 100,
+   "rest": 100,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 100
+  },
+  {
+   "group": "restaurant name",
+   "profile": {
+    "city": "Chennai",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "query": "Masala Junction 18"
+   },
+   "catalog": 25,
+   "open": 25,
+   "expected": 25,
+   "rest": 25,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 25
+  },
+  {
+   "group": "restaurant name",
+   "profile": {
+    "city": "Chennai",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "query": "Dragon Hub 66"
+   },
+   "catalog": 25,
+   "open": 25,
+   "expected": 25,
+   "rest": 25,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 25
+  },
+  {
+   "group": "restaurant name",
+   "profile": {
+    "city": "Chennai",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "query": "Coastal Point 114"
+   },
+   "catalog": 25,
+   "open": 25,
+   "expected": 25,
+   "rest": 25,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 25
+  },
+  {
+   "group": "diet",
+   "profile": {
+    "city": "Chennai",
+    "diet": "veg",
+    "allergens": []
+   },
+   "search": {
+    "query": "paneer"
+   },
+   "catalog": 58,
+   "open": 51,
+   "expected": 51,
+   "rest": 51,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 51
+  },
+  {
+   "group": "diet in the search",
+   "profile": {
+    "city": "Chennai",
+    "diet": "jain",
+    "allergens": []
+   },
+   "search": {
+    "query": "rice"
+   },
+   "catalog": 30,
+   "open": 26,
+   "expected": 18,
+   "rest": 18,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 18
+  },
+  {
+   "group": "diet",
+   "profile": {
+    "city": "Chennai",
+    "diet": "eggetarian",
+    "allergens": []
+   },
+   "search": {
+    "query": "rice"
+   },
+   "catalog": 30,
+   "open": 26,
+   "expected": 26,
+   "rest": 26,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 26
+  },
+  {
+   "group": "diet in the search",
+   "profile": {
+    "city": "Chennai",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "query": "dosa"
+   },
+   "catalog": 37,
+   "open": 37,
+   "expected": 37,
+   "rest": 37,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 37
+  },
+  {
+   "group": "allergen",
+   "profile": {
+    "city": "Chennai",
+    "diet": "nonveg",
+    "allergens": [
+     "egg"
+    ]
+   },
+   "search": {},
+   "catalog": 500,
+   "open": 475,
+   "expected": 446,
+   "rest": 446,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 446
+  },
+  {
+   "group": "allergen",
+   "profile": {
+    "city": "Chennai",
+    "diet": "nonveg",
+    "allergens": [
+     "soy"
+    ]
+   },
+   "search": {},
+   "catalog": 500,
+   "open": 475,
+   "expected": 450,
+   "rest": 450,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 450
+  },
+  {
+   "group": "price",
+   "profile": {
+    "city": "Chennai",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "query": "biryani",
+    "max_price": 300
+   },
+   "catalog": 125,
+   "open": 125,
+   "expected": 95,
+   "rest": 120,
+   "missing": [],
+   "extra": [
+    "D1026",
+    "D1027",
+    "D1028",
+    "D1029",
+    "D1030"
+   ],
+   "wrong": [
+    "mcp differs"
+   ],
+   "mcp": 120
+  },
+  {
+   "group": "spice",
+   "profile": {
+    "city": "Chennai",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "max_spice": 1
+   },
+   "catalog": 500,
+   "open": 475,
+   "expected": 128,
+   "rest": 128,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 128
+  },
+  {
+   "group": "exact dish name",
+   "profile": {
+    "city": "Pune",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "query": "Chicken Kathi Roll"
+   },
+   "catalog": 17,
+   "open": 17,
+   "expected": 17,
+   "rest": 17,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 17
+  },
+  {
+   "group": "exact dish name",
+   "profile": {
+    "city": "Pune",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "query": "Egg Fried Rice"
+   },
+   "catalog": 20,
+   "open": 20,
+   "expected": 20,
+   "rest": 20,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 20
+  },
+  {
+   "group": "exact dish name",
+   "profile": {
+    "city": "Pune",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "query": "Kadai Paneer"
+   },
+   "catalog": 17,
+   "open": 14,
+   "expected": 14,
+   "rest": 14,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 14
+  },
+  {
+   "group": "exact dish name",
+   "profile": {
+    "city": "Pune",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "query": "Paneer Biryani"
+   },
+   "catalog": 0,
+   "open": 0,
+   "expected": 0,
+   "rest": 0,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 0
+  },
+  {
+   "group": "exact dish name",
+   "profile": {
+    "city": "Pune",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "query": "Rasmalai"
+   },
+   "catalog": 22,
+   "open": 22,
+   "expected": 22,
+   "rest": 22,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 22
+  },
+  {
+   "group": "exact dish name",
+   "profile": {
+    "city": "Pune",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "query": "Veg Manchurian"
+   },
+   "catalog": 21,
+   "open": 21,
+   "expected": 21,
+   "rest": 21,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 21
+  },
+  {
+   "group": "one word of a name",
+   "profile": {
+    "city": "Pune",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "query": "brownie"
+   },
+   "catalog": 20,
+   "open": 20,
+   "expected": 20,
+   "rest": 20,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 20
+  },
+  {
+   "group": "one word of a name",
+   "profile": {
+    "city": "Pune",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "query": "chole"
+   },
+   "catalog": 15,
+   "open": 11,
+   "expected": 11,
+   "rest": 11,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 11
+  },
+  {
+   "group": "one word of a name",
+   "profile": {
+    "city": "Pune",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "query": "egg"
+   },
+   "catalog": 20,
+   "open": 20,
+   "expected": 20,
+   "rest": 20,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 20
+  },
+  {
+   "group": "one word of a name",
+   "profile": {
+    "city": "Pune",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "query": "hyderabadi"
+   },
+   "catalog": 0,
+   "open": 0,
+   "expected": 0,
+   "rest": 0,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 0
+  },
+  {
+   "group": "one word of a name",
+   "profile": {
+    "city": "Pune",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "query": "kung"
+   },
+   "catalog": 20,
+   "open": 20,
+   "expected": 20,
+   "rest": 20,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 20
+  },
+  {
+   "group": "one word of a name",
+   "profile": {
+    "city": "Pune",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "query": "mysore"
+   },
+   "catalog": 6,
+   "open": 6,
+   "expected": 6,
+   "rest": 6,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 6
+  },
+  {
+   "group": "one word of a name",
+   "profile": {
+    "city": "Pune",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "query": "prawn"
+   },
+   "catalog": 0,
+   "open": 0,
+   "expected": 0,
+   "rest": 0,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 0
+  },
+  {
+   "group": "one word of a name",
+   "profile": {
+    "city": "Pune",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "query": "salad"
+   },
+   "catalog": 0,
+   "open": 0,
+   "expected": 0,
+   "rest": 0,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 0
+  },
+  {
+   "group": "one word of a name",
+   "profile": {
+    "city": "Pune",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "query": "veg"
+   },
+   "catalog": 42,
+   "open": 42,
+   "expected": 42,
+   "rest": 42,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 42
+  },
+  {
+   "group": "other spelling",
+   "profile": {
+    "city": "Pune",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "query": "briyani"
+   },
+   "catalog": 0,
+   "open": 0,
+   "expected": 0,
+   "rest": 0,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 0
+  },
+  {
+   "group": "other spelling",
+   "profile": {
+    "city": "Pune",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "query": "non veg biryani"
+   },
+   "catalog": 0,
+   "open": 0,
+   "expected": 0,
+   "rest": 0,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 0
+  },
+  {
+   "group": "cuisine filter",
+   "profile": {
+    "city": "Pune",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "cuisine": "Healthy"
+   },
+   "catalog": 0,
+   "open": 0,
+   "expected": 0,
+   "rest": 0,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 0
+  },
+  {
+   "group": "cuisine filter",
+   "profile": {
+    "city": "Pune",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "cuisine": "Street Food"
+   },
+   "catalog": 100,
+   "open": 100,
+   "expected": 100,
+   "rest": 100,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 100
+  },
+  {
+   "group": "restaurant name",
+   "profile": {
+    "city": "Pune",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "query": "Dosa House 41"
+   },
+   "catalog": 25,
+   "open": 25,
+   "expected": 25,
+   "rest": 25,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 25
+  },
+  {
+   "group": "restaurant name",
+   "profile": {
+    "city": "Pune",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "query": "Spice Express 89"
+   },
+   "catalog": 25,
+   "open": 25,
+   "expected": 25,
+   "rest": 25,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 25
+  },
+  {
+   "group": "diet",
+   "profile": {
+    "city": "Pune",
+    "diet": "veg",
+    "allergens": []
+   },
+   "search": {
+    "query": "dosa"
+   },
+   "catalog": 14,
+   "open": 14,
+   "expected": 14,
+   "rest": 91,
+   "missing": [],
+   "extra": [
+    "D0851",
+    "D0852",
+    "D0853",
+    "D0855",
+    "D0857"
+   ],
+   "wrong": [
+    "mcp differs"
+   ],
+   "mcp": 91
+  },
+  {
+   "group": "diet in the search",
+   "profile": {
+    "city": "Pune",
+    "diet": "jain",
+    "allergens": []
+   },
+   "search": {
+    "query": "biryani"
+   },
+   "catalog": 0,
+   "open": 0,
+   "expected": 0,
+   "rest": 0,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 0
+  },
+  {
+   "group": "diet",
+   "profile": {
+    "city": "Pune",
+    "diet": "eggetarian",
+    "allergens": []
+   },
+   "search": {
+    "query": "biryani"
+   },
+   "catalog": 0,
+   "open": 0,
+   "expected": 0,
+   "rest": 0,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 0
+  },
+  {
+   "group": "diet",
+   "profile": {
+    "city": "Pune",
+    "diet": "eggetarian",
+    "allergens": []
+   },
+   "search": {},
+   "catalog": 500,
+   "open": 475,
+   "expected": 405,
+   "rest": 405,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 405
+  },
+  {
+   "group": "diet in the search",
+   "profile": {
+    "city": "Pune",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "query": "paneer"
+   },
+   "catalog": 54,
+   "open": 48,
+   "expected": 48,
+   "rest": 48,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 48
+  },
+  {
+   "group": "allergen",
+   "profile": {
+    "city": "Pune",
+    "diet": "nonveg",
+    "allergens": [
+     "peanut"
+    ]
+   },
+   "search": {},
+   "catalog": 500,
+   "open": 475,
+   "expected": 380,
+   "rest": 380,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 380
+  },
+  {
+   "group": "price",
+   "profile": {
+    "city": "Pune",
+    "diet": "nonveg",
+    "allergens": []
+   },
+   "search": {
+    "max_price": 150
+   },
+   "catalog": 500,
+   "open": 475,
+   "expected": 121,
+   "rest": 121,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 121
+  },
+  {
+   "group": "price",
+   "profile": {
+    "city": "Pune",
+    "diet": "veg",
+    "allergens": []
+   },
+   "search": {
+    "min_price": 500
+   },
+   "catalog": 500,
+   "open": 475,
+   "expected": 0,
+   "rest": 0,
+   "missing": [],
+   "extra": [],
+   "wrong": [],
+   "mcp": 0
+  }
+ ],
+ "sorting": [],
+ "menu_dishes_read": 0,
+ "menus": []
+}

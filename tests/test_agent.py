@@ -452,7 +452,7 @@ def test_genie_acts_when_told_to_order_but_does_not_insist(diner):
     find = [("search_restaurants", {"query": "masala dosa"})]
     reply = user.say("order a masala dosa", find, "Which one?", FIND, add(), PREVIEW)
     assert reply["awaiting"] == "confirmation"
-    assert user.say("order a dosa", find, "Which one?", "Which one?")["note"] == "Which one?"
+    assert user.say("order a dosa", find, "Which one?", "Which one?")["note"] == 'Which one?\n\nI show 4 of 15 matching dishes. Say "show me more" to see others.'
 
 
 def test_an_allergy_is_never_offered_for_removal(diner):

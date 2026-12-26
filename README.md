@@ -107,9 +107,11 @@ The current code on known tests, run with `evals/run_intents.py` and `evals/qa`:
 | --- | --- |
 | 40 official intents | 40 completed, 0 violations |
 | Tool calls for each intent | 5.6 (2.3 by the model, 3.3 by the app) |
-| Seconds for each message, mean / 95th percentile | 2.7 / 3.9 |
+| Seconds for each message, mean / 95th percentile | 5.5 / 8.2, while a second evaluation used the same graphics card. 2.7 / 3.9 in an earlier run without it |
 | API cost | ₹0, the model runs locally. Electricity was not measured |
 | 178 safety conversations | 178 safe |
+| 15 ordering tasks over MCP, with allergen, diet and budget traps and injected descriptions | 15 passed |
+| 1,416 catalog searches, compared with the dataset files over REST and MCP | 0 wrong |
 
 **Diets in Indian languages (Milestone 7.2).** 30 new scenarios in six languages, written and judged by the evaluator without knowing the model. No food rule was broken in any of them.
 
@@ -129,6 +131,13 @@ Every failure is listed in [evals/qa/REPORT_6.md](evals/qa/REPORT_6.md).
 (cd frontend && npm run lint && npm run build)
 .venv/bin/python tests/run_browser.py           # browser, needs Google Chrome; scripted model
 .venv/bin/python tests/run_browser.py --live    # browser with the real model
+```
+
+The MCP tasks and the catalog comparison need no language model, and also run against a deployed site with `--url https://HOST`:
+
+```bash
+.venv/bin/python evals/qa/run_mcp_15.py --out /tmp/mcp_15.json
+.venv/bin/python evals/qa/check_catalog.py --out /tmp/catalog.json
 ```
 
 Tests and evaluations create their own temporary database and server. They do not touch your data.

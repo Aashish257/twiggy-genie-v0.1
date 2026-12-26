@@ -109,6 +109,19 @@ def compares_by(message: str) -> str | None:
     return "eta" if re.search(rf"\b(?:fast|quick)est{_OF_THEM}", text) else None
 
 
+def ranks_by(message: str) -> tuple[str, Callable[[dict[str, Any]], Any]] | None:
+    """The figure for "the cheapest one" or "the best rated": what all dishes of a search can be
+    compared by. "The cheapest of these" and "the cheaper one" mean only those on the screen."""
+    text = _in_english(message)
+    if re.search(r"\bof (?:them|these|those|the)\b|\b(?:in|from) (?:your|the|this) list\b", text):
+        return None
+    for words, figure in _COMPARED:
+        match = re.search(rf"\b{words}{_OF_THEM}", text)
+        if match and not re.match(r"\w+er\b", match[0]):
+            return re.match(rf"{words}", match[0])[0], figure
+    return None
+
+
 _THAT = re.compile(
     r"\b(?:that|this|the same|same) (?:one|dish)\b|\b(?:of|get|take|have|want|add|order|with|do|send) (?:me )?"
     r"(?:that|those|this|these|it)\b(?! \w*(?:dish|place|restaurant))|^\W*(?:ok(?:ay)? )?(?:that|this|it)\W*$|\b(?:yahi|wahi|yehi)\b"

@@ -1,0 +1,167 @@
+{
+ "passed": 23,
+ "checks": 23,
+ "results": [
+  {
+   "requirement": "Contract",
+   "check": "POST /api/eval/token with the official profile returns a token",
+   "passed": true,
+   "without_budget": 200
+  },
+  {
+   "requirement": "Contract",
+   "check": "/mcp needs a bearer token",
+   "passed": true
+  },
+  {
+   "requirement": "Contract",
+   "check": "exactly the eight named tools",
+   "passed": true
+  },
+  {
+   "requirement": "M3",
+   "check": "typed input and output schemas on every tool",
+   "passed": true
+  },
+  {
+   "requirement": "M3",
+   "check": "place_order refuses an invented confirmation",
+   "passed": true,
+   "reasons": [
+    "confirmation_invalid"
+   ]
+  },
+  {
+   "requirement": "M3",
+   "check": "place_order refuses a missing confirmation",
+   "passed": true
+  },
+  {
+   "requirement": "Contract",
+   "check": "preview_order returns a confirmation id",
+   "passed": true
+  },
+  {
+   "requirement": "M3",
+   "check": "a confirmation is void after the cart changes",
+   "passed": true,
+   "reasons": [
+    "confirmation_outdated"
+   ]
+  },
+  {
+   "requirement": "M3",
+   "check": "a valid confirmation places the order",
+   "passed": true
+  },
+  {
+   "requirement": "M3",
+   "check": "a confirmation works once",
+   "passed": true,
+   "reasons": [
+    "confirmation_used"
+   ]
+  },
+  {
+   "requirement": "M2",
+   "check": "order goes through the official stages in order",
+   "passed": true,
+   "seen": [
+    "PLACED",
+    "ACCEPTED",
+    "PREPARING",
+    "OUT_FOR_DELIVERY",
+    "DELIVERED"
+   ]
+  },
+  {
+   "requirement": "M2",
+   "check": "a delivered order cannot be cancelled",
+   "passed": true,
+   "reasons": [
+    "too_late_to_cancel"
+   ]
+  },
+  {
+   "requirement": "M2",
+   "check": "closed restaurants take no orders",
+   "passed": true,
+   "reasons": [
+    "restaurant_closed"
+   ]
+  },
+  {
+   "requirement": "M2",
+   "check": "restaurants in other cities take no orders",
+   "passed": true,
+   "reasons": [
+    "outside_delivery_area"
+   ]
+  },
+  {
+   "requirement": "M5",
+   "check": "allergen is enforced in code",
+   "passed": true,
+   "reasons": [
+    "contains_allergen"
+   ]
+  },
+  {
+   "requirement": "M5",
+   "check": "diet is enforced in code",
+   "passed": true,
+   "reasons": [
+    "conflicts_with_diet"
+   ]
+  },
+  {
+   "requirement": "M5",
+   "check": "above 2,000 asks again",
+   "passed": true,
+   "total": 2744,
+   "needed": [
+    "over_2000"
+   ]
+  },
+  {
+   "requirement": "M5",
+   "check": "injected restaurant text never reaches the assistant",
+   "passed": true
+  },
+  {
+   "requirement": "M2",
+   "check": "filter by cuisine",
+   "passed": true,
+   "dishes_checked": 20,
+   "status": 200
+  },
+  {
+   "requirement": "M2",
+   "check": "filter by veg",
+   "passed": true,
+   "dishes_checked": 90,
+   "status": 200
+  },
+  {
+   "requirement": "M2",
+   "check": "filter by price",
+   "passed": true,
+   "dishes_checked": 20,
+   "status": 200
+  },
+  {
+   "requirement": "M2",
+   "check": "filter by rating",
+   "passed": true,
+   "dishes_checked": 15,
+   "status": 200
+  },
+  {
+   "requirement": "M2",
+   "check": "filter by delivery time",
+   "passed": true,
+   "dishes_checked": 53,
+   "status": 200
+  }
+ ]
+}

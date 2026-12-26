@@ -43,9 +43,22 @@ class Exchange:
 
 
 @dataclass
+class Listing:
+    """A search or menu of which the user has seen a part, for "show me more"."""
+
+    tool: str
+    arguments: dict[str, Any]
+    limits: Limits  # those it was made under
+    alternatives: str = ""  # the dish that was not found, if these are others instead
+    only_meat: bool = False
+
+
+@dataclass
 class Conversation:
     turns: list[tuple[str, str]] = field(default_factory=list)
     limits: Limits = field(default_factory=Limits)
+    # The limit that the cart had saved. If it is gone, the user emptied the cart in the app.
+    saved_total: int | None = None
     # Dishes that tools have returned. The model may only use these IDs.
     dishes: dict[str, str] = field(default_factory=dict)
     restaurants: set[str] = field(default_factory=set)
@@ -58,6 +71,10 @@ class Conversation:
     # The dishes on the user's screen, in the order of the cards or the order, for "the second one"
     offered: list[dict[str, Any]] = field(default_factory=list)
     offered_now: bool = False  # the last answer showed dishes to choose from
+    cards: list[dict[str, Any]] = field(default_factory=list)  # those dishes with their restaurants
+    # What the dishes on the screen were taken from, and which of them have been shown
+    listings: list[Listing] = field(default_factory=list)
+    listed: set[str] = field(default_factory=set)
     focus: dict[str, Any] | None = None  # the one dish the last answer was about, for "2 of those"
     missing: list[str] = field(default_factory=list)  # why something was not found, for "why not?"
     # What the last answer could not find within the user's limits

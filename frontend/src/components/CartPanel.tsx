@@ -44,7 +44,10 @@ export function CartPanel({ actions, chat, profile, onChat }: Props) {
     )
   }
 
+  const stated = statedRules(cart.limits, profile)
+
   if (cart.items.length === 0) {
+    const open = cart.limits.unverified?.length ?? 0
     return (
       <div className="flex flex-col items-center py-10 text-center">
         <BagIcon className="size-16 text-control" strokeWidth="1.700" />
@@ -55,11 +58,28 @@ export function CartPanel({ actions, chat, profile, onChat }: Props) {
             <Notice>{error}</Notice>
           </div>
         )}
+        {(stated.length > 0 || open > 0) && (
+          <div className="mt-4 w-full text-left">
+            <Notice
+              action={
+                <Button
+                  look="secondary"
+                  disabled={busyDish !== null || chat.waiting}
+                  onClick={() => void actions.clear()}
+                >
+                  Start a new order
+                </Button>
+              }
+            >
+              {stated.length > 0 && <p>For this order: {stated.join(', ')}</p>}
+              {open > 0 && <p>{problemText('unverified_allergy')}</p>}
+              <p>Starting a new order removes what you asked for in this one. Your profile stays.</p>
+            </Notice>
+          </div>
+        )}
       </div>
     )
   }
-
-  const stated = statedRules(cart.limits, profile)
 
   return (
     <div>

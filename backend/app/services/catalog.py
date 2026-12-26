@@ -33,12 +33,47 @@ def _words(text: str) -> list[str]:
     return re.findall(r"[^\W_]+", text.lower())
 
 
+# Common spellings of dishes that the dataset writes in one way. No key is a word of the dataset.
+SPELLINGS = {
+    "biriyani": "biryani", "briyani": "biryani", "biriani": "biryani", "beryani": "biryani",
+    "panner": "paneer", "panir": "paneer", "paner": "paneer",
+    "dosai": "dosa", "dhosa": "dosa", "idly": "idli", "wada": "vada", "vadai": "vada",
+    "chola": "chole", "chhole": "chole", "bhatura": "bhature", "bhatoore": "bhature",
+}  # fmt: skip
+
+
+_MISSPELLED = re.compile(rf"\b({'|'.join(SPELLINGS)})(s?)\b", re.IGNORECASE)
+
+
+def respelled(text: str) -> str:
+    """The text with the dataset's spelling, so that every check of a message reads the same dish."""
+    return _MISSPELLED.sub(lambda match: SPELLINGS[match[1].lower()] + match[2], text)
+
+
 def search_words(query: str) -> list[str]:
-    """Split a query into words, dropping a simple plural "s"."""
-    return [
+    """Split a query into words, dropping a simple plural "s" and unifying common spellings."""
+    singular = (
         word[:-1] if len(word) > 3 and word.endswith("s") and not word.endswith("ss") else word
         for word in _words(query)
-    ]
+    )
+    return [SPELLINGS.get(word, word) for word in singular]
+
+
+# Words of a request that no dish, restaurant or cuisine of the dataset has in its name
+_NO_NAMES = {"all", "any", "every", "some", "pure", "dish", "dishes", "option", "options", "item", "items"}
+_KIND = re.compile(r"\b(non[\s-]*)?vegetarian\b|\bnon[\s-]*veg\b", re.IGNORECASE)
+
+
+def wish_of(query: str) -> tuple[list[str], frozenset[str] | None]:
+    """The words to find in names, and the kinds of dish if the query says "vegetarian" or "non-veg".
+
+    No dish is called "vegetarian biryani". "Veg" stays a word: it is in names such as Veg Thali.
+    This only narrows a search. The diet of the profile always applies as well."""
+    kind = _KIND.search(query)
+    rest = _KIND.sub(" ", query)
+    words = [word for word in _words(rest) if word not in _NO_NAMES]
+    kinds = frozenset({"veg"} if kind[0].lower() == "vegetarian" else {"nonveg"}) if kind else None
+    return search_words(" ".join(words) if words or kind else query), kinds
 
 
 def matches_words(wanted: list[str], text: str) -> bool:
@@ -57,14 +92,24 @@ class _Match:
     eta: int | None
 
 
-def _match_rank(wanted: list[str], dish: Dish, restaurant: Restaurant) -> int | None:
+def _match_rank(wanted: list[str], dish: Dish, restaurant: Restaurant, names_a_dish: bool) -> int | None:
     """How well a dish fits the query, or None. All words must match in the same place, so
-    that "paneer biryani" does not find Paneer Tikka from a restaurant called Biryani Hub."""
+    that "paneer biryani" does not find Paneer Tikka from a restaurant called Biryani Hub.
+    If the query names a dish, the desserts of "Biryani Express" are no answer either."""
     if matches_words(wanted, dish.name):
         return 0
+    if names_a_dish:
+        return None
     if matches_words(wanted, restaurant.name) or matches_words(wanted, restaurant.cuisine):
         return 1
     return None
+
+
+def _names_a_dish(session: Session, wanted: list[str]) -> bool:
+    """Whether any dish of the whole catalog is called that, in whatever city."""
+    return bool(wanted) and any(
+        matches_words(wanted, name) for name in session.scalars(select(Dish.name).distinct())
+    )
 
 
 def _dish_order(match: _Match, sort: str) -> tuple:
@@ -106,6 +151,7 @@ def dish_eta(dish: Dish, delivery: Delivery) -> int | None:
 
 
 def _safe_matches(
+    session: Session,
     rows: list[tuple[Dish, Restaurant]],
     deliveries: dict[str, Delivery],
     profile: Profile,
@@ -115,13 +161,14 @@ def _safe_matches(
     rules = FoodRules.of(profile.diet, profile.allergens).tightened(
         filters.diet, filters.exclude_allergens
     )
-    wanted = search_words(filters.query or "")
+    wanted, kinds = wish_of(filters.query or "")
+    names_a_dish = _names_a_dish(session, wanted)
     matches, hidden = [], 0
     because: set[str] = set()
     for dish, restaurant in rows:
         eta = dish_eta(dish, deliveries[restaurant.id])
-        rank = _match_rank(wanted, dish, restaurant)
-        if rank is None or (
+        rank = _match_rank(wanted, dish, restaurant, names_a_dish)
+        if rank is None or (kinds and dish.veg_type not in kinds) or (
             filters.max_eta is not None and (eta is None or eta > filters.max_eta)
         ):
             continue
@@ -189,7 +236,7 @@ def search_restaurants(session: Session, profile: Profile, filters: SearchFilter
     restaurants = {restaurant.id: restaurant for _, restaurant in rows}
     deliveries = {key: point.delivery_from(place) for key, place in restaurants.items()}
     rows = [row for row in rows if _deliverable(deliveries[row[1].id])]
-    matches, hidden = _safe_matches(rows, deliveries, profile, filters)
+    matches, hidden = _safe_matches(session, rows, deliveries, profile, filters)
 
     groups: dict[str, list[_Match]] = defaultdict(list)
     for match in matches:
@@ -229,7 +276,7 @@ def get_menu(
         statement = statement.where(Dish.rating >= filters.min_rating)
     dishes = session.scalars(_with_dish_filters(statement, filters))
     matches, hidden = _safe_matches(
-        [(dish, restaurant) for dish in dishes], {restaurant.id: delivery}, profile, filters
+        session, [(dish, restaurant) for dish in dishes], {restaurant.id: delivery}, profile, filters
     )
     return MenuOut(
         restaurant=restaurant_out(restaurant, delivery),

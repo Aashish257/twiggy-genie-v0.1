@@ -94,14 +94,23 @@ def found_anywhere(result: dict[str, Any] | None) -> bool:
     return result is None or bool(result["items"] or result["hidden_by_diet_or_allergens"])
 
 
+def not_sold_here(what: str, city: str, elsewhere: bool) -> str:
+    """The dishes differ from city to city, and only the profile says which city counts."""
+    text = f"{what} is not available in {city}: no restaurant that delivers to you sells it."
+    return text + " Restaurants in other cities do. Your city is on the Profile page." * elsewhere
+
+
 async def why_nothing_found(
     search: Search,
     arguments: dict[str, Any],
     hidden: bool,
     wanted: str,
     because: list[str],
+    city: str,
+    elsewhere: bool,
 ) -> str:
-    """The reason that no dish matched, checked against the catalog. wanted is already quoted."""
+    """The reason that no dish matched, checked against the catalog. wanted is already quoted.
+    elsewhere: some restaurant in the catalog sells it, whatever its city."""
     if hidden:
         return f"What I found for {wanted} conflicts with your diet or allergies: {conflicts_text(because)}."
     if wanted == "that" and arguments.get("cuisine") and not arguments.get("query"):
@@ -151,7 +160,7 @@ async def why_nothing_found(
         if found_anywhere(other):
             return f"{subject} is not listed as {arguments['cuisine']} food, but I can look for it by its name."
     if wanted != "that" and not found_anywhere(found):
-        return f"{subject} is not available: no restaurant that delivers to you sells it."
+        return not_sold_here(subject, city, elsewhere)
     return f"{subject} is not available for delivery to you right now."
 
 

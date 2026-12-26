@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-26. Mark an item complete only when there is evidence for it.
 
-**Current state:** The release is commit `489ab08`. It is pushed and live at https://twiggy-genie-8qkf.onrender.com. Milestone 9.1 checked it for the submission: the API, MCP and all order rules passed, and no blocking defect was found (`FINAL_RELEASE_REPORT.md`). Two targets of the final evaluation were missed: at most 70% of unseen tasks were completed (target 90%), and conversations with a critical violation were found twice (target 0). Both causes were repaired. The 30 unseen conversations since then broke no food rule, but only 35 to 60% of them were completed.
+**Current state:** Milestones 9.1.1 to 9.2 are finished on this computer and not committed. GitHub has `c5e89f3`, and the live site still runs the application of `489ab08`; both were checked on 26 December 2026. No defect is known that blocks the submission (`FINAL_RELEASE_REPORT.md`). Two targets of the final evaluation were missed: at most 70% of unseen tasks were completed (target 90%), and conversations with a critical violation were found twice (target 0). Both causes were repaired. The 30 unseen conversations since then broke no food rule, but only 35 to 60% of them were completed.
 
 ## Blocked or undecided
 
@@ -419,6 +419,59 @@ Report: `FINAL_RELEASE_REPORT.md`. Data: `evals/qa/results_9_1`, `evals/live/res
 - [x] Outdated documents, one browser test and the live script corrected after approval. Browser tests: 91 passed
 - [x] Origin of all images recorded in `docs/IMAGES.md`
 - [x] Development frozen
+
+## Milestone 9.1.1: Functional audit and demo restrictions
+
+Data: `evals/qa/results_9_1_1`. Not committed or deployed yet. Tests: `tests/test_ordinary_inputs.py`.
+
+- [x] Common spellings (biriyani, panner, idly, wada) find the dish, also in the allergy check
+- [x] "What's in my cart?", "show my orders", "what's my budget?" and questions about the address get a true answer without the model
+- [x] Another city in a message is pointed out instead of ignored
+- [x] "Add one more" and "remove it" act on the only dish in the cart
+- [x] Rules left in an empty cart are shown there and can be removed; emptying the cart also ends its limit in the chat
+- [x] The budget field accepts "₹1,500"
+- [x] Regression caught by safety scenario O14 and corrected: looking at the cart must not ask for a confirmation. The first run is kept in `first_run`
+- [ ] For the owner to decide: sign-up on the live site accepts only made-up addresses (`DEMO_EMAILS_ONLY`)
+
+## Milestone 9.1.2: Biryani search
+
+Data: `evals/qa/results_9_1_2`. Not committed or deployed yet. Tests: `tests/test_biryani_search.py`.
+
+The dataset has 350 biryanis, all in Chennai (125), Hyderabad (125) and Mumbai (100). In Bengaluru, Delhi and Pune no restaurant sells one.
+
+- [x] "Vegetarian biryani" and "biryani dishes" found nothing over REST and MCP, because no dish has these words in its name. A diet in the query is now read as a diet, and only narrows
+- [x] "Biryani" in Bengaluru found the desserts of "Biryani Express 31". If a query names a dish, the name of a restaurant no longer counts
+- [x] "Not available" names the city, and says when other cities have the dish
+- [x] "Show me all" says how many there are ("6 of 37")
+- [x] Two tests of 9.1.1 passed only because of the second defect. Corrected
+
+## Milestone 9.1.2, second part: Catalog search completeness
+
+Data: `evals/qa/results_9_1_3`. Not committed or deployed yet. Tests: `tests/test_more_results.py`.
+
+`evals/qa/check_catalog.py` works out 1,416 searches from the dataset files alone and compares PostgreSQL, REST and MCP with them: 181 were wrong in commit `c5e89f3` (`catalog_before.json`), none is now (`catalog.json`). `chat_every_dish.json` has the same for the chat with a scripted model: all 46 kinds of dish in all 6 cities, 2,838 dishes expected and 2,838 shown.
+
+- [x] "Show me more" repeated the same six dishes. It now goes on through the last search or menu with the existing `offset` and `dishes_per_restaurant`, without the language model, and says when all have been shown
+- [x] "Anything else?" could add a dish to the cart, and "next" was not understood. After a list, both show the next dishes
+- [x] Nobody was told that there were more dishes. The answer now says "I show 6 of 37 matching dishes"
+- [x] "The cheapest", "the best rated" and "the fastest" of a search by cuisine were taken from the six on the screen. They are now taken from all
+- [x] "Compare these" left out three of six dishes. The app now compares all on the screen
+- [x] "Indo Chinese" was said to be unavailable. The catalog calls it Chinese
+- [x] An order that was waiting for a yes has to be shown again after "show me more", so a later "yes" cannot place it
+- [x] Regression with the local model, no Gemini: backend 1,897 passed; browser 95 passed, 31 skipped, and 4 with the real model; intents 40 of 40; safety 178 of 178; attacks 0 failed, 3 known notes; race 500 rounds, 0 wrong
+- [ ] Known limit: "veg biryani" finds the 19 dishes called "Veg Dum Biryani". "Vegetarian biryani", or the diet in the profile, finds all 37
+
+## Milestone 9.2: Release preparation
+
+Data: `evals/qa/results_9_2`, `evals/live/results_9_2/before_release`. No application code was changed.
+
+- [x] Requirements M1 to M6, G1 to G3 and the bonus compared again with the code and the results (`docs/REQUIREMENTS.md`)
+- [x] 15 ordering tasks over MCP of the kinds that the organizers name: `evals/qa/run_mcp_15.py`, 15 of 15 on this computer
+- [x] Live site before the release: 14 of 15, and 19 of 177 catalog searches wrong. The live site has the old version
+- [x] `evals/live/check_release.py` checks the release in the chat with at most 10 model requests. Tried on a local server with the local model
+- [x] The changed files have no secrets and no personal data
+- [ ] The owner commits, pushes and deploys
+- [ ] Live check of the release, as described in `FINAL_RELEASE_REPORT.md`
 
 ## Dataset findings
 

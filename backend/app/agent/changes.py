@@ -152,5 +152,25 @@ def new_quantity(message: str) -> int | None:
     return count if 1 <= count <= 50 else None
 
 
+_MORE_OF_IT = re.compile(
+    rf"(?:please |ok |okay |yes )?(?:(?:add|get|give me|i want|i ll have) )?(?:(?P<n>(?!half){_NUMBER}) more|another(?: one)?)"
+    r"(?: (?:plates?|pieces?|portions?))?(?: of (?:it|that|this|the same|those|them))?(?: please| pls)?"
+)
+_TAKES_IT_OUT = re.compile(
+    r"(?:please |ok |okay |no )?(?:(?:remove|delete) (?:it|that|this)|take (?:it|that|this) (?:out|off|away))"
+    r"(?: (?:from|of) (?:my |the )?(?:cart|basket|order))?(?: please| pls)?"
+)
+
+
+def more_of_it(message: str) -> int | None:
+    """ "Add one more", if the message says nothing else. It means the only dish in the cart."""
+    match = _MORE_OF_IT.fullmatch(_text(message))
+    return (_count(match["n"], 0) if match["n"] else 1) if match else None
+
+
+def takes_it_out(message: str) -> bool:
+    return _TAKES_IT_OUT.fullmatch(_text(message)) is not None
+
+
 def puts_back(message: str) -> bool:
     return _PUTS_BACK.search(_text(message)) is not None

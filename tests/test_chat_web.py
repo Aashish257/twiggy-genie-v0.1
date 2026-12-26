@@ -60,7 +60,7 @@ def test_events_show_progress_and_end_with_the_whole_reply(diner):
     drafts = [e["text"] for e in events if e["type"] == "draft"]
     assert drafts[0] == "Two good ones."
     reply = events[-1]["reply"]
-    assert reply["note"] == "Two good ones. Which one?"
+    assert reply["note"] == 'Two good ones. Which one?\n\nI show 4 of 15 matching dishes. Say "show me more" to see others.'
     assert reply["dishes"] and not reply["dishes_are_alternatives"]
     assert state(user)["exchanges"][-1]["reply"] == reply
 
@@ -84,7 +84,7 @@ def test_a_draft_is_withdrawn_when_the_model_goes_on_to_use_a_tool(diner):
     events = stream(user, "dosa?", ("Let me look. One moment. ", SEARCH), "Which one?")
     drafts = [e["text"] for e in events if e["type"] == "draft"]
     assert "Let me look." in drafts and drafts[-1] == ""
-    assert events[-1]["reply"]["note"] == "Which one?"
+    assert events[-1]["reply"]["note"] == 'Which one?\n\nI show 4 of 15 matching dishes. Say "show me more" to see others.'
 
 
 def test_prices_come_only_from_the_app(diner):

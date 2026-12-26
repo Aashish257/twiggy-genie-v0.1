@@ -13,7 +13,7 @@ from dataclasses import asdict, dataclass, field, replace
 from typing import Any
 
 from app.agent.consent import is_no, is_yes
-from app.agent.conversation import Conversation, Pending, fit
+from app.agent.conversation import Conversation, Listing, Pending, fit
 from app.agent.food_facts import against, avoided, cannot_check, facts, why
 from app.agent.food_words import (
     asks_about_contents,
@@ -33,7 +33,7 @@ from app.agent.food_words import (
     words_in,
 )
 from app.agent import changes, diet_words, planner, reader, reasons, references, usual
-from app.agent.limits import COUNTS, stated_quantity
+from app.agent.limits import COUNTS, Limits, stated_quantity
 from app.agent.order_words import OrderCommand, order_command
 from app.agent.names import Names
 from app.agent.cloud_limits import LimitReached
@@ -53,6 +53,7 @@ from app.agent.providers import MAX_OUTPUT_TOKENS
 from app.agent.toolbox import (
     MAX_FOUND,
     budget_warning,
+    cart_text,
     describe_cart,
     describe_dishes,
     describe_order,
@@ -62,12 +63,13 @@ from app.agent.toolbox import (
     preview_text,
     tools_for_model,
 )
-from app.domain import UNCLEAR_DIET, UNNAMED_ALLERGY, UNNAMED_RULE
+from app.domain import CITIES, UNCLEAR_DIET, UNNAMED_ALLERGY, UNNAMED_RULE
 from app.guardrails.food import stricter_diet
+from app.schemas.cart import MAX_QUANTITY
 from app.schemas.memory import MemoryOut, RememberedOrder
 from app.schemas.user import ProfileOut
 from app.services import usage
-from app.services.catalog import matches_words, search_words
+from app.services.catalog import matches_words, respelled, search_words
 from app.services.safety import SafetyCheck
 
 logger = logging.getLogger(__name__)
@@ -115,6 +117,7 @@ _FILLER = {
     "starter", "starters", "snacks", "protein", "high", "healthy", "chatpata", "chatpati", "teekhi", "meetha",
     "street", "light", "options", "option", "special", "today", "chalega", "wala", "wali", "ke", "ka", "ki",
     "nashta", "naashta", "namkeen", "vagera", "vagaira", "wagera", "stuff", "type", "types", "khaane", "meethe",
+    "indo",  # The catalog calls it Chinese.
     "filling", "hearty", "heavy", "delicious", "yummy", "simple", "comfort", "warm",
 }  # fmt: skip
 _DIET_WORDS = {"pure", "veg", "non", "nonveg", "non-veg", "only", "vegan", "eggetarian", "vegetarian", "jain"}
@@ -198,6 +201,7 @@ _EMPTIES = re.compile(
     r"\b(?:start (?:over|afresh|all over|again from scratch)|(?:empty|clear) (?:the |my |this )?(?:whole |entire )?(?:cart|basket|order)"
     r"|(?:remove|delete|cancel) (?:everything|all of it|all the dishes|the whole (?:cart|order)))\b"
 )
+_EMPTY_REST = {"cancel", "it", "that", "please", "and", "let", "s", "ok", "no"}
 # The user gives up the dish in the cart: "no mutton", "forget the dosa", "change of plan"
 _GIVES_UP = r"\b(?:no|not|drop|skip|forget|leave|remove|hata\w*|without|cancel) (?:the |that |this |any |more )?(?:\w+ )?{dish}|\b{dish} (?:nahi|hata\w*|chhod\w*|mat|rehne)\b"
 _CHANGED_MIND = re.compile(r"\b(?:change of plans?|changed my mind|on second thought|plan change)\b")
@@ -293,11 +297,11 @@ _IS_IT_HERE = re.compile(r"\b(?:deliver(?:ed)?|arrived|pahunch\w*|aa) (?:ho )?(?
 _SAME_DISH = re.compile(r"\b(?:same (?:dish|thing|one|item)|(?:that|this|it|which) (?:costs?|is|s)|wahi|yahi|any \w+(?: \w+){0,3} (?:that|which)|than (?:that|this|it))\b")
 _RANKED = (
     (re.compile(r"\b(?:(?:best|top|highest)[- ]rated|(?:best|highest|top) (?:rating|\w+(?: \w+){0,3} in (?:town|the city))|sab ?se (?:zyada|jyada|achh?i) rating)\b"),
-     lambda dish: (-dish["rating"], dish["price"])),
+     "rating"),
     (re.compile(r"\b(?:cheapest|lowest|least expensive|sab ?se (?:zyada )?sast[aei]|sab ?se kam (?:daam|price|rate))\b"),
-     lambda dish: (dish["price"], -dish["rating"])),
+     "price"),
     (re.compile(r"\b(?:fastest|quickest|sab ?se (?:jaldi|pehle|tez))\b"),
-     lambda dish: (dish["eta_minutes"] or 999, -dish["rating"])),
+     "eta"),
 )  # fmt: skip
 _BETTER = (
     ("cheaper", re.compile(r"\bcheaper|costs? less|less (?:costly|expensive)|sast[aei]|kam (?:daam|price|rate)\b"), lambda dish: dish["price"]),
@@ -365,6 +369,8 @@ _CLAIMS = (
 
 def _tidied(arguments: dict[str, Any]) -> dict[str, Any]:
     """Move what is not a dish name out of the query and into the right filter."""
+    if arguments.get("cuisine"):
+        arguments = arguments | {"cuisine": re.sub(r"(?i)^indo[ -]+", "", str(arguments["cuisine"]))}
     query = arguments.get("query")
     if not isinstance(query, str):
         return arguments
@@ -382,6 +388,26 @@ def _tidied(arguments: dict[str, Any]) -> dict[str, Any]:
     if "spicy" in words:
         result.setdefault("min_spice", 3)
     return result
+
+
+_SAY_MORE = 'Say "show me more" to see others.'
+MAX_MENU = 15  # dishes of one menu at a time
+_SORTED_BY: dict[Any, Callable[[dict[str, Any]], Any]] = {
+    "price": lambda dish: (dish["price"], -dish["rating"]),
+    "rating": lambda dish: (-dish["rating"], dish["price"]),
+    "eta": lambda dish: (dish["eta_minutes"] or 999, -dish["rating"]),
+}
+
+
+def _best_first(figure: Callable[[dict[str, Any]], Any], dish: dict[str, Any]) -> tuple[Any, ...]:
+    """Of dishes that are equal in the figure, the better rated and then the cheaper one."""
+    return figure(dish), -dish["rating"], dish["price"], dish["id"]
+
+
+def _not_called(wanted: str, items: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Without the restaurants that have the missing dish in their name, if others are left."""
+    words = search_words(wanted)
+    return [item for item in items if not (words and matches_words(words, item["restaurant"]["name"]))] or items
 
 
 # Tells the user's browser what is happening, while it happens
@@ -465,6 +491,8 @@ class Turn:
     found_match: bool = False  # a search for something specific found it
     delegated: bool = False  # the user has seen dishes and lets Genie choose
     offered_alternatives: bool = False
+    matches: int = 0  # how many dishes the last search found, of which only a few are shown
+    listings: dict[str, Listing] = field(default_factory=dict)  # where the dishes on the cards come from
     # Why something was not found or could not be added, in the app's words
     missing: list[str] = field(default_factory=list)
     refused: list[str] = field(default_factory=list)
@@ -562,6 +590,7 @@ class Genie:
         an order without using the model.
         """
         started = time.monotonic()
+        message = respelled(message)
         waited = chat.pending
         tools = McpTools(self._mcp_url, token)
         turn = Turn(message, tools, profile, started + self._turn_seconds, {}, apply_rules, emit=emit)
@@ -605,7 +634,10 @@ class Genie:
         if chat.pending:
             chat.offered = [item["dish"] for item in chat.pending.preview.get("items", [])]
         elif dishes:
-            chat.offered = [one["dish"] for one in dishes]
+            chat.offered, chat.cards = [one["dish"] for one in dishes], dishes
+        if turn.listings and not (chat.limits.unverified or turn.order):
+            chat.listings, chat.listed = [*turn.listings.values()], {i["dish"]["id"] for i in turn.cart.get("items", [])}
+        chat.listed |= {one["dish"]["id"] for one in dishes}
         if dishes:
             # For clients that show only text. The model's own list was left out.
             listed = "\n".join(
@@ -774,6 +806,12 @@ class Genie:
                 turn.app_facts.append(note)
                 kept = [line for line in text.split("\n") if chat.pending or not re.search(r"(?i)\border\b", line)]
                 text = f"{note}\n\n" + "\n".join(kept).strip()
+        if turn.matches > len(turn.found) > 0 and not (chat.pending or turn.offered_alternatives or turn.order or chat.limits.unverified):
+            shown = f"I show {len(turn.found)} of {turn.matches} matching dishes. {_SAY_MORE}"
+            text = f"{text}\n\n{shown}"
+        if elsewhere := self._other_city(turn):
+            turn.app_facts.append(elsewhere)
+            text = f"{elsewhere}\n\n{text}"
         if lacking := await self._not_sold_there(chat, turn):
             turn.app_facts.append(lacking)
             text = f"{lacking}\n\n{text}"
@@ -814,14 +852,59 @@ class Genie:
         command = order_command(message)
         if command and command.points and not chat.just_ordered:
             return None  # "It" may be a dish.
+        if command and command.action == "compare":
+            return command if chat.offered_now and len(chat.cards) > 1 and not chat.limits.unverified else None
+        if command and command.action in ("more", "best"):
+            return command if Genie._goes_on(chat, command) else None
         return command
+
+    @staticmethod
+    def _goes_on(chat: Conversation, command: OrderCommand) -> bool:
+        """Whether "more" or "the cheapest" can only mean the dishes that were listed last."""
+        now = chat.limits
+        if not chat.listings or now.unverified:
+            return False
+        for listing in chat.listings:
+            then = listing.limits
+            if (now.max_total, now.max_price, now.max_eta, now.min_price) != (then.max_total, then.max_price, then.max_eta, then.min_price):
+                return False  # Other dishes may fit now, so it is a new search.
+            if then.diet not in (None, now.diet) or not {*then.allergens} <= {*now.allergens}:
+                return False
+        if command.action == "best":
+            return chat.offered_now and not chat.pending and not any(one.alternatives for one in chat.listings)
+        if command.what:
+            about = {one.alternatives or str(one.arguments.get("query") or one.arguments.get("cuisine") or "") for one in chat.listings}
+            return {*search_words(command.what)} == {*search_words(" ".join(about))} != set()
+        return chat.offered_now or not command.follows
 
     async def _follow_command(self, chat: Conversation, turn: Turn, command: OrderCommand) -> str:
         """The tools use the user's own token, so other users' orders look like missing ones."""
         waiting, chat.pending = chat.pending, None
         turn.cart = (await self._call(turn, "view_cart", {}, retry=True)).data
         self._read_rules(chat, turn)
+        if command.action == "cart":
+            return self._show_cart(chat, turn, waiting)
+        if command.action in ("more", "best", "compare"):
+            if chat.limits.unverified:
+                turn.app_facts.append(cannot_check(chat.limits.unverified))
+                return turn.app_facts[-1]
+            if command.action == "compare":
+                return self._compared(chat, turn)
+            if command.action == "best":
+                return await self._best_of_all(chat, turn)
+            return await self._show_more(chat, turn, waiting)
+        if command.action in ("place", "budget"):
+            text = self._from_profile(turn, command.action)
+            return f"{text}\n\n{self._still_waiting(chat, turn, waiting)}" if waiting else text
         recent = await turn.recent_orders() if turn.recent_orders else []
+        if command.action == "history":
+            # The orders themselves stay out of the chat: the model reads it, and the user may not allow that.
+            text = (
+                'Your Orders page lists all your orders and their status. For the latest one, ask "where is my order?"'
+                if recent
+                else "You have no order yet."
+            )
+            return f"{text}\n\n{self._still_waiting(chat, turn, waiting)}" if waiting else text
         target = command.order_id or (chat.orders[-1] if command.points and chat.orders else None)
         if command.action == "track":
             return await self._track(chat, turn, target, recent, waiting)
@@ -858,6 +941,144 @@ class Genie:
             return "I can't find that order among yours, so nothing was cancelled."
         text = await self._track(chat, turn, target, recent, waiting)
         return f"This order can no longer be cancelled.\n\n{text}"
+
+    async def _listed(self, chat: Conversation, turn: Turn) -> list[tuple[dict[str, Any], dict[str, Any]]]:
+        """Every dish of the last search, page by page, under the food rules that hold now."""
+        pools = []
+        for listing in chat.listings:
+            arguments = listing.arguments | {"limit": 50, "offset": 0}
+            arguments["exclude_allergens"] = sorted({*arguments.get("exclude_allergens", []), *chat.limits.allergens})
+            if chat.limits.diet:
+                arguments["diet"] = chat.limits.diet
+            if listing.tool == "search_restaurants":
+                arguments["dishes_per_restaurant"] = 25  # a whole menu
+            pages: list[dict[str, Any]] = []
+            while not pages or arguments["offset"] < pages[0]["total"]:
+                result = await self._call(turn, listing.tool, arguments, retry=True)
+                if not result.ok:
+                    break
+                pages.append(result.data)
+                arguments = arguments | {"offset": arguments["offset"] + arguments["limit"]}
+            if listing.tool == "get_menu":
+                pools.append([pair for page in pages for pair in dishes_in("get_menu", page)])
+                continue
+            items = [item for page in pages for item in page["items"]]
+            if listing.only_meat:
+                items = [item | {"dishes": [dish for dish in item["dishes"] if dish["veg_type"] == "nonveg"]} for item in items]
+            if listing.alternatives:
+                items = _not_called(listing.alternatives, items)
+            # Two of each restaurant at a time, as on the first cards
+            rounds = range(0, max((len(item["dishes"]) for item in items), default=0), 2)
+            pool = [(dish, item["restaurant"]) for start in rounds for item in items for dish in item["dishes"][start : start + 2]]
+            if figure := _SORTED_BY.get(arguments.get("sort")):
+                pool.sort(key=lambda pair: figure(pair[0]))
+            pools.append(pool)
+        return [*{pair[0]["id"]: pair for pool in pools for pair in pool}.values()]
+
+    async def _show_more(self, chat: Conversation, turn: Turn, waiting: Pending | None) -> str:
+        """The next dishes of the last search. An order that waited for a yes has to be shown again."""
+        pool = await self._listed(chat, turn)
+        others = any(listing.alternatives for listing in chat.listings)
+        kind = "other dishes" if others else "matching dishes"
+        left = [pair for pair in pool if pair[0]["id"] not in chat.listed]
+        if not left:
+            text = f"You have seen all {len(pool)} {kind}. Name another dish, cuisine or price to search again."
+            if not pool:
+                text = "No dish of that search fits your rules now. What else would you like?"
+            turn.app_facts.append(text)
+            return f"{text}\n\n{self._still_waiting(chat, turn, waiting)}" if waiting else text
+        size = MAX_MENU if all(listing.tool == "get_menu" for listing in chat.listings) else MAX_FOUND
+        self._put_on_cards(chat, turn, left[:size])
+        turn.offered_alternatives = others
+        seen = len(pool) - len(left) + len(turn.found)
+        text = f"Here are more. You have now seen {seen} of {len(pool)} {kind}."
+        if seen < len(pool):
+            text += f" {_SAY_MORE}"
+        if waiting:
+            text += ' Your cart is saved and not ordered. Say "show my order" to go back to it.'
+        turn.app_facts.append(text)
+        return text
+
+    async def _best_of_all(self, chat: Conversation, turn: Turn) -> str:
+        """ "Which is the cheapest?" is about all that fit, not only those on the screen."""
+        pool = await self._listed(chat, turn)
+        ranked = references.ranks_by(turn.message)
+        if not pool or ranked is None:
+            turn.app_facts.append("No dish of that search fits your rules now. What else would you like?")
+            return turn.app_facts[-1]
+        words, figure = ranked
+        dish, place = min(pool, key=lambda pair: _best_first(figure, pair[0]))
+        equal = sum(figure(one) == figure(dish) for one, _ in pool) - 1
+        self._put_on_cards(chat, turn, [(dish, place)])
+        turn.focus = dish
+        text = f"The {words} of the {len(pool)} matching dishes is {dish['name']} from {place['name']}: ₹{dish['price']}, rated {dish['rating']}"
+        text += f", {dish['eta_minutes']} minutes." if dish["eta_minutes"] else "."
+        if equal:
+            text += f" {equal} other{'s are' if equal > 1 else ' is'} equal in this."
+        text += ' Say "I\'ll take it" to choose it.'
+        turn.app_facts.append(text)
+        return text
+
+    def _compared(self, chat: Conversation, turn: Turn) -> str:
+        """All dishes on the screen, whose cards hold the figures. The model compared only some."""
+        self._put_on_cards(chat, turn, [(card["dish"], card["restaurant"]) for card in chat.cards])
+        turn.offered_alternatives = chat.alternatives_offered
+        lines = [f"Here are the {len(turn.found)} dishes side by side."]
+        for label, sort, value in (
+            ("Cheapest", "price", "₹{price}"), ("Best rated", "rating", "{rating}"), ("Fastest", "eta", "{eta_minutes} minutes"),
+        ):  # fmt: skip
+            dish, place = min(turn.found, key=lambda pair: _SORTED_BY[sort](pair[0]))
+            lines.append(f"{label}: {dish['name']} from {place['name']}, {value.format(**dish)}.")
+        turn.app_facts.append("\n".join(lines))
+        return turn.app_facts[-1]
+
+    @staticmethod
+    def _put_on_cards(chat: Conversation, turn: Turn, pairs: list[tuple[dict[str, Any], dict[str, Any]]]) -> None:
+        turn.found = pairs
+        chat.saw_dishes({dish["id"]: dish_line(dish, place) for dish, place in pairs}, [dish for dish, _ in pairs])
+        chat.restaurants.update(place["id"] for _, place in pairs)
+
+    def _show_cart(self, chat: Conversation, turn: Turn, waiting: Pending | None) -> str:
+        """Looking at the cart is no step towards an order: only an earlier question stays open."""
+        if not turn.cart["items"]:
+            return "Your cart is empty. What would you like to eat?"
+        text = cart_text(turn.cart)
+        if chat.limits.unverified:
+            text += f"\n\n{cannot_check(chat.limits.unverified)}"
+        elif waiting:
+            return f"{text}\n\n{self._still_waiting(chat, turn, waiting)}"
+        else:
+            text += '\n\nTo order it, say "show my order" and I will ask you to confirm. Or tell me what to change.'
+        turn.app_facts.append(text)
+        return text
+
+    @staticmethod
+    def _from_profile(turn: Turn, about: str) -> str:
+        """The model does not know these, and used to guess."""
+        if about == "budget":
+            usual_budget = turn.profile.default_budget
+            text = f"Your usual budget is ₹{usual_budget}." if usual_budget else "You have no usual budget saved."
+            if limit := turn.cart["limits"]["max_total"]:
+                text += f" For this order you set a limit of ₹{limit}."
+            return f"{text} You can change your usual budget on the Profile page."
+        return (
+            f"I deliver to {turn.profile.city}. Your delivery address and city are on the Profile page. "
+            "You can see and change them there."
+        )
+
+    @staticmethod
+    def _other_city(turn: Turn) -> str:
+        """The user says they are in another city. The search only knows the one in the profile."""
+        rest = f" {normalized(turn.message)} "
+        for name, _ in turn.names.places_in(turn.message):
+            rest = rest.replace(normalized(name), " ")
+        named = re.search(rf"\b(?:in|to|at|near) ({'|'.join(CITIES).lower()})\b", rest)
+        if not named or named[1] == turn.profile.city.lower():
+            return ""
+        return (
+            f"Your profile says {turn.profile.city}, so I only look there. "
+            f"To order in {named[1].capitalize()}, change your city on the Profile page."
+        )
 
     async def _track(
         self, chat: Conversation, turn: Turn, target: str | None, recent: list[dict[str, Any]], waiting: Pending | None
@@ -1020,6 +1241,15 @@ class Genie:
             allergens=tuple(saved["allergens"]),
             unverified=tuple(saved.get("unverified", ())),
         )
+        if (
+            chat.saved_total
+            and saved["max_total"] is None
+            and not turn.cart["items"]
+            and Limits().updated(turn.message, chat.amounts).max_total is None
+        ):
+            # "Empty cart" ends the limits of the order, as the app says there.
+            chat.limits, turn.max_total = replace(chat.limits, max_total=None), None
+        chat.saved_total = saved["max_total"]
         if place := turn.cart["restaurant"]:
             chat.place = f"{place['name']} ({place['id']})"
             chat.named_place = (place["name"], place["id"])
@@ -1313,7 +1543,7 @@ class Genie:
                 because = reasons.conflicts_text(result.data["hidden_because"])
                 hidden.append(f'What I found for "{name}" conflicts with your diet or allergies: {because}.')
             elif not pairs:
-                hidden.append(f'"{name}" is not available: no restaurant that delivers to you sells it.')
+                hidden.append(reasons.not_sold_here(f'"{name}"', turn.profile.city, True))
             chat.saw_dishes({dish["id"]: dish_line(dish, place) for dish, place in pairs}, [dish for dish, _ in pairs])
             dishes += [dish for dish, _ in pairs]
         if re.search(r"\b(?:it|this|these|them|they|those|isme|usme|inme)\b", normalized(turn.message)):
@@ -1400,6 +1630,14 @@ class Genie:
             shown = [dish for dish, _ in turn.found]
             if shown and not turn.offered_alternatives:
                 one = references.one_of_shown(turn.message, shown, held, decide=True) or one
+        ranked = references.ranks_by(turn.message)
+        if ranked and pool and not named and chat.offered_now and not held and not is_question(turn.message):
+            # The same for a search without the name of a dish, such as one for a cuisine
+            if self._goes_on(chat, OrderCommand("best")) and (every := await self._listed(chat, turn)):
+                best = min(every, key=lambda pair: _best_first(ranked[1], pair[0]))
+                chat.saw_dishes({best[0]["id"]: dish_line(*best)}, [best[0]])
+                chat.restaurants.add(best[1]["id"])
+                one = (f"the {ranked[0]}", best[0])
         if one:
             said, dish = one
         elif chat.offered_now and is_yes(turn.message) and not (held or chat.new_cart_offered):
@@ -1602,6 +1840,14 @@ class Genie:
             if len(items) != 1:
                 return None
         dish, quantity = items[0]["dish"], items[0]["quantity"]
+        if len(turn.cart["items"]) == 1:
+            if changes.takes_it_out(turn.message):
+                return await self._empty_cart(chat, turn, "")
+            more = changes.more_of_it(turn.message)
+            if more and quantity + more <= MAX_QUANTITY:
+                wanted = change | {"dish_id": dish["id"], "quantity": quantity + more}
+                await self._change_cart(chat, turn, wanted, by="app")
+                return await self._shown(chat, turn)
         named = {word for fact in chat.facts.values() for word in search_words(fact["name"].split(" (")[0])}
         others = (named - set(search_words(dish["name"]))) & set(search_words(turn.message))
         if count and not others:
@@ -2158,6 +2404,12 @@ class Genie:
         """Take every dish out. The food rules of the order stay: a chat message can't lift them.
         None leaves the rest of the message ("start over with a pizza") to the model."""
         if not turn.cart["items"]:
+            if chat.limits.unverified and not set(search_words(rest)) - _EMPTY_REST:
+                turn.app_facts.append(
+                    f"{cannot_check(chat.limits.unverified)} Your cart is already empty. "
+                    'To drop this request, press "Start a new order" in the cart.'
+                )
+                return turn.app_facts[0]
             return None
         for item in turn.cart["items"]:
             change = {"dish_id": item["dish"]["id"], "operation": "remove"}
@@ -2167,7 +2419,7 @@ class Genie:
             turn.cart = result.data
         turn.done.add("changed_cart")
         chat.swap_quantity = None
-        if set(search_words(rest)) - {"cancel", "it", "that", "please", "and", "let", "s", "ok", "no"}:
+        if set(search_words(rest)) - _EMPTY_REST:
             return None
         limits = chat.limits
         kept = " The food rules for this order still apply." if (
@@ -2772,9 +3024,9 @@ class Genie:
         if isinstance(lowest, int) and isinstance(highest, int) and lowest > highest:
             del arguments["min_price"]
         arguments |= (
-            {"limit": 5, "dishes_per_restaurant": 2}
+            {"limit": 50, "dishes_per_restaurant": 2}  # to count them all; the model reads only a few
             if name == "search_restaurants"
-            else {"limit": 15}
+            else {"limit": MAX_MENU}
         )
         wanted = arguments.get("query") or arguments.get("cuisine")
         in_words = reasons.quoted(query_as_written or wanted, turn.message, chat.asked)
@@ -2788,15 +3040,16 @@ class Genie:
             arguments.pop("min_spice", None)
             arguments["max_spice"] = 1 if _NOT_AT_ALL.search(said) else 2
         ranked = None
-        if name == "search_restaurants" and arguments.get("query"):
-            ranked = next((figure for words, figure in _RANKED if words.search(said)), None)
+        if name == "search_restaurants" and wanted:
+            ranked = next((sort for words, sort in _RANKED if words.search(said)), None)
+            ranked = ranked or (arguments.get("sort") if arguments.get("sort") in _SORTED_BY else None)
         if ranked:
-            arguments |= {"limit": 50, "dishes_per_restaurant": 25}
+            arguments |= {"dishes_per_restaurant": 25, "sort": ranked}
         meat = name == "search_restaurants" and self._wants_meat(turn, limits.diet)
         if meat and not {*search_words(arguments.get("query", ""))} & {*search_words(turn.message)}:
             arguments.pop("query", None)  # "Something non veg" is no wish for the dish of the last message.
         if meat:
-            arguments |= {"limit": 20, "dishes_per_restaurant": 20}
+            arguments["dishes_per_restaurant"] = 25
         result = await self._call(turn, name, arguments, by=by, retry=True)
         if result.ok and not result.data.get("items") and arguments.get("max_spice") == 1 and _NOT_AT_ALL.search(said):
             arguments["max_spice"] = 2
@@ -2806,14 +3059,16 @@ class Genie:
         if meat:
             # The catalog can be searched for vegetarian dishes, but not for the others.
             for item in result.data["items"]:
-                item["dishes"] = [dish for dish in item["dishes"] if dish["veg_type"] == "nonveg"][:2]
-            result.data["items"] = [item for item in result.data["items"] if item["dishes"]][:5]
+                dishes = [dish for dish in item["dishes"] if dish["veg_type"] == "nonveg"]
+                item |= {"dishes": dishes[:2], "matching_dishes": len(dishes)}
+            result.data["items"] = [item for item in result.data["items"] if item["dishes"]]
+        matches = result.data["total"] if name == "get_menu" else sum(item["matching_dishes"] for item in result.data["items"])
         if ranked and result.data["items"]:
             # The catalog sorts by restaurant, but "the best rated" means the dish.
-            query = search_words(str(arguments["query"]))
+            query = search_words(str(arguments.get("query") or ""))
             pairs = dishes_in_all(result.data)
-            pairs = [pair for pair in pairs if matches_words(query, pair[0]["name"])] or pairs
-            pairs.sort(key=lambda pair: ranked(pair[0]))
+            pairs = [pair for pair in pairs if query and matches_words(query, pair[0]["name"])] or pairs
+            pairs.sort(key=lambda pair: _SORTED_BY[ranked](pair[0]))
             result.data["items"] = [
                 {"restaurant": place, "matching_dishes": 1, "dishes": [dish]} for dish, place in pairs[:MAX_FOUND]
             ]
@@ -2852,7 +3107,9 @@ class Genie:
                 if not result.ok:
                     return f"Refused: {result.data['detail']}"
                 found = dishes_in(name, result.data)
+                matches = sum(item["matching_dishes"] for item in result.data["items"])
         text = describe_dishes(name, result.data)
+        listing = Listing(name, arguments, limits, only_meat=meat)
         limited = {"max_price", "max_eta"} & arguments.keys()
         if found:
             turn.hits |= {*search_words(f"{query_as_written or ''} {wanted or ''}")}
@@ -2869,6 +3126,8 @@ class Genie:
                 bool(result.data["hidden_by_diet_or_allergens"]),
                 in_words,
                 result.data.get("hidden_because") or [diet],
+                turn.profile.city,
+                turn.names.is_dish_word(str(wanted or "")),
             )
             if limited and "within" in why_not and wanted:
                 turn.beyond_limits = str(wanted)
@@ -2883,8 +3142,13 @@ class Genie:
             )
         if not found and name == "search_restaurants":
             # Give the model real alternatives, or it tends to make some up.
-            other = await self._alternatives(turn, arguments)
+            other, tried = await self._alternatives(turn, arguments)
             if other:
+                listing = Listing(name, tried, limits, alternatives=str(wanted or "that"))
+                # "Biryani Express" sells desserts. After "no biryani here" it looks like a mistake.
+                words = search_words(str(wanted or ""))
+                if words and turn.names.is_dish_word(str(wanted)):
+                    other["items"] = _not_called(str(wanted), other["items"])
                 found = dishes_in(name, other)
                 text += (
                     "\nThe user has to be told that. Other dishes that are available, "
@@ -2909,13 +3173,19 @@ class Genie:
                 text += "\nNext: name up to three of these and ask which one the user wants."
         if found and by == "model" and arguments.get("query") and not turn.offered_alternatives:
             turn.by_query[str(arguments["query"])] = found
-            found = self._side_by_side(turn) or found
+            several = self._side_by_side(turn)
+            found = several or found
+            turn.listings = {**(turn.listings if several else {}), str(arguments["query"]): listing}
+        elif found and not (turn.offered_alternatives and turn.by_query):
+            turn.listings = {name: listing}
         if turn.offered_alternatives and turn.by_query:
             # One of several dishes is missing. The others are what the user wants to see.
             found = [pair for pairs in turn.by_query.values() for pair in pairs][:MAX_FOUND]
             turn.offered_alternatives = False
         if found:
             turn.found = found
+            # Of several dishes, no single number would be right.
+            turn.matches = 0 if turn.offered_alternatives or len(turn.listings) > 1 else matches
             chat.saw_dishes(
                 {dish["id"]: dish_line(dish, place) for dish, place in found},
                 [dish for dish, _ in found],
@@ -2954,14 +3224,16 @@ class Genie:
 
     async def _alternatives(
         self, turn: Turn, arguments: dict[str, Any]
-    ) -> dict[str, Any] | None:
-        """Search again with one word of the query, then with none. Safety and limits stay."""
+    ) -> tuple[dict[str, Any] | None, dict[str, Any]]:
+        """Search again with one word of the query, then with none. Safety and limits stay.
+
+        Also returns the arguments that found them."""
         words = str(arguments.get("query", "")).split()
         base = {key: arguments[key] for key in arguments.keys() - {"query", "cuisine", "min_rating", "min_price"}}
         tries = [base | {"query": word} for word in reversed(words[:3]) if len(words) > 1]
         if words or "cuisine" in arguments:
             tries.append(base)
-        by_place = None
+        by_place: tuple[dict[str, Any] | None, dict[str, Any]] = (None, {})
         for attempt in tries:
             result = await self._call(turn, "search_restaurants", attempt, retry=True)
             if not result.ok or not result.data["items"]:
@@ -2969,9 +3241,10 @@ class Genie:
             words = search_words(attempt.get("query", ""))
             names = [dish["name"] for dish, _ in dishes_in("search_restaurants", result.data)]
             if any(matches_words(words, name) for name in names):
-                return result.data
+                return result.data, attempt
             # Only the restaurant is called that: a dessert from "Biryani Express" is no biryani.
-            by_place = by_place or result.data
+            if by_place[0] is None:
+                by_place = result.data, attempt
         return by_place
 
     @staticmethod

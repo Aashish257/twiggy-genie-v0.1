@@ -20,7 +20,7 @@ test('sign up, sign out and sign in, with a session that scripts cannot read', a
   await page.getByLabel(/Usual budget/).fill('12.5')
   await page.getByRole('button', { name: 'Create account' }).click()
   await expect(page.getByText('Enter whole rupees')).toBeVisible()
-  await page.getByLabel(/Usual budget/).fill('500')
+  await page.getByLabel(/Usual budget/).fill('₹1,500')
   await page.getByRole('button', { name: 'Create account' }).click()
   await expect(page.getByRole('heading', { name: 'What would you like to eat?' })).toBeVisible()
 
@@ -34,6 +34,7 @@ test('sign up, sign out and sign in, with a session that scripts cannot read', a
   await page.getByRole('navigation').getByRole('link', { name: 'Profile' }).click()
   await expect(page.getByLabel('Jain')).toBeChecked()
   await expect(page.getByLabel('Peanut')).toBeChecked()
+  await expect(page.getByLabel(/Usual budget/)).toHaveValue('1500')
   await page.getByRole('button', { name: 'Sign out' }).click()
   await page.getByLabel('Email').fill(email)
   await page.getByLabel('Password').fill('wrong password')
@@ -330,6 +331,49 @@ test('another restaurant and a stated limit are the user’s decision', async ({
   await raise.getByRole('button', { name: /^Raise limit/ }).click()
   await expect.poll(async () => (await user.cart()).total).toBeGreaterThan(700)
   expect((await user.cart()).limits.max_total).toBe((await user.cart()).total)
+})
+
+test('rules left in an empty cart can be removed there', async ({ page, diner }) => {
+  await script('my friend is allergic to sesame', 'Okay.')
+  const user = await diner()
+  await user.say('my friend is allergic to sesame')
+  await expect(page.getByText(/no information about sesame/)).toBeInViewport()
+  if (test.info().project.name === 'mobile') await user.go('Cart')
+  await expect(page.getByText('Your cart is empty')).toBeVisible()
+  await expect(page.getByText(/an allergy or food rule that is still open/)).toBeVisible()
+  await page.screenshot({ path: test.info().outputPath('empty-cart-rules.png') })
+  await page.getByRole('button', { name: 'Start a new order' }).click()
+  await expect(page.getByRole('button', { name: 'Start a new order' })).toHaveCount(0)
+  expect((await user.cart()).limits.unverified ?? []).toEqual([])
+})
+
+test('every matching dish can be reached with "show me more"', async ({ page, diner }) => {
+  test.setTimeout(60_000)
+  await script('show me gulab jamun', [['search_restaurants', { query: 'gulab jamun' }]], 'Which one?')
+  const user = await diner({ diet: 'veg' })
+  const { items } = await user.api('GET', '/restaurants?query=gulab%20jamun&limit=50&dishes_per_restaurant=25')
+  const ids = (dishes: { dish: { id: string } }[]) => dishes.map(({ dish }) => dish.id)
+  const every = items.flatMap((item: { dishes: { id: string }[] }) => item.dishes.map(({ id }) => id))
+  expect(every.length).toBeGreaterThan(6)
+
+  await user.say('show me gulab jamun')
+  await expect(page.getByText(`I show 6 of ${every.length} matching dishes.`)).toBeVisible()
+  for (let seen = 6; seen < every.length; seen += 6) {
+    await user.say('show me more')
+    const now = Math.min(seen + 6, every.length)
+    await expect(page.getByText(`You have now seen ${now} of ${every.length} matching dishes.`)).toBeVisible()
+  }
+  // Every card of every answer, not only the first four
+  const groups = page.getByRole('group', { name: 'Suggestions' })
+  const hidden = groups.getByRole('button', { name: /^Show \d more$/ })
+  while ((await hidden.count()) > 0) await hidden.first().click()
+  await expect(groups.getByRole('listitem')).toHaveCount(every.length)
+  const { exchanges } = await user.api('GET', '/chat')
+  const shown = exchanges.flatMap((one: { reply: { dishes: { dish: { id: string } }[] } }) => ids(one.reply.dishes))
+  expect([...shown].sort()).toEqual([...every].sort())
+  await user.say('show me more')
+  await expect(page.getByText(`You have seen all ${every.length} matching dishes.`)).toBeVisible()
+  expect((await user.cart()).item_count).toBe(0)
 })
 
 test('a dish that no longer fits is marked, and a similar one is offered', async ({ page, diner }) => {

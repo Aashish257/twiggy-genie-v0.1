@@ -188,6 +188,17 @@ def describe_order(order: dict[str, Any], minutes: int | None = None) -> str:
     )
 
 
+def cart_text(cart: dict[str, Any]) -> str:
+    """The cart for the user to look at. It asks nothing, so a later "yes" cannot order it."""
+    lines = [f"Your cart from {_name(cart['restaurant']['name'])}:"]
+    lines += [
+        f"• {item['quantity']} × {_name(item['dish']['name'])}: ₹{item['line_total']} ({contents(item['dish'])})"
+        + ", can't be ordered right now" * bool(item["unavailable_reasons"])
+        for item in cart["items"]
+    ]
+    return "\n".join([*lines, f"Total: ₹{cart['total']}. Not ordered yet."])
+
+
 def preview_text(preview: dict[str, Any]) -> str:
     """What the user agrees to. Written by code from the server's figures, never by the model."""
     lines = [f"Here is your order from {_name(preview['restaurant']['name'])}:"]
