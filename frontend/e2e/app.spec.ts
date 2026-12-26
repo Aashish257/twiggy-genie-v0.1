@@ -496,3 +496,55 @@ test('a first visit causes no errors', async ({ page }) => {
   await expect(page.getByRole('button', { name: 'Sign in' })).toBeVisible()
   expect(errors).toEqual([])
 })
+
+test('the sign-in page works with the keyboard alone', async ({ page }) => {
+  await page.goto('/')
+  await page.getByLabel('Email').focus()
+  await page.keyboard.type('nobody@example.com')
+  await page.keyboard.press('Tab')
+  const password = page.getByLabel('Password')
+  await expect(password).toBeFocused()
+  await page.keyboard.type('some password')
+  await page.keyboard.press('Tab')
+  await expect(page.getByRole('button', { name: 'Show password' })).toBeFocused()
+  await page.keyboard.press('Space')
+  await expect(password).toHaveAttribute('type', 'text')
+  await expect(password).toHaveValue('some password')
+  await expect(page.getByRole('button', { name: 'Hide password' })).toBeFocused()
+
+  await page.keyboard.press('Tab')
+  await expect(page.getByRole('button', { name: 'Sign in' })).toBeFocused()
+  await page.keyboard.press('Tab')
+  const opener = page.getByRole('button', { name: 'Privacy & demo details' })
+  const details = page.getByRole('group', { name: 'Demo environment' })
+  await expect(opener).toBeFocused()
+  await expect(details).toBeHidden()
+  for (const leave of [
+    () => page.keyboard.press('Escape'),
+    async () => {
+      await page.keyboard.press('Tab')
+      await expect(page.getByRole('button', { name: 'Close details' })).toBeFocused()
+      await page.keyboard.press('Enter')
+    },
+  ]) {
+    await page.keyboard.press('Enter')
+    await expect(details).toBeVisible()
+    await expect(opener).toHaveAttribute('aria-expanded', 'true')
+    await leave()
+    await expect(details).toBeHidden()
+    await expect(opener).toBeFocused()
+  }
+  await page.keyboard.press('Tab')
+  await expect(page.getByRole('button', { name: 'Create an account' })).toBeFocused()
+  await page.keyboard.press('Enter')
+  await expect(page.getByRole('heading', { name: 'Tell us how you eat' })).toBeFocused()
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0)
+  await page.getByRole('button', { name: 'Sign in' }).press('Enter')
+  await expect(page.getByRole('heading', { name: 'Welcome back' })).toBeFocused()
+
+  // Enter sends the form, and the password is hidden again.
+  await password.focus()
+  await page.keyboard.press('Enter')
+  await expect(page.getByRole('alert')).toContainText('do not match')
+  await expect(password).toHaveAttribute('type', 'password')
+})

@@ -1,4 +1,4 @@
-import { useEffect, useRef, type ButtonHTMLAttributes, type ReactNode } from 'react'
+import { useEffect, useRef, type ComponentProps, type ReactNode } from 'react'
 import type { CartQuestion } from '../useCart.ts'
 import type { Dish } from '../types.ts'
 import { VEG_LABEL } from '../words.ts'
@@ -10,7 +10,7 @@ const LOOKS = {
   quiet: 'text-brand-strong underline underline-offset-4 hover:text-ink',
 }
 
-interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
+interface ButtonProps extends ComponentProps<'button'> {
   look?: keyof typeof LOOKS
   busy?: boolean
 }

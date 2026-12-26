@@ -20,6 +20,11 @@
   --color-caution: #7a4a00;
   --color-caution-soft: #fff3d9;
   --color-turmeric: #f0b02e;
+
+  /* Sign-in: the wall behind the food in assets/food.jpg, and the page beside it */
+  --color-cream: #fbe8d8;
+  --color-paper: #fffcf9;
+  --color-cocoa: #35150e;
 }
 
 @layer base {

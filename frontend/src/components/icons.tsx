@@ -53,6 +53,18 @@ export const CheckIcon = (props: IconProps) => (
 export const AlertIcon = (props: IconProps) => (
   <Icon d="M12 4 2.500 20h19L12 4Zm0 6v4m0 3v.01" {...props} />
 )
+export const InfoIcon = (props: IconProps) => (
+  <Icon d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Zm0-10v5m0-8v.01" {...props} />
+)
+export const CloseIcon = (props: IconProps) => (
+  <Icon d="m6 6 12 12M18 6 6 18" {...props} />
+)
+export const EyeIcon = ({ crossed, ...props }: IconProps & { crossed: boolean }) => (
+  <Icon
+    d={`M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12Zm9.500 3a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z${crossed ? 'M4 4l16 16' : ''}`}
+    {...props}
+  />
+)
 export const ClockIcon = (props: IconProps) => (
   <Icon d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Zm0-14v5l3 2" {...props} />
 )

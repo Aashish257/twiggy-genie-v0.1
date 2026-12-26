@@ -162,3 +162,39 @@ for (const [width, height] of [
     expect(await user.orders()).toHaveLength(1)
   })
 }
+
+for (const [width, height] of [
+  [320, 640],
+  [390, 664],
+  [768, 1024],
+  [1024, 768],
+  [1366, 768],
+  [1672, 941],
+]) {
+  test(`before signing in, the demo rules are in sight at ${width} x ${height}`, async ({ page }) => {
+    test.skip(test.info().project.name === (width < 700 ? 'desktop' : 'mobile'), 'one browser is enough')
+    await page.setViewportSize({ width, height })
+    await page.goto('/')
+    const demo = page.getByRole('region', { name: 'About this demo' })
+    const rules = demo.getByText('Simulated orders only').locator('..')
+    await expect(rules).toContainText('Use fictional details. Google Gemini may read your chat.')
+    await expect(rules).toBeInViewport({ ratio: 1 })
+    await expect(page.getByRole('button', { name: 'Sign in' })).toBeInViewport({ ratio: 1 })
+    // The photo has really loaded.
+    const photo = page.locator('main img[src*=food]')
+    await expect.poll(() => photo.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBe(872)
+    await check(page, `auth-${width}-sign-in`)
+    await demo.getByRole('button', { name: 'Privacy & demo details' }).click()
+    await expect(demo.getByRole('group', { name: 'Demo environment' })).toContainText('people may read them')
+    await check(page, `auth-${width}-details`)
+    await demo.getByRole('button', { name: 'Close details' }).click()
+    await expect(rules).toBeVisible()
+
+    await page.getByRole('button', { name: 'Create an account' }).click()
+    await expect(rules).toBeInViewport({ ratio: 1 })
+    await check(page, `auth-${width}-sign-up`)
+    await page.getByRole('button', { name: 'Create account' }).click()
+    await expect(page.getByLabel('Email')).toBeFocused()
+    await check(page, `auth-${width}-sign-up-errors`)
+  })
+}
