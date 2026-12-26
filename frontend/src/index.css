@@ -4,12 +4,12 @@
 @theme {
   --font-sans: 'Figtree Variable', system-ui, sans-serif;
 
-  --color-page: #f6f6f4;
+  --color-page: #fef7f2;
   --color-card: #ffffff;
-  --color-ink: #221c19;
-  --color-muted: #625a55;
-  --color-line: #dedbd6;
-  --color-control: #8a827c;
+  --color-ink: #2a1613;
+  --color-muted: #66544c;
+  --color-line: #ead9ce;
+  --color-control: #8f7a6f;
 
   --color-brand: #c2301c;
   --color-brand-strong: #9c2313;
@@ -21,7 +21,7 @@
   --color-caution-soft: #fff3d9;
   --color-turmeric: #f0b02e;
 
-  /* Sign-in: the wall behind the food in assets/food.jpg, and the page beside it */
+  /* The wall behind the food in assets/food.jpg, the lighter page beside it, and headings */
   --color-cream: #fbe8d8;
   --color-paper: #fffcf9;
   --color-cocoa: #35150e;
@@ -49,7 +49,7 @@
   }
 
   dialog::backdrop {
-    background: rgb(34 28 25 / 0.5);
+    background: rgb(42 22 19 / 0.5);
   }
 }
 

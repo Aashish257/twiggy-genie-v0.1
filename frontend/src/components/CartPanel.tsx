@@ -2,8 +2,10 @@ import { useState } from 'react'
 import type { CartActions } from '../useCart.ts'
 import type { Chat } from '../useChat.ts'
 import type { Profile } from '../types.ts'
+import { dishPhoto, PHOTO_NOTE } from '../photos.ts'
 import { ALLERGEN_NOTE, contents, count, problemText, rupees, statedRules } from '../words.ts'
-import { BagIcon } from './icons.tsx'
+import { DishPicture } from './DishPicture.tsx'
+import { BagIcon, ClockIcon } from './icons.tsx'
 import { Stepper } from './Stepper.tsx'
 import { Button, Notice, QuestionDialog, Spinner, VegMark } from './ui.tsx'
 
@@ -45,8 +47,8 @@ export function CartPanel({ actions, chat, profile, onChat }: Props) {
   if (cart.items.length === 0) {
     return (
       <div className="flex flex-col items-center py-10 text-center">
-        <BagIcon className="size-10 text-control" />
-        <p className="mt-3 font-semibold">Your cart is empty</p>
+        <BagIcon className="size-16 text-control" strokeWidth="1.700" />
+        <p className="mt-4 text-lg font-bold">Your cart is empty</p>
         <p className="mt-1 text-muted">Add a suggested dish, or tell Genie what you feel like.</p>
         {error && (
           <div className="mt-4 text-left">
@@ -61,21 +63,31 @@ export function CartPanel({ actions, chat, profile, onChat }: Props) {
 
   return (
     <div>
-      <p className="font-semibold">{cart.restaurant?.name}</p>
+      <p className="flex justify-between gap-3">
+        <span className="font-semibold">{cart.restaurant?.name}</span>
+        <span className="shrink-0 text-muted">{count(cart.item_count, 'item')}</span>
+      </p>
       <ul className="mt-2 divide-y divide-line">
         {cart.items.map(({ dish, quantity, line_total, unavailable_reasons }) => (
           <li key={dish.id} className="py-3">
-            <div className="flex items-start gap-2">
-              <span className="mt-1">
-                <VegMark type={dish.veg_type} />
-              </span>
+            <div className="flex items-start gap-3">
+              <DishPicture
+                name={dish.name}
+                photo={dishPhoto(dish.name)}
+                className="size-14 rounded-xl"
+              />
               <span className="min-w-0 grow">
-                {dish.name}
+                <span className="flex items-start gap-2">
+                  <span className="mt-1">
+                    <VegMark type={dish.veg_type} />
+                  </span>
+                  <span className="min-w-0 font-semibold">{dish.name}</span>
+                </span>
                 <span className="block text-sm text-muted">{contents(dish)}</span>
               </span>
               <span className="font-semibold tabular-nums">{rupees(line_total)}</span>
             </div>
-            <div className="mt-2 flex items-center justify-between gap-3 pl-6">
+            <div className="mt-2 flex items-center justify-between gap-3 pl-17">
               <span className="text-sm text-muted tabular-nums">{rupees(dish.price)} each</span>
               <Stepper
                 dish={dish}
@@ -118,14 +130,16 @@ export function CartPanel({ actions, chat, profile, onChat }: Props) {
         </Notice>
       )}
 
-      <dl className="mt-1 border-t border-line pt-3">
+      <dl className="mt-1 rounded-xl bg-brand-soft p-3">
         <div className="flex justify-between text-lg font-bold">
           <dt>Total</dt>
           <dd className="tabular-nums">{rupees(cart.total)}</dd>
         </div>
         {cart.eta_minutes !== null && (
           <div className="flex justify-between text-muted">
-            <dt>Delivery time</dt>
+            <dt className="flex items-center gap-1.5">
+              <ClockIcon className="size-4" /> Delivery time
+            </dt>
             <dd>about {cart.eta_minutes} min</dd>
           </div>
         )}
@@ -133,7 +147,10 @@ export function CartPanel({ actions, chat, profile, onChat }: Props) {
       {stated.length > 0 && (
         <p className="mt-1 text-sm text-muted">For this order: {stated.join(', ')}</p>
       )}
-      <p className="mt-1 text-sm text-muted">{ALLERGEN_NOTE}</p>
+      <p className="mt-2 text-sm text-muted">
+        {ALLERGEN_NOTE}
+        {cart.items.some(({ dish }) => dishPhoto(dish.name)) && ` ${PHOTO_NOTE}`}
+      </p>
       <Button
         className="mt-4 w-full"
         disabled={!cart.ready_for_preview || busyDish !== null}

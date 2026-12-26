@@ -27,7 +27,7 @@ export function PreviewCard({ preview, reply, current, cart, profile, chat }: Pr
       role="group"
       data-to-confirm={current || undefined}
       aria-label={current ? 'Order to confirm' : 'Earlier order summary'}
-      className={`rounded-xl border-2 bg-card ${current ? 'border-brand' : 'border-line'}`}
+      className={`max-w-2xl rounded-2xl border-2 bg-card ${current ? 'border-brand' : 'border-line'}`}
     >
       <header className="flex flex-wrap items-baseline justify-between gap-x-4 px-4 pt-4">
         <h3 className="text-lg font-bold">
@@ -115,7 +115,7 @@ export function PreviewCard({ preview, reply, current, cart, profile, chat }: Pr
 
         {current && (
           // Stays in sight on a small screen, while the order scrolls behind it.
-          <div className="sticky bottom-0 -mx-4 mt-2 border-t border-line bg-card px-4 py-2 sm:mt-3">
+          <div className="sticky bottom-0 -mx-4 mt-2 rounded-b-2xl border-t border-line bg-card px-4 py-2 sm:mt-3">
             {reply.uncertain ? (
               <Button
                 className="w-full"

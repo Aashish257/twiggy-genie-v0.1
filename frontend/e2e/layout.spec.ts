@@ -30,6 +30,15 @@ async function check(page: Page, name: string) {
   if (SHOTS) await page.screenshot({ path: `${SHOTS}/${test.info().project.name}-${name}.png` })
 }
 
+/** As on the public site, which also says who reads the chat. That takes more of the screen. */
+async function gemini(page: Page) {
+  await page.route('**/api/chat', async (route) => {
+    if (route.request().method() !== 'GET') return route.fallback()
+    const response = await route.fetch()
+    await route.fulfill({ response, json: { ...(await response.json()), cloud: ['Google Gemini'] } })
+  })
+}
+
 test('signed-out pages', async ({ page }) => {
   await page.goto('/')
   await page.getByRole('button', { name: 'Sign in' }).click()
@@ -49,6 +58,88 @@ test('empty pages', async ({ page, diner }) => {
     await user.go('Cart')
     await check(page, '06-empty-cart')
   }
+})
+
+for (const [width, height] of [
+  [320, 640],
+  [390, 664],
+  [844, 390],
+  [768, 1024],
+  [1024, 768],
+  [1366, 768],
+  [1672, 941],
+]) {
+  test(`the demo rules are at hand at ${width} x ${height}`, async ({ page, diner }) => {
+    test.skip(test.info().project.name === (width < 700 ? 'desktop' : 'mobile'), 'one browser is enough')
+    await page.setViewportSize({ width, height })
+    await gemini(page)
+    await diner({ diet: 'veg' })
+    const details = page.getByRole('group', { name: 'Demo environment' })
+    const openers = {
+      header: page.getByRole('banner').getByRole('button', { name: 'Demo · Simulated orders only' }),
+      chat: page.getByRole('main').getByRole('button', { name: 'Privacy & demo details' }),
+    }
+    const reads = page.getByText('Google Gemini reads your messages. Use fictional details only.')
+    await expect(reads).toBeInViewport({ ratio: 1 })
+    await expect(page.getByRole('heading', { name: 'What would you like to eat?' })).toBeInViewport({ ratio: 1 })
+    await check(page, `demo-${width}-welcome`)
+    for (const [place, opener] of Object.entries(openers)) {
+      await expect(opener).toBeInViewport({ ratio: 1 })
+      await opener.click()
+      await expect(details).toBeInViewport({ ratio: 1 })
+      await expect(details).toContainText('No food is delivered and nothing is paid')
+      await expect(details).toContainText('Google may keep the messages, and people may read them')
+      await expect(details).toContainText('Do not enter real personal details')
+      await expect(opener).toHaveAttribute('aria-expanded', 'true')
+      await check(page, `demo-${width}-${place}`)
+      await details.getByRole('button', { name: 'Close details' }).click()
+      await expect(details).toBeHidden()
+
+      // With the keyboard: open, go to the button inside, leave with Escape.
+      await opener.press('Enter')
+      await expect(details).toBeVisible()
+      await page.keyboard.press('Tab')
+      await expect(details.getByRole('button', { name: 'Close details' })).toBeFocused()
+      await page.keyboard.press('Escape')
+      await expect(details).toBeHidden()
+      await expect(opener).toBeFocused()
+    }
+    await openers.header.click()
+    await page.getByLabel('Message to Genie').click()
+    await expect(details).toBeHidden()
+  })
+}
+
+test('a photo only stands for the dish it shows', async ({ page, diner }) => {
+  await script('photo dosa', SEARCH, 'Which one?')
+  await script('photo upma', ADD[0], [['add_to_cart', { dish_id: 'D0003' }]], 'Added.')
+  const user = await diner({ diet: 'veg' })
+  const ideas = page.getByRole('main').getByRole('listitem')
+  await expect(ideas.filter({ hasText: 'masala dosa' }).locator('img[src*=dosa]')).toBeVisible()
+  await expect(ideas.filter({ hasText: 'quick' }).locator('img[src*=poha]')).toBeVisible()
+  await expect(page.getByText('Photos are examples')).toBeVisible()
+  for (const photo of await page.getByRole('main').locator('img').all())
+    expect(await photo.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth)).toBeGreaterThan(100)
+
+  await user.say('photo dosa')
+  const cards = page.getByRole('group', { name: 'Suggestions' }).getByRole('listitem')
+  await expect(cards.first()).toBeVisible()
+  for (const card of await cards.all()) {
+    const isDosa = /Masala Dosa/.test((await card.getByRole('heading').textContent())!)
+    await expect(card.locator('img')).toHaveCount(isDosa ? 1 : 0)
+  }
+  await user.say('photo upma')
+  await expect(page.getByText('Added.', { exact: true })).toBeVisible()
+  if (test.info().project.name === 'mobile') await user.go('Cart')
+  const upma = page.getByRole('listitem').filter({ hasText: 'Rava Upma' }).filter({ hasText: 'each' })
+  await expect(upma).toBeVisible()
+  await expect(upma.locator('img')).toHaveCount(0)
+})
+
+test('no peanuts are shown to someone who avoids them', async ({ page, diner }) => {
+  await diner({ diet: 'veg', allergens: ['peanut'] })
+  await expect(page.getByRole('button', { name: 'Something quick and not too spicy' })).toBeVisible()
+  await expect(page.locator('img[src*=poha]')).toHaveCount(0)
 })
 
 test('the steps of an order', async ({ page, diner }) => {
@@ -137,12 +228,7 @@ for (const [width, height] of [
   test(`the order can be placed without scrolling at ${width} x ${height}`, async ({ page, diner }) => {
     test.skip(test.info().project.name === 'desktop', 'phones only')
     await page.setViewportSize({ width, height })
-    // The public site also says who reads the chat, which takes more of the screen.
-    await page.route('**/api/chat', async (route) => {
-      if (route.request().method() !== 'GET') return route.fallback()
-      const response = await route.fetch()
-      await route.fulfill({ response, json: { ...(await response.json()), cloud: ['Google Gemini'] } })
-    })
+    await gemini(page)
     await script('phone order', ...ADD)
     const user = await diner()
     await user.say('phone order')

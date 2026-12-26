@@ -98,12 +98,12 @@ export const isActive = (status: string) => status !== 'DELIVERED' && status !==
 
 // Dishes that restaurants in each city really have: for everyone, then with meat
 const LOCAL: Record<string, [veg: string, alsoVeg: string, meat: string]> = {
-  Bengaluru: ['A masala dosa under ₹400', 'Paneer butter masala under ₹400', 'Butter chicken under ₹500'],
+  Bengaluru: ['A masala dosa under ₹400', 'Veg hakka noodles under ₹400', 'Butter chicken under ₹500'],
   Mumbai: ['A masala dosa under ₹400', 'Veg hakka noodles under ₹400', 'Chicken biryani under ₹500'],
   Delhi: ['Paneer butter masala under ₹400', 'Veg hakka noodles under ₹400', 'Butter chicken under ₹500'],
   Hyderabad: ['A masala dosa under ₹400', 'A veg thali under ₹500', 'Chicken biryani under ₹500'],
   Chennai: ['A masala dosa under ₹400', 'A veg thali under ₹500', 'Chicken biryani under ₹500'],
-  Pune: ['A masala dosa under ₹400', 'Paneer butter masala under ₹400', 'Butter chicken under ₹500'],
+  Pune: ['A masala dosa under ₹400', 'Veg hakka noodles under ₹400', 'Butter chicken under ₹500'],
 }
 
 export function ideas({ diet, city }: Profile): string[] {
@@ -113,8 +113,10 @@ export function ideas({ diet, city }: Profile): string[] {
   return diet === 'nonveg' ? [meat, veg, quick] : [veg, alsoVeg, quick]
 }
 
-export const orderInWords = ({ items, restaurant_name }: RememberedOrder) =>
-  `${items.map((item) => `${item.quantity} × ${item.name}`).join(', ')} from ${restaurant_name}`
+export const itemsInWords = ({ items }: RememberedOrder) =>
+  items.map((item) => `${item.quantity} × ${item.name}`).join(', ')
+
+export const orderInWords = (order: RememberedOrder) => `${itemsInWords(order)} from ${order.restaurant_name}`
 
 export const rupees = (amount: number) => `₹${amount.toLocaleString('en-IN')}`
 

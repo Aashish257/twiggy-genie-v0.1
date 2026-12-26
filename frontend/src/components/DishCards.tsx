@@ -1,7 +1,9 @@
 import { useState } from 'react'
 import type { CartActions } from '../useCart.ts'
 import type { ChatReply, FoundDish } from '../types.ts'
+import { dishPhoto, PHOTO_NOTE } from '../photos.ts'
 import { contents, rupees, spiceText } from '../words.ts'
+import { DishPicture } from './DishPicture.tsx'
 import { ClockIcon, PlusIcon, StarIcon } from './icons.tsx'
 import { Stepper } from './Stepper.tsx'
 import { Button, VegMark } from './ui.tsx'
@@ -24,6 +26,9 @@ export function DishCards({ reply, cart }: { reply: ChatReply; cart: CartActions
           <DishCard key={found.dish.id} found={found} reply={reply} cart={cart} />
         ))}
       </ul>
+      {dishes.some(({ dish }) => dishPhoto(dish.name)) && (
+        <p className="mt-2 text-sm text-muted">{PHOTO_NOTE}</p>
+      )}
       {hidden > 0 && (
         <Button look="quiet" className="mt-1 px-0!" onClick={() => setAll(true)}>
           Show {hidden} more
@@ -43,16 +48,21 @@ function DishCard({ found: { dish, restaurant }, reply, cart }: CardProps) {
   const quantity = cart.cart?.items.find((item) => item.dish.id === dish.id)?.quantity ?? 0
   const busy = cart.busyDish === dish.id
   return (
-    <li className="flex flex-col rounded-xl border border-line bg-card p-4">
-      <div className="flex items-start gap-2">
-        <span className="mt-1">
-          <VegMark type={dish.veg_type} />
-        </span>
-        <h4 className="min-w-0 font-semibold text-balance">{dish.name}</h4>
+    <li className="flex flex-col rounded-2xl border border-line bg-card p-4">
+      <div className="flex items-start gap-3">
+        <DishPicture name={dish.name} photo={dishPhoto(dish.name)} className="size-16 rounded-xl" />
+        <div className="min-w-0">
+          <div className="flex items-start gap-2">
+            <span className="mt-1">
+              <VegMark type={dish.veg_type} />
+            </span>
+            <h4 className="min-w-0 font-semibold text-balance">{dish.name}</h4>
+          </div>
+          <p className="mt-1 text-sm text-muted">
+            {restaurant.name}, {restaurant.cuisine}
+          </p>
+        </div>
       </div>
-      <p className="mt-1 text-sm text-muted">
-        {restaurant.name}, {restaurant.cuisine}
-      </p>
       <p className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted">
         <span className="inline-flex items-center gap-1">
           <StarIcon />

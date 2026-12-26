@@ -23,7 +23,7 @@ export function OrderCard({ order: given, actions }: { order: Order; actions: Or
   return (
     <article
       aria-label={`Order from ${order.restaurant_name}`}
-      className="overflow-hidden rounded-xl border border-line bg-card"
+      className="overflow-hidden rounded-2xl border border-line bg-card"
     >
       <header className={`px-4 py-3 ${cancelled ? 'bg-page' : 'bg-placed-soft text-placed'}`}>
         <h3 className="flex items-center gap-2 text-lg font-bold" aria-live="polite">
@@ -35,22 +35,24 @@ export function OrderCard({ order: given, actions }: { order: Order; actions: Or
         </p>
       </header>
       <div className="p-4">
-        <Timeline order={order} />
-        <ul className="mt-4 space-y-1 border-t border-line pt-3">
-          {order.items.map((item) => (
-            <li key={item.dish_id} className="flex justify-between gap-3">
-              <span>
-                {item.quantity} × {item.name}
-              </span>
-              <span className="tabular-nums">{rupees(item.line_total)}</span>
+        <div className="grid gap-4 md:grid-cols-2 md:gap-8">
+          <Timeline order={order} />
+          <ul className="space-y-1 border-t border-line pt-3 md:border-0 md:pt-0">
+            {order.items.map((item) => (
+              <li key={item.dish_id} className="flex justify-between gap-3">
+                <span>
+                  {item.quantity} × {item.name}
+                </span>
+                <span className="tabular-nums">{rupees(item.line_total)}</span>
+              </li>
+            ))}
+            <li className="flex justify-between gap-3 pt-1 font-bold">
+              <span>Total</span>
+              <span className="tabular-nums">{rupees(order.total)}</span>
             </li>
-          ))}
-          <li className="flex justify-between gap-3 pt-1 font-bold">
-            <span>Total</span>
-            <span className="tabular-nums">{rupees(order.total)}</span>
-          </li>
-        </ul>
-        <p className="mt-2 text-sm text-muted">Simulated order. No food is delivered and nothing is paid.</p>
+          </ul>
+        </div>
+        <p className="mt-3 text-sm text-muted">Simulated order. No food is delivered and nothing is paid.</p>
         <p className="mt-2 text-sm break-words text-muted">
           {cancelled ? 'Was going to' : 'Delivery to'}{' '}
           {[order.delivery_address, order.delivery_city].filter(Boolean).join(', ')}

@@ -7,10 +7,11 @@ import { useOrders } from '../useOrders.ts'
 import { count, isActive, ORDER_HEADLINES, rupees } from '../words.ts'
 import { CartPanel } from './CartPanel.tsx'
 import { ChatPanel } from './ChatPanel.tsx'
-import { BagIcon, ChatIcon, Logo, ReceiptIcon, UserIcon } from './icons.tsx'
+import { DemoPopover } from './DemoDetails.tsx'
+import { BagIcon, ChatIcon, InfoIcon, Logo, ReceiptIcon, UserIcon } from './icons.tsx'
 import { OrdersPage } from './OrdersPage.tsx'
 import { ProfilePage } from './ProfilePage.tsx'
-import { Button, DemoNotice, QuestionDialog } from './ui.tsx'
+import { Button, QuestionDialog } from './ui.tsx'
 
 const PAGES = [
   { path: '', label: 'Chat', title: 'Chat', Icon: ChatIcon },
@@ -110,26 +111,36 @@ export function Home({ profile, onProfile, onSignOut }: Props) {
   // Every scrolling area is `relative`. Otherwise the hidden labels in it (sr-only) lengthen the page.
   return (
     <div className="flex h-dvh flex-col">
-      <header className="flex min-h-16 shrink-0 items-center gap-4 border-b border-line bg-card px-4">
-        <a href="#/" className="flex min-h-11 items-center gap-2.5 text-lg font-bold">
+      <header className="flex min-h-16 shrink-0 items-center gap-2 border-b border-line bg-paper px-4 sm:gap-4 lg:min-h-18 lg:px-6">
+        <a href="#/" className="flex min-h-11 shrink-0 items-center gap-2.5 text-lg font-bold lg:text-xl">
           <Logo /> Twiggy Genie
         </a>
+        <section
+          aria-label="About this demo"
+          className="ml-auto border-line sm:ml-0 sm:border-l sm:pl-3"
+        >
+          <DemoPopover className="flex min-h-11 items-center gap-2 text-left text-xs leading-tight sm:text-sm">
+            <InfoIcon className="shrink-0 text-muted max-[22rem]:hidden" />
+            <span>
+              Demo · <span className="underline underline-offset-4">Simulated orders only</span>
+            </span>
+          </DemoPopover>
+        </section>
         <nav aria-label="Main" className="ml-auto hidden items-center gap-1 sm:flex">
           {links(
             'flex min-h-11 items-center gap-2 rounded-lg px-3 font-semibold text-muted hover:text-ink aria-[current]:bg-brand-soft aria-[current]:text-brand-strong',
           )}
         </nav>
       </header>
-      <DemoNotice className="shrink-0 border-b border-line bg-caution-soft px-4 py-1.5 [@media(max-height:28rem)]:hidden" />
 
       <div className="flex min-h-0 grow">
         <main className="flex min-h-0 min-w-0 grow flex-col">
           {/* The same gutter as the scrolling part below, so that both have one right edge. */}
           <div className="shrink-0 overflow-hidden [scrollbar-gutter:stable]">
             <div
-              className={`mx-auto flex w-full max-w-3xl items-center justify-between gap-3 px-4 ${path ? 'pt-6 pb-4' : 'min-h-11 pt-2'}`}
+              className={`mx-auto flex w-full max-w-4xl items-center justify-between gap-3 px-4 ${path ? 'pt-6 pb-4 sm:pt-8' : chat.exchanges?.length || active ? 'min-h-11 pt-2' : ''}`}
             >
-              <h1 ref={heading} tabIndex={-1} className={path ? 'text-2xl font-bold' : 'sr-only'}>
+              <h1 ref={heading} tabIndex={-1} className={path ? 'text-2xl font-bold tracking-tight sm:text-3xl' : 'sr-only'}>
                 {page.title}
               </h1>
               {!path && active && (
@@ -166,9 +177,9 @@ export function Home({ profile, onProfile, onSignOut }: Props) {
           </div>
           {path && (
             <div className="relative min-h-0 grow overflow-y-auto [scrollbar-gutter:stable]">
-              <div className="mx-auto max-w-3xl px-4 pb-8">
+              <div className="mx-auto max-w-4xl px-4 pb-8">
                 {path === 'cart' && (
-                  <div className="rounded-xl border border-line bg-card p-4">
+                  <div className="rounded-2xl border border-line bg-paper p-4 sm:p-6">
                     <CartPanel
                       actions={cart}
                       chat={chat}
@@ -197,9 +208,9 @@ export function Home({ profile, onProfile, onSignOut }: Props) {
         {path !== 'cart' && (
           <aside
             aria-labelledby="cart-title"
-            className="relative hidden w-88 shrink-0 overflow-y-auto border-l border-line bg-card p-5 lg:block"
+            className="relative hidden w-88 shrink-0 overflow-y-auto border-l border-line bg-paper p-6 lg:block 2xl:w-104"
           >
-            <h2 id="cart-title" className="mb-3 text-xl font-bold">
+            <h2 id="cart-title" className="mb-4 text-2xl font-bold tracking-tight">
               Your cart
             </h2>
             <CartPanel
@@ -215,7 +226,7 @@ export function Home({ profile, onProfile, onSignOut }: Props) {
       <nav
         aria-label="Main"
         // An open keyboard leaves too little height for this and the messages.
-        className="grid shrink-0 grid-cols-4 border-t border-line bg-card pb-[env(safe-area-inset-bottom)] sm:hidden [@media(max-height:28rem)]:hidden"
+        className="grid shrink-0 grid-cols-4 border-t border-line bg-paper pb-[env(safe-area-inset-bottom)] sm:hidden [@media(max-height:28rem)]:hidden"
       >
         {links(
           'flex min-h-14 flex-col items-center justify-center gap-0.5 text-sm font-semibold text-muted aria-[current]:text-brand-strong',

@@ -30,9 +30,9 @@ export function OrdersPage({ actions }: { actions: OrderActions }) {
         </p>
       )}
       {orders?.length === 0 && (
-        <div className="flex flex-col items-center py-12 text-center">
-          <ReceiptIcon className="size-10 text-control" />
-          <p className="mt-3 font-semibold">No orders yet</p>
+        <div className="flex flex-col items-center rounded-2xl border border-line bg-paper px-4 py-12 text-center">
+          <ReceiptIcon className="size-16 text-control" strokeWidth="1.700" />
+          <p className="mt-4 text-lg font-bold">No orders yet</p>
           <p className="mt-1 text-muted">Once you confirm an order, you can follow it here.</p>
           <a
             href="#/"

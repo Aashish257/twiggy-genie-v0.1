@@ -53,6 +53,17 @@ export const CheckIcon = (props: IconProps) => (
 export const AlertIcon = (props: IconProps) => (
   <Icon d="M12 4 2.500 20h19L12 4Zm0 6v4m0 3v.01" {...props} />
 )
+export const RepeatIcon = (props: IconProps) => (
+  <Icon d="M20 11a8 8 0 1 0-2 6.300M20 4v7h-7" {...props} />
+)
+const DISHES = {
+  bowl: 'M3 11h18a9 9 0 0 1-5 8v1H8v-1a9 9 0 0 1-5-8Zm6-3c-1-1.500 1-2.500 0-4m6 4c-1-1.500 1-2.500 0-4',
+  plate: 'M2.500 17h19M5 20h14M4.500 17a7.500 7.500 0 0 1 15 0M12 9.500V7',
+  sweet: 'M5 11h14l-2.500 9h-9L5 11Zm1 0a6 6 0 0 1 12 0M12 5V3',
+}
+export const DishIcon = ({ kind, ...props }: IconProps & { kind: keyof typeof DISHES }) => (
+  <Icon d={DISHES[kind]} {...props} />
+)
 export const InfoIcon = (props: IconProps) => (
   <Icon d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Zm0-10v5m0-8v.01" {...props} />
 )

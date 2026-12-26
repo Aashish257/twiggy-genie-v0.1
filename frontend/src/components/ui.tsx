@@ -51,16 +51,6 @@ export function Notice({ children, action }: { children: ReactNode; action?: Rea
   )
 }
 
-/** This is a demonstration. Nobody may take it for a real shop, or type in who they really are. */
-export function DemoNotice({ className = '' }: { className?: string }) {
-  return (
-    <section aria-label="About this demo" className={`text-sm text-caution ${className}`}>
-      <strong>Demo, orders are simulated.</strong> No food is delivered and nothing is paid. Do not enter
-      real personal details.
-    </section>
-  )
-}
-
 /** The square mark on Indian food packaging. Shape differs too, so colour is not needed. */
 export function VegMark({ type }: { type: Dish['veg_type'] }) {
   const color = { veg: 'text-[#17803d]', egg: 'text-[#a35c00]', nonveg: 'text-[#9b2c1c]' }[type]
