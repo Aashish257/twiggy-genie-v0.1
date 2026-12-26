@@ -342,7 +342,7 @@ test('a dish that no longer fits is marked, and a similar one is offered', async
   await page.getByLabel('Jain').check()
   await page.getByRole('button', { name: 'Save changes' }).click()
   await expect(page.getByText('Saved. Genie uses this')).toBeVisible()
-  if (test.info().project.name === 'mobile') await user.go('Cart')
+  await user.go('Cart')
   await expect(page.getByText('Does not fit your diet')).toBeVisible()
   await expect(page.getByRole('button', { name: 'Review order' })).toBeDisabled()
   await page.getByRole('button', { name: 'Find something similar' }).click()

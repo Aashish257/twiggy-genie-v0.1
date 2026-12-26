@@ -94,6 +94,16 @@ export const ORDER_HEADLINES: Record<string, string> = {
   CANCELLED: 'Order cancelled',
 }
 
+/** The same in a word or two, for the label on an order */
+export const ORDER_LABELS: Record<string, string> = {
+  PLACED: 'Order placed',
+  ACCEPTED: 'Accepted',
+  PREPARING: 'Preparing',
+  OUT_FOR_DELIVERY: 'On the way',
+  DELIVERED: 'Delivered',
+  CANCELLED: 'Order cancelled',
+}
+
 export const isActive = (status: string) => status !== 'DELIVERED' && status !== 'CANCELLED'
 
 // Dishes that restaurants in each city really have: for everyone, then with meat

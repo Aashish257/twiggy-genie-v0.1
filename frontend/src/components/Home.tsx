@@ -89,8 +89,8 @@ export function Home({ profile, onProfile, onSignOut }: Props) {
         key={to}
         href={`#/${to}`}
         aria-current={to === path ? 'page' : undefined}
-        // On a wide screen the cart is always visible.
-        className={`${className} ${to === 'cart' ? 'lg:hidden' : ''}`}
+        // On a wide screen the cart is beside the chat.
+        className={`${className} ${to === 'cart' && !path ? 'lg:hidden' : ''}`}
       >
         <span className="relative">
           <Icon />
@@ -121,7 +121,7 @@ export function Home({ profile, onProfile, onSignOut }: Props) {
         >
           <DemoPopover className="flex min-h-11 items-center gap-2 text-left text-xs leading-tight sm:text-sm">
             <InfoIcon className="shrink-0 text-muted max-[22rem]:hidden" />
-            <span>
+            <span className="text-balance">
               Demo · <span className="underline underline-offset-4">Simulated orders only</span>
             </span>
           </DemoPopover>
@@ -205,7 +205,7 @@ export function Home({ profile, onProfile, onSignOut }: Props) {
             </div>
           )}
         </main>
-        {path !== 'cart' && (
+        {!path && (
           <aside
             aria-labelledby="cart-title"
             className="relative hidden w-88 shrink-0 overflow-y-auto border-l border-line bg-paper p-6 lg:block 2xl:w-104"

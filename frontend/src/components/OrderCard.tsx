@@ -1,8 +1,11 @@
 import { useState } from 'react'
 import type { Order } from '../types.ts'
 import type { OrderActions } from '../useOrders.ts'
-import { clock, dayAndTime, ORDER_HEADLINES, ORDER_STAGES, rupees } from '../words.ts'
-import { CheckIcon } from './icons.tsx'
+import { dishPhoto } from '../photos.ts'
+import { clock, dayAndTime, isActive, ORDER_LABELS, ORDER_STAGES, rupees } from '../words.ts'
+import { DemoPopover } from './DemoDetails.tsx'
+import { DishPicture } from './DishPicture.tsx'
+import { CheckIcon, PinIcon } from './icons.tsx'
 import { Button, Notice, QuestionDialog } from './ui.tsx'
 
 /** A placed order, with the status that the backend reports */
@@ -20,59 +23,89 @@ export function OrderCard({ order: given, actions }: { order: Order; actions: Or
     setCancelling(false)
   }
 
+  const [first] = order.items
+  const photo = first && dishPhoto(first.name)
+
   return (
+    // Its own width decides the layout, because the same card is in the chat and on the orders page.
     <article
       aria-label={`Order from ${order.restaurant_name}`}
-      className="overflow-hidden rounded-2xl border border-line bg-card"
+      className="@container rounded-2xl border border-line bg-card"
     >
-      <header className={`px-4 py-3 ${cancelled ? 'bg-page' : 'bg-placed-soft text-placed'}`}>
-        <h3 className="flex items-center gap-2 text-lg font-bold" aria-live="polite">
-          {!cancelled && <CheckIcon className="shrink-0" />}
-          {ORDER_HEADLINES[order.status] ?? order.status}
-        </h3>
-        <p className="text-sm">
-          {order.restaurant_name}, {dayAndTime(order.placed_at)}
-        </p>
-      </header>
-      <div className="p-4">
-        <div className="grid gap-4 md:grid-cols-2 md:gap-8">
-          <Timeline order={order} />
-          <ul className="space-y-1 border-t border-line pt-3 md:border-0 md:pt-0">
-            {order.items.map((item) => (
-              <li key={item.dish_id} className="flex justify-between gap-3">
-                <span>
-                  {item.quantity} × {item.name}
-                </span>
-                <span className="tabular-nums">{rupees(item.line_total)}</span>
-              </li>
-            ))}
-            <li className="flex justify-between gap-3 pt-1 font-bold">
-              <span>Total</span>
-              <span className="tabular-nums">{rupees(order.total)}</span>
-            </li>
-          </ul>
-        </div>
-        <p className="mt-3 text-sm text-muted">Simulated order. No food is delivered and nothing is paid.</p>
-        <p className="mt-2 text-sm break-words text-muted">
-          {cancelled ? 'Was going to' : 'Delivery to'}{' '}
-          {[order.delivery_address, order.delivery_city].filter(Boolean).join(', ')}
-        </p>
-        {problem && (
-          <div className="mt-3">
-            <Notice>{problem}</Notice>
+      <div className="grid grid-cols-[auto_minmax(0,1fr)] gap-4 p-4 @2xl:gap-x-6 @2xl:p-6">
+        <DishPicture
+          name={first?.name ?? ''}
+          photo={photo}
+          className="size-16 rounded-xl @2xl:row-span-2 @2xl:size-32"
+        />
+        <header className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
+          <div className="min-w-0">
+            <p className="text-lg leading-snug font-bold break-words @2xl:text-xl">
+              {order.restaurant_name}
+            </p>
+            <p className="text-sm text-muted">{dayAndTime(order.placed_at)}</p>
           </div>
-        )}
-        {order.can_cancel && (
-          <Button
-            look="secondary"
-            className="mt-4"
-            busy={cancelling}
-            onClick={() => setAsking(true)}
+          <h3
+            aria-live="polite"
+            className={`rounded-full px-3 py-1 text-sm font-bold ${
+              cancelled
+                ? 'bg-line text-ink'
+                : isActive(order.status)
+                  ? 'bg-placed text-white'
+                  : 'bg-placed-soft text-placed'
+            }`}
           >
-            Cancel order
-          </Button>
-        )}
+            {ORDER_LABELS[order.status] ?? order.status} · simulated
+          </h3>
+        </header>
+        <ul className="col-span-2 space-y-2 @2xl:col-span-1 @2xl:col-start-2">
+          {order.items.map((item) => (
+            <li key={item.dish_id} className="flex justify-between gap-4">
+              <span className="min-w-0">
+                {item.quantity} × {item.name}
+                {item.quantity > 1 && (
+                  <span className="block text-sm text-muted tabular-nums">
+                    {rupees(item.unit_price)} each
+                  </span>
+                )}
+              </span>
+              <span className="tabular-nums">{rupees(item.line_total)}</span>
+            </li>
+          ))}
+          <li className="flex items-baseline justify-between gap-4 border-t border-line pt-2 font-bold">
+            <span>Total</span>
+            <span className="text-xl tabular-nums">{rupees(order.total)}</span>
+          </li>
+        </ul>
       </div>
+
+      <div className="mx-4 border-y border-line py-4 @2xl:mx-6 @2xl:py-6">
+        <Timeline order={order} />
+      </div>
+
+      <footer className="space-y-3 p-4 @2xl:px-6">
+        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
+          <p className="flex min-w-0 gap-2">
+            <PinIcon className="mt-0.5 size-5 shrink-0 text-brand" />
+            <span className="min-w-0 break-words">
+              {cancelled ? 'Was going to' : 'Delivery to'}{' '}
+              {[order.delivery_address, order.delivery_city].filter(Boolean).join(', ')}
+            </span>
+          </p>
+          {order.can_cancel && (
+            <Button look="secondary" busy={cancelling} onClick={() => setAsking(true)}>
+              Cancel order
+            </Button>
+          )}
+        </div>
+        {problem && <Notice>{problem}</Notice>}
+        <div className="text-sm text-muted">
+          Simulated order. No food is delivered and nothing is paid.{photo && ' The photo is an example.'}{' '}
+          <DemoPopover className="-my-3 inline-flex min-h-11 items-center text-brand-strong underline underline-offset-4 hover:text-ink">
+            Privacy & demo details
+          </DemoPopover>
+        </div>
+      </footer>
       {asking && (
         <QuestionDialog
           onClose={() => setAsking(false)}
@@ -88,6 +121,7 @@ export function OrderCard({ order: given, actions }: { order: Order; actions: Or
   )
 }
 
+/** Downwards on a narrow card, sideways on a wide one */
 function Timeline({ order }: { order: Order }) {
   const times = new Map(order.history.map((entry) => [entry.status, entry.at]))
   const stages =
@@ -98,7 +132,7 @@ function Timeline({ order }: { order: Order }) {
         ]
       : ORDER_STAGES
   return (
-    <ol aria-label="Order progress">
+    <ol aria-label="Order progress" className="@2xl:flex">
       {stages.map((stage, index) => {
         const at = times.get(stage.status)
         const now = stage.status === order.status
@@ -107,17 +141,17 @@ function Timeline({ order }: { order: Order }) {
           <li
             key={stage.status}
             aria-current={now ? 'step' : undefined}
-            className="relative flex gap-3 pb-3 last:pb-0"
+            className="relative flex gap-3 pb-3 last:pb-0 @2xl:flex-1 @2xl:flex-col @2xl:items-center @2xl:gap-0 @2xl:pb-0 @2xl:text-center"
           >
             {!last && (
               <span
                 aria-hidden="true"
-                className={`absolute top-5 bottom-0 left-[9px] w-0.5 ${times.has(stages[index + 1].status) ? 'bg-placed' : 'bg-line'}`}
+                className={`absolute top-5 bottom-0 left-[9px] w-0.5 @2xl:top-[13px] @2xl:bottom-auto @2xl:left-1/2 @2xl:h-0.5 @2xl:w-full ${times.has(stages[index + 1].status) ? 'bg-placed' : 'bg-line'}`}
               />
             )}
             <span
               aria-hidden="true"
-              className={`relative mt-0.5 grid size-5 shrink-0 place-items-center rounded-full ${
+              className={`relative mt-0.5 grid size-5 shrink-0 place-items-center rounded-full @2xl:mt-0 @2xl:mb-2 @2xl:size-7 ${
                 !at
                   ? 'border-2 border-line bg-card'
                   : stage.status === 'CANCELLED'
@@ -125,13 +159,13 @@ function Timeline({ order }: { order: Order }) {
                     : 'bg-placed text-white'
               }`}
             >
-              {at && <CheckIcon className="size-3.5" strokeWidth="3" />}
+              {at && <CheckIcon className="size-3.5 @2xl:size-4" strokeWidth="3" />}
             </span>
             <span className={now ? 'font-bold' : at ? '' : 'text-muted'}>
               {stage.label}
               {!at && <span className="sr-only"> (not yet)</span>}
             </span>
-            {at && <time className="ml-auto text-sm text-muted tabular-nums">{clock(at)}</time>}
+            {at && <time className="mt-0.5 ml-auto text-sm text-muted tabular-nums @2xl:mt-0 @2xl:ml-0">{clock(at)}</time>}
           </li>
         )
       })}

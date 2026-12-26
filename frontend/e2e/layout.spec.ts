@@ -284,3 +284,100 @@ for (const [width, height] of [
     await check(page, `auth-${width}-sign-up-errors`)
   })
 }
+
+/** An order as the server sends it, after its first steps */
+function order(id: string, restaurant_name: string, steps: string[], dish = 'Mysore Masala Dosa', quantity = 1) {
+  return {
+    order_id: id,
+    status: steps.at(-1),
+    can_cancel: steps.length < 3 && !steps.includes('CANCELLED'),
+    restaurant_name,
+    items: [{ dish_id: dish, name: dish, unit_price: 343, quantity, line_total: 343 * quantity }],
+    total: 343 * quantity,
+    delivery_address: '12 Example Road',
+    delivery_city: 'Mumbai',
+    placed_at: '2026-12-25T18:39:00+05:30',
+    history: steps.map((status, minute) => ({ status, at: `2026-12-25T18:4${minute}:00+05:30` })),
+  }
+}
+const DELIVERED = ['PLACED', 'ACCEPTED', 'PREPARING', 'OUT_FOR_DELIVERY', 'DELIVERED']
+
+for (const [width, height] of [
+  [320, 640],
+  [390, 844],
+  [820, 1180],
+  [1024, 768],
+  [1672, 941],
+]) {
+  test(`orders in every state at ${width} x ${height}`, async ({ page, diner }) => {
+    test.skip(test.info().project.name === (width < 700 ? 'desktop' : 'mobile'), 'one browser is enough')
+    await page.setViewportSize({ width, height })
+    const items = [
+      order('a', 'Active Cafe', ['PLACED', 'ACCEPTED'], 'Mysore Masala Dosa', 2),
+      order('b', 'Delivered Cafe', DELIVERED, 'Rava Upma (Large)'),
+      order('c', 'Cancelled Cafe', ['PLACED', 'CANCELLED']),
+    ]
+    await page.route('**/api/orders', (route) => route.fulfill({ json: { items, total: items.length } }))
+    await page.route('**/api/orders/events', () => {}) // Stays open, and nothing moves.
+    await page.route('**/api/orders/a/cancel', (route) =>
+      route.fulfill({ status: 409, json: { detail: 'Too late', reasons: ['too_late_to_cancel'] } }),
+    )
+    const user = await diner()
+    await user.go('Orders')
+    const card = (name: string) => page.getByRole('article', { name: `Order from ${name} Cafe` })
+
+    await expect(card('Active').getByRole('heading')).toHaveText('Accepted · simulated')
+    await expect(card('Active')).toContainText('2 × Mysore Masala Dosa')
+    await expect(card('Active')).toContainText('₹343 each')
+    await expect(card('Active')).toContainText('Total₹686')
+    await expect(card('Active').locator('[aria-current=step]')).toContainText('Accepted')
+    await expect(card('Active').locator('img')).toHaveCount(1)
+    await expect(card('Delivered').getByRole('heading')).toHaveText('Delivered · simulated')
+    await expect(card('Delivered').getByText('(not yet)')).toHaveCount(0)
+    await expect(card('Delivered').locator('img')).toHaveCount(0) // There is no photo of an upma.
+    await expect(card('Cancelled').getByRole('heading')).toHaveText('Order cancelled · simulated')
+    await expect(card('Cancelled').getByRole('listitem').filter({ hasText: 'Delivered' })).toHaveCount(0)
+    await expect(page.getByRole('button', { name: 'Cancel order' })).toHaveCount(1)
+    for (const name of ['Active', 'Delivered', 'Cancelled']) {
+      await expect(card(name)).toContainText('Simulated order. No food is delivered and nothing is paid.')
+      const steps = card(name).getByRole('list', { name: 'Order progress' }).getByRole('listitem')
+      const [first, second] = [(await steps.nth(0).boundingBox())!, (await steps.nth(1).boundingBox())!]
+      if (width < 700) expect(second.y, name).toBeGreaterThanOrEqual(first.y + first.height - 1)
+      else expect([second.y, second.x > first.x], name).toEqual([first.y, true])
+    }
+    await check(page, `orders-${width}`)
+
+    // The last card can be reached, and the page itself does not move.
+    await card('Cancelled').getByRole('button', { name: 'Privacy & demo details' }).click()
+    await expect(page.getByRole('group', { name: 'Demo environment' })).toBeInViewport({ ratio: 1 })
+    await check(page, `orders-${width}-details`)
+    await page.keyboard.press('Escape')
+    expect(await page.evaluate(() => document.documentElement.scrollHeight - innerHeight)).toBe(0)
+
+    // The server decides if an order can still be cancelled.
+    await card('Active').getByRole('button', { name: 'Cancel order' }).click()
+    await page.getByRole('dialog').getByRole('button', { name: 'Cancel order' }).click()
+    await expect(card('Active').getByRole('alert')).toContainText('already gone too far')
+    await expect(card('Active').getByRole('heading')).toHaveText('Accepted · simulated')
+  })
+}
+
+test('the cart is beside the chat only, and one step away elsewhere', async ({ page, diner }) => {
+  const user = await diner()
+  await user.api('POST', '/cart/items', { dish_id: 'D0001', quantity: 1 })
+  await page.reload()
+  const beside = page.getByRole('complementary')
+  const wide = test.info().project.name === 'desktop'
+  if (wide) await expect(beside).toBeVisible()
+  else await expect(beside).toBeHidden()
+  for (const name of ['Orders', 'Profile']) {
+    await user.go(name)
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(`Your ${name.toLowerCase()}`)
+    await expect(beside).toHaveCount(0)
+    await expect(page.getByRole('navigation').getByRole('link', { name: /Cart.*1 item/ })).toBeVisible()
+    await user.go('Cart')
+    await expect(page.getByRole('button', { name: 'Review order' })).toBeVisible()
+  }
+  await user.go('Chat')
+  if (wide) await expect(beside.getByRole('button', { name: 'Review order' })).toBeVisible()
+})
