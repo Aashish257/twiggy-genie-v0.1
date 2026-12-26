@@ -33,27 +33,26 @@ export function OrderMemory({ profile, memory, onProfile }: Props) {
     attempt(async () => onProfile(await request<Profile>('PATCH', '/profile', { remember_orders })))
 
   return (
-    <section
-      aria-labelledby="memory-title"
-      className="mt-6 rounded-2xl border border-line bg-card p-5 sm:p-6"
-    >
-      <h2 id="memory-title" className="text-lg font-bold">
+    <section aria-labelledby="memory-title">
+      <h2 id="memory-title" className="text-xl font-bold">
         Order memory
       </h2>
-      <label className="mt-1 flex min-h-11 items-center gap-3 font-semibold">
+      <label className="mt-1 flex min-h-11 items-center justify-between gap-4 font-semibold">
+        Let Genie use my past orders
         <input
           type="checkbox"
+          role="switch"
           checked={enabled}
           disabled={busy}
           aria-describedby="memory-hint"
           onChange={(event) => void change(event.target.checked)}
-          className="size-5 shrink-0 accent-brand"
+          className="relative h-7 w-12 shrink-0 cursor-pointer appearance-none rounded-full bg-control transition-colors duration-150 before:absolute before:top-1 before:left-1 before:size-5 before:rounded-full before:bg-white before:transition-transform before:duration-150 checked:bg-brand checked:before:translate-x-5 disabled:cursor-not-allowed disabled:opacity-55 forced-colors:appearance-auto"
         />
-        Let Genie use my past orders
       </label>
-      <p id="memory-hint" className="max-w-prose text-muted">
+      <p id="memory-hint" className="max-w-prose text-sm text-muted">
         Then you can say "my usual" in the chat. Genie still checks your diet, allergies and budget,
         and asks before it orders. Your diet and allergies are never changed by this.
+        The switch works at once, without saving.
       </p>
       {problem && (
         <div className="mt-3">

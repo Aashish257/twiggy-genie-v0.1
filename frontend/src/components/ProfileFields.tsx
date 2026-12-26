@@ -2,8 +2,9 @@ import type { ReactNode } from 'react'
 import type { ProfileDraft } from '../profile.ts'
 import { ALLERGENS, CITIES, DIETS } from '../words.ts'
 
+// The scroll margin keeps the label in sight when the page jumps to a mistake.
 const INPUT =
-  'block min-h-11 w-full rounded-lg border border-control bg-card px-3 py-2 aria-invalid:border-2 aria-invalid:border-brand'
+  'block scroll-my-24 min-h-11 w-full rounded-lg border border-control bg-card px-3 py-2 placeholder:text-muted aria-invalid:border-2 aria-invalid:border-brand'
 
 interface FieldProps {
   id: string
@@ -56,12 +57,22 @@ interface Props {
 const CHOICE =
   'flex min-h-11 items-center gap-3 rounded-lg border border-control bg-card px-3 py-2 has-checked:border-brand has-checked:bg-brand-soft has-checked:ring-1 has-checked:ring-brand has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-ink'
 
-export function ProfileFields({ draft, errors, onChange }: Props) {
+/** All of them in one column, for a new account */
+export function ProfileFields(props: Props) {
+  return (
+    <>
+      <FoodFields {...props} />
+      <DeliveryFields {...props} />
+    </>
+  )
+}
+
+export function FoodFields({ draft, onChange }: Omit<Props, 'errors'>) {
   return (
     <>
       <fieldset>
         <legend className="font-semibold">What do you eat?</legend>
-        <div className="mt-1.5 grid gap-2 sm:grid-cols-2">
+        <div className="mt-1.5 grid gap-2 min-[24rem]:grid-cols-2">
           {DIETS.map((diet) => (
             <label key={diet.value} className={CHOICE}>
               <input
@@ -73,7 +84,7 @@ export function ProfileFields({ draft, errors, onChange }: Props) {
                 className="size-4 shrink-0 accent-brand"
               />
               <span>
-                {diet.label}
+                <span className="font-semibold">{diet.label}</span>
                 <span className="block text-sm text-muted">{diet.hint}</span>
               </span>
             </label>
@@ -81,8 +92,10 @@ export function ProfileFields({ draft, errors, onChange }: Props) {
         </div>
       </fieldset>
       <fieldset>
-        <legend className="font-semibold">Anything to avoid?</legend>
-        <p className="text-sm text-muted">Dishes that list these are never suggested or ordered.</p>
+        <legend className="font-semibold">Allergens to avoid?</legend>
+        <p className="text-sm text-muted">
+          Dishes that list these are never suggested or ordered. This is based on what the menus list.
+        </p>
         <div className="mt-1.5 flex flex-wrap gap-2">
           {ALLERGENS.map((allergen) => (
             <label key={allergen.value} className={CHOICE}>
@@ -103,6 +116,13 @@ export function ProfileFields({ draft, errors, onChange }: Props) {
           ))}
         </div>
       </fieldset>
+    </>
+  )
+}
+
+export function DeliveryFields({ draft, errors, onChange }: Props) {
+  return (
+    <>
       <Field id="city" label="City" error={errors.city}>
         {(props) => (
           <select
@@ -122,11 +142,13 @@ export function ProfileFields({ draft, errors, onChange }: Props) {
           </select>
         )}
       </Field>
-      <Field id="address" label="Delivery address (optional, made up)" error={errors.address}>
+      <Field id="address" label="Demo delivery address (optional)" error={errors.address}>
         {(props) => (
           <input
             {...props}
-            autoComplete="street-address"
+            // The browser must not offer the real address.
+            autoComplete="off"
+            placeholder="Enter a made-up address"
             maxLength={500}
             value={draft.address}
             onChange={(event) => onChange({ address: event.target.value })}
@@ -135,7 +157,7 @@ export function ProfileFields({ draft, errors, onChange }: Props) {
       </Field>
       <Field
         id="default_budget"
-        label="Usual budget for an order, in rupees (optional)"
+        label="Usual budget for an order in ₹ (optional)"
         hint="We ask for your approval before an order goes over it."
         error={errors.default_budget}
       >
@@ -143,6 +165,7 @@ export function ProfileFields({ draft, errors, onChange }: Props) {
           <input
             {...props}
             inputMode="numeric"
+            placeholder="Enter an amount"
             value={draft.budget}
             onChange={(event) => onChange({ budget: event.target.value })}
           />

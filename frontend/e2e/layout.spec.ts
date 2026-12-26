@@ -76,7 +76,7 @@ for (const [width, height] of [
     await diner({ diet: 'veg' })
     const details = page.getByRole('group', { name: 'Demo environment' })
     const openers = {
-      header: page.getByRole('banner').getByRole('button', { name: 'Demo · Simulated orders only' }),
+      header: page.getByRole('banner').getByRole('button', { name: /^Demo mode.*Simulated orders only$/ }),
       chat: page.getByRole('main').getByRole('button', { name: 'Privacy & demo details' }),
     }
     const reads = page.getByText('Google Gemini reads your messages. Use fictional details only.')
@@ -381,3 +381,79 @@ test('the cart is beside the chat only, and one step away elsewhere', async ({ p
   await user.go('Chat')
   if (wide) await expect(beside.getByRole('button', { name: 'Review order' })).toBeVisible()
 })
+
+for (const [width, height] of [
+  [320, 640],
+  [390, 844],
+  [820, 1180],
+  [1024, 768],
+  [1672, 941],
+]) {
+  test(`the profile at ${width} x ${height}`, async ({ page, diner }) => {
+    test.skip(test.info().project.name === (width < 700 ? 'desktop' : 'mobile'), 'one browser is enough')
+    await page.setViewportSize({ width, height })
+    const user = await diner({ diet: 'veg', city: 'Mumbai' })
+    await user.go('Profile')
+    // The rules come before the first field, and are in sight.
+    const rules = page.getByRole('region', { name: 'Before you fill this in' })
+    await expect(rules).toContainText('Simulated orders only. Use made-up details.')
+    await expect(rules).toBeInViewport({ ratio: 1 })
+    expect((await rules.boundingBox())!.y).toBeLessThan((await page.getByLabel('Jain').boundingBox())!.y)
+    await expect(page.getByRole('complementary')).toHaveCount(0)
+    await rules.getByRole('button', { name: 'Privacy & demo details' }).click()
+    await expect(page.getByRole('group', { name: 'Demo environment' })).toContainText('people may read them')
+    await check(page, `profile-${width}-details`)
+    await page.keyboard.press('Escape')
+
+    const [food, delivery] = await Promise.all(
+      ['Food preferences', 'Delivery & budget'].map((name) => page.getByRole('heading', { name }).boundingBox()),
+    )
+    if (width >= 1024) expect(delivery!.y).toBe(food!.y)
+    else expect(delivery!.y).toBeGreaterThan(food!.y + 200)
+
+    // A mistake is shown where it is, even if the button is far below.
+    const budget = page.getByLabel(/Usual budget/)
+    await budget.fill('12.5')
+    await page.getByRole('button', { name: 'Save changes' }).click()
+    await expect(budget).toBeFocused()
+    await expect(budget).toBeInViewport({ ratio: 1 })
+    await expect(page.getByText('Usual budget for an order')).toBeInViewport({ ratio: 1 })
+    await expect(page.getByText('Enter whole rupees')).toBeVisible()
+    await check(page, `profile-${width}-error`)
+    expect((await user.api('GET', '/profile')).default_budget).toBe(null)
+
+    await budget.fill('450')
+    await page.getByLabel('Eggetarian').check()
+    await page.getByLabel('Peanut').check()
+    await page.getByLabel('Shellfish').check()
+    await page.getByLabel('Shellfish').uncheck()
+    await page.getByLabel(/address/).fill('12 Example Road')
+    await page.getByRole('button', { name: 'Save changes' }).click()
+    const saved = page.getByText('Saved. Genie uses this from now on.')
+    await expect(saved).toBeInViewport({ ratio: 1 })
+    const wanted = { diet: 'eggetarian', allergens: ['peanut'], city: 'Mumbai', address: '12 Example Road', default_budget: 450 }
+    expect(await user.api('GET', '/profile')).toMatchObject(wanted)
+
+    // The switch works at once, also with the keyboard, and keeps what is not saved yet.
+    await page.getByLabel('Jain').check()
+    const memory = page.getByRole('switch', { name: 'Let Genie use my past orders' })
+    await expect(memory).not.toBeChecked()
+    await memory.press('Space')
+    await expect(memory).toBeChecked()
+    await expect(page.getByText('Nothing is remembered yet.')).toBeVisible()
+    await expect(page.getByLabel('Jain')).toBeChecked()
+    expect(await user.api('GET', '/profile')).toMatchObject({ ...wanted, remember_orders: true })
+    await check(page, `profile-${width}-saved`)
+
+    await page.reload()
+    await expect(page.getByLabel('Eggetarian')).toBeChecked()
+    await expect(page.getByLabel('Peanut')).toBeChecked()
+    await expect(page.getByLabel('Shellfish')).not.toBeChecked()
+    await expect(budget).toHaveValue('450')
+    await expect(memory).toBeChecked()
+    await page.getByRole('button', { name: 'Sign out' }).click()
+    await expect(page.getByRole('heading', { name: 'Welcome back' })).toBeVisible()
+    await page.reload()
+    await expect(page.getByRole('heading', { name: 'Welcome back' })).toBeVisible()
+  })
+}

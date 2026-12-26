@@ -82,6 +82,8 @@ export function Home({ profile, onProfile, onSignOut }: Props) {
     document.title = page.path ? `${page.title}, Twiggy Genie` : 'Twiggy Genie'
   }, [page])
   const items = cart.cart?.item_count ?? 0
+  // Two columns of settings need more room than a list or a chat.
+  const width = path === 'profile' ? 'max-w-6xl' : 'max-w-4xl'
   const active = orders.orders?.find((order) => isActive(order.status))
   const links = (className: string) =>
     PAGES.map(({ path: to, label, Icon }) => (
@@ -121,8 +123,10 @@ export function Home({ profile, onProfile, onSignOut }: Props) {
         >
           <DemoPopover className="flex min-h-11 items-center gap-2 text-left text-xs leading-tight sm:text-sm">
             <InfoIcon className="shrink-0 text-muted max-[22rem]:hidden" />
-            <span className="text-balance">
-              Demo · <span className="underline underline-offset-4">Simulated orders only</span>
+            <span>
+              <span className="block font-semibold xl:inline">Demo mode</span>
+              <span className="hidden xl:inline"> · </span>
+              <span className="underline underline-offset-4">Simulated orders only</span>
             </span>
           </DemoPopover>
         </section>
@@ -138,7 +142,7 @@ export function Home({ profile, onProfile, onSignOut }: Props) {
           {/* The same gutter as the scrolling part below, so that both have one right edge. */}
           <div className="shrink-0 overflow-hidden [scrollbar-gutter:stable]">
             <div
-              className={`mx-auto flex w-full max-w-4xl items-center justify-between gap-3 px-4 ${path ? 'pt-6 pb-4 sm:pt-8' : chat.exchanges?.length || active ? 'min-h-11 pt-2' : ''}`}
+              className={`mx-auto flex w-full ${width} items-center justify-between gap-3 px-4 ${path ? `pt-6 sm:pt-8 ${path === 'profile' ? 'pb-1' : 'pb-4'}` : chat.exchanges?.length || active ? 'min-h-11 pt-2' : ''}`}
             >
               <h1 ref={heading} tabIndex={-1} className={path ? 'text-2xl font-bold tracking-tight sm:text-3xl' : 'sr-only'}>
                 {page.title}
@@ -177,7 +181,7 @@ export function Home({ profile, onProfile, onSignOut }: Props) {
           </div>
           {path && (
             <div className="relative min-h-0 grow overflow-y-auto [scrollbar-gutter:stable]">
-              <div className="mx-auto max-w-4xl px-4 pb-8">
+              <div className={`mx-auto ${width} px-4 pb-8`}>
                 {path === 'cart' && (
                   <div className="rounded-2xl border border-line bg-paper p-4 sm:p-6">
                     <CartPanel
