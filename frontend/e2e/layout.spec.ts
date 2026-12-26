@@ -89,7 +89,7 @@ for (const [width, height] of [
       await expect(details).toBeInViewport({ ratio: 1 })
       await expect(details).toContainText('No food is delivered and nothing is paid')
       await expect(details).toContainText('Google may keep the messages, and people may read them')
-      await expect(details).toContainText('Do not enter real personal details')
+      await expect(details).toContainText('Your email is only for signing in')
       await expect(opener).toHaveAttribute('aria-expanded', 'true')
       await check(page, `demo-${width}-${place}`)
       await details.getByRole('button', { name: 'Close details' }).click()
@@ -263,7 +263,7 @@ for (const [width, height] of [
     await page.goto('/')
     const demo = page.getByRole('region', { name: 'About this demo' })
     const rules = demo.getByText('Simulated orders only').locator('..')
-    await expect(rules).toContainText('Use fictional details. Google Gemini may read your chat.')
+    await expect(rules).toContainText('Google Gemini may read your chat.')
     await expect(rules).toBeInViewport({ ratio: 1 })
     await expect(page.getByRole('button', { name: 'Sign in' })).toBeInViewport({ ratio: 1 })
     // The photo has really loaded.

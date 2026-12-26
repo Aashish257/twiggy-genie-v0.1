@@ -107,7 +107,7 @@ At most 10 Gemini requests, and invented accounts only. The first three steps us
 2. `evals/qa/run_mcp_15.py --url https://HOST --out FILE`: 15 of 15, about a minute.
 3. `evals/qa/check_catalog.py --url https://HOST --few --out FILE`: 177 searches, 0 wrong, some minutes.
 4. `evals/live/check_release.py https://HOST --out FILE`: "show me more", "compare these", "the cheapest", a late "yes", and biryani in Bengaluru. The script counts the model requests and stops before 10.
-5. By hand, without the model: open the site, sign up with a made-up address, add a dish, confirm it, and cancel it.
+5. By hand, without the model: open the site, sign up, add a dish, confirm it, and cancel it.
 
 If a step fails: in Render, choose the earlier deploy and **Rollback**. The database schema is the same.
 
@@ -164,7 +164,7 @@ These results are from earlier milestones and were not repeated. An independent 
 **Search**
 
 - "Veg biryani" finds only dishes with "Veg" in their name, 19 of 37 in Mumbai. "Vegetarian biryani", or the diet in the profile, finds all.
-- On the live site, sign-up accepts only made-up email addresses, on purpose (`DEMO_EMAILS_ONLY`).
+- Sign-up accepts any valid email address. Addresses are not verified, and there is no password reset.
 
 **Food and safety**
 

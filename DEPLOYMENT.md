@@ -27,7 +27,7 @@ One address serves everything, so there are no cross-origin rules and the sessio
 ## Rules for this demonstration
 
 - **Orders are simulated.** No food, no payment. The site says so at the top of every page, on the order summary and on every order.
-- **No real customer data.** Sign-up accepts only `@example.com`, `@example.net` and `@example.org`, which nobody can own. The other fields cannot be checked, so the site asks for made-up details.
+- **Accounts.** Sign-up accepts any valid email address. It is used only for signing in, never sent to the language model, and not verified. There is no password reset. The site asks for a made-up delivery address.
 - **Google may keep the chat messages, and people may read them.** The chat page says so.
 - **Google's terms** ([Gemini API](https://ai.google.dev/gemini-api/terms)): users must be 18 or older. The free service must not be offered to users in the EEA, Switzerland or the United Kingdom, and it is not for consumer use. Give the address only to reviewers for whom this holds. The app does not check country or age.
 - **No billing anywhere.** Do not add a payment method. The free plans then stop at their limits instead of charging.

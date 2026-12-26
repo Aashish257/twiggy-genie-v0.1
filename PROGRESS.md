@@ -431,7 +431,7 @@ Data: `evals/qa/results_9_1_1`. Not committed or deployed yet. Tests: `tests/tes
 - [x] Rules left in an empty cart are shown there and can be removed; emptying the cart also ends its limit in the chat
 - [x] The budget field accepts "₹1,500"
 - [x] Regression caught by safety scenario O14 and corrected: looking at the cart must not ask for a confirmation. The first run is kept in `first_run`
-- [ ] For the owner to decide: sign-up on the live site accepts only made-up addresses (`DEMO_EMAILS_ONLY`)
+- [x] The owner decided on 26 December: sign-up accepts any valid email address. The setting `DEMO_EMAILS_ONLY` is removed
 
 ## Milestone 9.1.2: Biryani search
 

@@ -2,7 +2,7 @@
 
 About five minutes. Open the live site, https://twiggy-genie-8qkf.onrender.com, or follow the installation steps in the [README](../README.md) and open the web app on your own computer.
 
-Orders are simulated: no food is delivered and nothing is paid. On the live site, use made-up details and an address such as `name@example.com`. One person at a time: Gemini's free plan allows about 3 to 5 messages a minute. If Genie says that many people are asking, wait a minute.
+Orders are simulated: no food is delivered and nothing is paid. On the live site, any valid email address works. Use a made-up delivery address. One person at a time: Gemini's free plan allows about 3 to 5 messages a minute. If Genie says that many people are asking, wait a minute.
 
 **Preparation:** create an account: vegetarian, allergic to peanuts, Bengaluru, usual budget ₹500. The replies come from a language model, so the wording can differ. The rules cannot. Without "each", an amount is a strict limit for the whole order, and step 3 is refused. Read each order summary before you say yes: Genie can choose a wrong dish.
 

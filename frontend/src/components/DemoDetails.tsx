@@ -15,7 +15,7 @@ function DemoFacts({ titleId }: { titleId: string }) {
       <ul className="mt-1 list-disc space-y-1 pl-4">
         <li>Orders are simulated. No food is delivered and nothing is paid.</li>
         <li>Google Gemini may process your chat. Google may keep the messages, and people may read them.</li>
-        <li>Do not enter real personal details. Make up a name, an address and an email.</li>
+        <li>Your email is only for signing in, and Gemini never gets it. Do not write private details in the chat.</li>
       </ul>
     </>
   )
@@ -44,8 +44,8 @@ export function DemoDetails({ className = '' }: { className?: string }) {
         <InfoIcon className="shrink-0 text-muted" />
         <div>
           <p>
-            <strong className="font-semibold">Demo · Simulated orders only.</strong> Use fictional
-            details. Google Gemini may read your chat.
+            <strong className="font-semibold">Demo · Simulated orders only.</strong> Google
+            Gemini may read your chat.
           </p>
           <Button
             ref={opener}

@@ -27,18 +27,6 @@ def _client_address(request: Request) -> str:
     return str(ip_network((address, 64), strict=False)) if address.version == 6 else str(address)
 
 
-DEMO_DOMAINS = ("example.com", "example.net", "example.org")  # reserved, nobody can own them
-
-
-def _refuse_real_email(email: str) -> None:
-    if get_auth_settings().demo_emails_only and email.rpartition("@")[2] not in DEMO_DOMAINS:
-        text = "This is a public demo. Make up an address that ends in @example.com."
-        raise HTTPException(
-            status.HTTP_422_UNPROCESSABLE_CONTENT,
-            [{"type": "demo_email", "loc": ["body", "email"], "msg": text}],
-        )
-
-
 def _enforce(limiter: RateLimiter, key: str) -> None:
     if not limiter.allow(key):
         _too_many()
@@ -58,7 +46,6 @@ def signup(
     body: SignupRequest, request: Request, response: Response, session: DbSession
 ) -> TokenResponse:
     _enforce(rate_limit.signups, _client_address(request))
-    _refuse_real_email(body.email)
     try:
         user_id = users.register(session, body.email, body.password, body.profile)
     except users.EmailTaken:

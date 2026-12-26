@@ -91,8 +91,6 @@ class AuthSettings(BaseSettings):
     eval_token_expire_minutes: int = Field(default=1440, gt=0)
     # Turn off only for local development without HTTPS.
     session_cookie_secure: bool = True
-    # For a public demonstration: accounts need an address that cannot belong to anybody.
-    demo_emails_only: bool = False
     # Behind a proxy, every request seems to come from the proxy. This names the header in which it
     # reports the visitor. Set it only if the proxy replaces whatever visitors send themselves.
     client_ip_header: str = ""

@@ -37,7 +37,7 @@ export function AuthPage({ expired, onSignedIn }: Props) {
     if (busy) return
     const found: Record<string, string> = joining ? checkProfile(profile) : {}
     if (!/^\S+@\S+\.\S+$/.test(email.trim()))
-      found.email = 'Enter your email address, like name@example.com.'
+      found.email = 'Enter a valid email address.'
     if (!password) found.password = 'Enter your password.'
     else if (joining && password.length < 8) found.password = 'Use at least 8 characters.'
     setErrors(found)
@@ -128,7 +128,7 @@ export function AuthPage({ expired, onSignedIn }: Props) {
             <Field
               id="email"
               label="Email"
-              hint={joining ? 'Make one up, like name@example.com. You must be 18 or older.' : undefined}
+              hint={joining ? 'You must be 18 or older.' : undefined}
               error={errors.email}
             >
               {(props) => (
@@ -137,7 +137,7 @@ export function AuthPage({ expired, onSignedIn }: Props) {
                   className={`${props.className} h-12 placeholder:text-muted sm:h-13`}
                   type="email"
                   autoComplete="email"
-                  placeholder="name@example.com"
+                  placeholder="Your email address"
                   value={email}
                   onChange={(event) => setEmail(event.target.value)}
                 />

@@ -23,7 +23,6 @@ os.environ.update(
     GROQ_API_KEY="",
     WEB_DIR="",
     CLIENT_IP_HEADER="",
-    DEMO_EMAILS_ONLY="false",
     GEMINI_USAGE_IN_DATABASE="false",
     CHAT_MESSAGES_PER_DAY="0",
 )

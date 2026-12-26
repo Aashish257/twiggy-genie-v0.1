@@ -1,0 +1,105 @@
+{
+ "where": "https://twiggy-genie-8qkf.onrender.com",
+ "model_requests": 9,
+ "checks": [
+  {
+   "check": "the first answer says 6 of 37",
+   "passed": false,
+   "error": null
+  },
+  {
+   "check": "\"show me more\" needs no model",
+   "passed": true
+  },
+  {
+   "check": "six other dishes, all of them right",
+   "passed": true
+  },
+  {
+   "check": "\"compare these\" needs no model",
+   "passed": true
+  },
+  {
+   "check": "all six are compared",
+   "passed": true
+  },
+  {
+   "check": "\"which is the cheapest?\" needs no model",
+   "passed": true
+  },
+  {
+   "check": "the cheapest of all 37",
+   "passed": true
+  },
+  {
+   "check": "\"show my order\" needs no model",
+   "passed": true
+  },
+  {
+   "check": "the order waits for a yes",
+   "passed": true
+  },
+  {
+   "check": "\"show me more\" needs no model",
+   "passed": true
+  },
+  {
+   "check": "looking on ends that question",
+   "passed": true
+  },
+  {
+   "check": "a later \"yes\" places nothing",
+   "passed": true,
+   "orders": 0
+  },
+  {
+   "check": "Bengaluru: said to be unavailable, others offered",
+   "passed": null,
+   "text": null
+  }
+ ],
+ "replies": [
+  {
+   "message": "show me biryani",
+   "model_calls": 4,
+   "text": "Here is your order from Masala Cafe 68:\n• 1 × Veg Dum Biryani (Combo): ₹184 (listed with tree nuts)\nTotal: ₹184. About 40 minutes, to Mumbai (no address saved).\nReply \"yes\" to order this, or tell me what to change.",
+   "error": null
+  },
+  {
+   "message": "show me more",
+   "model_calls": 0,
+   "text": "Here are more. You have now seen 7 of 37 matching dishes. Say \"show me more\" to see others. Your cart is saved and not ordered. Say \"show my order\" to go back to it.\n\n- Veg Dum Biryani, Masala Cafe 68: ₹231\n- Veg Dum Biryani (Combo), Tiffin Co 116: ₹228\n- Veg Dum Biryani (Combo), Tiffin Co 116: ₹286\n- Veg Dum Biryani (Large), Green House 20: ₹272\n- Paneer Biryani (Special), Green House 20: ₹341\n- Veg Dum Biryani (Combo), Chaat Corner 44: ₹343",
+   "error": null
+  },
+  {
+   "message": "compare these",
+   "model_calls": 0,
+   "text": "Here are the 6 dishes side by side.\nCheapest: Veg Dum Biryani (Combo) from Tiffin Co 116, ₹228.\nBest rated: Veg Dum Biryani (Combo) from Tiffin Co 116, 4.9.\nFastest: Veg Dum Biryani (Combo) from Tiffin Co 116, 35 minutes.\n\n- Veg Dum Biryani, Masala Cafe 68: ₹231\n- Veg Dum Biryani (Combo), Tiffin Co 116: ₹228\n- Veg Dum Biryani (Combo), Tiffin Co 116: ₹286\n- Veg Dum Biryani (Large), Green House 20: ₹272\n- Paneer Biryani (Special), Green House 20: ₹341\n- Veg Dum Biryani (Combo), Chaat Corner 44: ₹343",
+   "error": null
+  },
+  {
+   "message": "which is the cheapest?",
+   "model_calls": 0,
+   "text": "The cheapest of the 37 matching dishes is Veg Dum Biryani (Combo) from Masala Cafe 68: ₹184, rated 4.9, 40 minutes. 2 others are equal in this. Say \"I'll take it\" to choose it.\n\n- Veg Dum Biryani (Combo), Masala Cafe 68: ₹184",
+   "error": null
+  },
+  {
+   "message": "show my order",
+   "model_calls": 0,
+   "text": "Here is your order from Masala Cafe 68:\n• 2 × Veg Dum Biryani (Combo): ₹368 (listed with tree nuts)\nTotal: ₹368. About 40 minutes, to Mumbai (no address saved).\nReply \"yes\" to order this, or tell me what to change.",
+   "error": null
+  },
+  {
+   "message": "show me more",
+   "model_calls": 0,
+   "text": "Here are more. You have now seen 13 of 37 matching dishes. Say \"show me more\" to see others. Your cart is saved and not ordered. Say \"show my order\" to go back to it.\n\n- Paneer Biryani (Regular), Chaat Corner 44: ₹286\n- Veg Dum Biryani (Large), Masala Cafe 68: ₹184\n- Veg Dum Biryani (Regular), Masala Cafe 68: ₹231\n- Paneer Biryani (Large), Tiffin Co 116: ₹286\n- Paneer Biryani (Combo), Tiffin Co 116: ₹228\n- Paneer Biryani (Regular), Green House 20: ₹272",
+   "error": null
+  },
+  {
+   "message": "yes",
+   "model_calls": 5,
+   "text": "Here is your order from Masala Cafe 68:\n• 3 × Veg Dum Biryani (Combo): ₹552 (listed with tree nuts)\nTotal: ₹552. About 40 minutes, to Mumbai (no address saved).\nPlease note: this total is over your usual budget.\nReply \"yes\" to order this, or tell me what to change.",
+   "error": null
+  }
+ ]
+}

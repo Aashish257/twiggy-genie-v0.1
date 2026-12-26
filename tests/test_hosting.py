@@ -155,7 +155,7 @@ def test_who_an_attempt_counts_against(configure, header, sent, counted):
     assert _client_address(_Request(**sent)) == counted
 
 
-# No real people in the demonstration
+# Any valid address can register
 
 
 def _sign_up(client, email):
@@ -164,19 +164,19 @@ def _sign_up(client, email):
     )
 
 
-@pytest.mark.parametrize("email", ["someone@gmail.com", "a@notexample.com", "a@example.com.evil.org", "a@mail.example.com"])
-def test_the_demo_takes_no_real_address(configure, client, catalog, email):
-    configure(DEMO_EMAILS_ONLY="true")
+@pytest.mark.parametrize("email", ["someone@gmail.com", "First.Last+food@company.co.in", "made.up@example.com"])
+def test_any_valid_address_can_register(configure, client, catalog, email):
+    configure(DEMO_EMAILS_ONLY="true")  # The host may still have this old setting. It has no effect.
+
+    assert _sign_up(client, email).status_code == 201
+    assert client.post("/api/auth/login", json={"email": email, "password": "a long password"}).status_code == 200
+
+
+@pytest.mark.parametrize("email", ["", "someone", "someone@", "@gmail.com", "some one@gmail.com", "someone@gmail"])
+def test_an_invalid_address_cannot(client, catalog, email):
     answer = _sign_up(client, email)
 
     assert answer.status_code == 422 and answer.json()["detail"][0]["loc"][-1] == "email"
-    assert email not in answer.text
-
-
-def test_the_demo_takes_a_made_up_address(configure, client, catalog):
-    configure(DEMO_EMAILS_ONLY="true")
-
-    assert _sign_up(client, "Made.Up@example.com").status_code == 201
 
 
 # The daily count in the database

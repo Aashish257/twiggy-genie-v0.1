@@ -5,9 +5,10 @@ test('sign up, sign out and sign in, with a session that scripts cannot read', a
   page,
   context,
 }) => {
-  const email = `${randomUUID()}@example.com`
+  const email = `${randomUUID()}@mail.twiggy-test.in` // Any valid address will do.
   await page.goto('/')
   await page.getByRole('button', { name: 'Create an account' }).click()
+  await expect(page.getByText(/example\.com|make one up/i)).toHaveCount(0)
   await page.getByRole('button', { name: 'Create account' }).click()
   await expect(page.getByLabel('Email')).toBeFocused()
   await expect(page.getByText('Choose your city.')).toBeVisible()

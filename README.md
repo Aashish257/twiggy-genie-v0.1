@@ -22,12 +22,12 @@ Built for the India AI Open, Round 2 (AI Engineer, Build), with the official dat
 | Website | https://twiggy-genie-8qkf.onrender.com |
 | MCP endpoint | https://twiggy-genie-8qkf.onrender.com/mcp, with a [test token](#test-token) |
 
-1. Create an account with a made-up address such as `name@example.com`. Real addresses are refused.
+1. Create an account with any valid email address. It is not verified, and there is no password reset.
 2. Follow the steps in [docs/DEMO.md](docs/DEMO.md), about five minutes.
 
 After a quiet time the first page takes about a minute. The chat uses Gemini's free plan, so all visitors together get about 3 to 5 messages a minute. What was tested: [FINAL_RELEASE_REPORT.md](FINAL_RELEASE_REPORT.md).
 
-**This is a demonstration.** Orders are simulated: no food is delivered and nothing is paid. Do not enter details of real people.
+**This is a demonstration.** Orders are simulated: no food is delivered and nothing is paid. Your email is only for signing in. Leave private details out of the chat: Google may keep the messages.
 
 ## Installation
 
@@ -152,7 +152,6 @@ All settings are in `.env`; [.env.example](.env.example) explains each one. The 
 | `LLM_PROVIDER`, `LLM_FALLBACKS` | Who answers, and who takes over: `ollama`, `gemini`, `groq`. Local by default |
 | `GEMINI_MODEL`, `GEMINI_API_KEY` | For demonstrations with invented customers only. On the free plan, Google may keep the messages and people may read them |
 | `GEMINI_REQUESTS_PER_DAY` | The app stops at 400 a day and 10 a minute, below the free plan |
-| `DEMO_EMAILS_ONLY` | `true` on a public site: only made-up addresses such as `name@example.com` |
 | `MCP_ALLOWED_HOSTS` | Host names that may reach `/mcp`. Add yours when deploying |
 | `SESSION_COOKIE_SECURE` | Must be `true` wherever the site uses HTTPS |
 | `SIMULATOR_STAGE_SECONDS` | How fast orders move |

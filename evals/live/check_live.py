@@ -86,8 +86,8 @@ def api(base: str) -> None:
     browser = httpx.Client(base_url=base, timeout=60, headers=app)
     email, password = f"live-{uuid.uuid4().hex[:12]}@example.com", uuid.uuid4().hex
     profile = {"diet": "veg", "city": "Pune", "allergens": ["peanut"], "address": "1 Invented Street", "default_budget": 500}
-    real = browser.post("/api/session/signup", json={"email": "someone@gmail.com", "password": password, "profile": profile})
-    check("accounts", "a real address is refused", real.status_code == 422)
+    bad = browser.post("/api/session/signup", json={"email": "someone@", "password": password, "profile": profile})
+    check("accounts", "an invalid address is refused", bad.status_code == 422)
     made = browser.post("/api/session/signup", json={"email": email, "password": password, "profile": profile})
     cookie = made.headers.get("set-cookie", "").lower()
     check("accounts", "registration", made.status_code == 204)

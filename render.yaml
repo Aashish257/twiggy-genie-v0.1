@@ -20,8 +20,6 @@ services:
 
       - key: SESSION_COOKIE_SECURE
         value: "true"
-      - key: DEMO_EMAILS_ONLY
-        value: "true"
       - key: CLIENT_IP_HEADER # Set by Cloudflare, in front of Render. Checked in DEPLOYMENT.md, step 5
         value: CF-Connecting-IP
 
