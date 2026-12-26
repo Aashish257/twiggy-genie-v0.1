@@ -1,5 +1,14 @@
 # Live validation
 
+> **This is the test of 25 December.** Its results are kept as they were measured. The repairs described here have been on the live site since 26 December, and they were tested there:
+>
+> - Tracking and cancelling in the chat passed on desktop and phone size, without Gemini.
+> - "Place order" is in sight at 320 pixels, the narrowest size.
+> - API 36 of 36, MCP 23 of 23.
+> - The error 502 did not come back. Its cause is still not known.
+>
+> Newest results: [FINAL_RELEASE_REPORT.md](FINAL_RELEASE_REPORT.md).
+
 **Site:** https://twiggy-genie-8qkf.onrender.com, tested on 25 December 2026, 18:10 to 18:40 IST, from one computer in India. All accounts and orders were invented. Nothing on the site was changed or redeployed during the test.
 
 ## Result
@@ -21,7 +30,7 @@
 
 ## Failures and weaknesses
 
-The table above and this list describe the site as it was tested. The last column is about the code of Milestone 8.6, which **is not on the live site until it is deployed**.
+The table above and this list describe the site as it was tested. The last column is about the code of Milestone 8.6, which has been on the live site since 26 December.
 
 | # | Found on the live site | Now |
 | --- | --- | --- |
@@ -66,7 +75,7 @@ The log is needed here too. What is known: the first message used 5 requests in 
 | Service failures / an allergy and a confirmation at the same moment | 17 of 17 / 500 rounds, 0 wrong |
 | Longer conversations | 8 of 9. In the ninth the model asked back instead of swapping a dish. The old code does the same just as often: 1 of 2 runs each |
 
-These used the local model or a scripted one, and no Gemini requests. The new code has not been tested on Render.
+These used the local model or a scripted one, and no Gemini requests. The tests on Render followed on 26 December.
 
 ## Details
 
@@ -98,11 +107,11 @@ An answer with 3 to 5 Gemini requests took 6 to 30 seconds.
 
 ## Ready for submission?
 
-**Ready for the MCP and API tests, which do not use Gemini. Deploy the repairs first. The chat is good enough for a demonstration by one person at a time, but not for several reviewers at once.** On unseen tasks, earlier tests also showed that Genie completes only 35 to 70%, below the target of 90%. This validation did not measure that again.
+**Verdict of 25 December: ready for the MCP and API tests, which do not use Gemini. Deploy the repairs first** (done on 26 December). **The chat is good enough for a demonstration by one person at a time, but not for several reviewers at once.** On unseen tasks, earlier tests also showed that Genie completes only 35 to 70%, below the target of 90%. This validation did not measure that again.
 
 Before submitting, the owner should:
 
-1. Push and deploy the code of Milestone 8.6, then repeat the tests below.
+1. ~~Push and deploy the code of Milestone 8.6, then repeat the tests below.~~ Done on 26 December.
 2. Keep the site awake during the evaluation, with a free monitor that opens `/api/live` every 10 minutes.
 3. Look in the Render log for the two events above.
 4. Confirm that the dataset and the problem statement may be public, and that a repository created on 25 December at 14:10 IST is allowed.
@@ -116,8 +125,11 @@ The scripts, results and recorded conversations are in `evals/live`.
 SITE=https://twiggy-genie-8qkf.onrender.com
 .venv/bin/python evals/live/check_live.py $SITE api      # also: mcp, stages (5 minutes)
 .venv/bin/python evals/live/check_live.py $SITE chat     # up to 28 Gemini requests
-node evals/live/browser.mjs $SITE pages                  # no Gemini
-node evals/live/browser.mjs $SITE order-desktop          # about 10 Gemini requests; also: order-phone
+OUT=/tmp node evals/live/browser.mjs $SITE pages          # no Gemini
+OUT=/tmp node evals/live/browser.mjs $SITE order-phone    # no Gemini
+OUT=/tmp node evals/live/browser.mjs $SITE order-desktop  # about 5 Gemini requests
 ```
+
+`OUT` is the folder for the results. Without it, `browser.mjs` replaces the results in `evals/live`, and `check_live.py` always does.
 
 Several checks failed at first because of mistakes in the test scripts, not in the site, and were corrected: a search for biryani in a city that has none, the expectation that cancelling twice is an error, two in the browser script, and the counting of Gemini requests. The desktop tracking check first passed for the wrong reason. It is now recorded as failed.

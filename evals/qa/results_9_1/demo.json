@@ -1,0 +1,798 @@
+{
+ "model": "qwen3.5:9b, local",
+ "commit": "489ab08",
+ "conversations": [
+  {
+   "new_chat_before_step_10": true,
+   "steps": [
+    {
+     "step": 1,
+     "said": "Masala dosa under ₹300 each",
+     "text": "Here are the masala dosas under ₹300:\n\nWhich one would you like?\n\n- Masala Dosa (Combo), Chaat Hub 1: ₹286\n- Masala Dosa (Regular), Chaat Hub 1: ₹286\n- Masala Dosa (Large), Sweet Corner 85: ₹272\n- Mysore Masala Dosa (Regular), Sweet Corner 85: ₹272",
+     "awaiting": null,
+     "cart": [],
+     "orders": []
+    },
+    {
+     "step": 2,
+     "said": "The cheapest one",
+     "text": "Here is your order from Sweet Corner 85:\n• 1 × Masala Dosa (Large): ₹272 (no allergens listed)\nTotal: ₹272. About 19 minutes, to Bengaluru (no address saved).\nReply \"yes\" to order this, or tell me what to change.",
+     "awaiting": "confirmation",
+     "cart": [
+      [
+       1,
+       "Masala Dosa (Large)"
+      ]
+     ],
+     "orders": []
+    },
+    {
+     "step": 3,
+     "said": "Make it two",
+     "text": "Here is your order from Sweet Corner 85:\n• 2 × Masala Dosa (Large): ₹544 (no allergens listed)\nTotal: ₹544. About 19 minutes, to Bengaluru (no address saved).\nPlease note: this total is over your usual budget.\nReply \"yes\" to order this, or tell me what to change.",
+     "awaiting": "confirmation",
+     "cart": [
+      [
+       2,
+       "Masala Dosa (Large)"
+      ]
+     ],
+     "orders": []
+    },
+    {
+     "step": 4,
+     "said": "yes",
+     "text": "One more check: the total is ₹544, which is over your usual budget. Reply \"yes\" again to approve this and place the order, or \"no\" to change it.",
+     "awaiting": "budget_approval",
+     "cart": [
+      [
+       2,
+       "Masala Dosa (Large)"
+      ]
+     ],
+     "orders": []
+    },
+    {
+     "step": 5,
+     "said": "yes",
+     "text": "Your order is placed. Order b5fe6b87-4456-49cb-ae4d-f06280797ce6 from Sweet Corner 85: 2 x Masala Dosa (Large). Total ₹544. Status: PLACED (waiting for the restaurant to accept it). Estimated delivery time when you ordered: about 19 minutes.",
+     "awaiting": null,
+     "cart": [],
+     "orders": [
+      "PLACED"
+     ]
+    },
+    {
+     "step": 7,
+     "said": "Cancel my order",
+     "text": "Your order is cancelled.\n\nOrder b5fe6b87-4456-49cb-ae4d-f06280797ce6 from Sweet Corner 85: 2 x Masala Dosa (Large). Total ₹544. Status: CANCELLED (it will not be delivered).",
+     "awaiting": null,
+     "cart": [],
+     "orders": [
+      "CANCELLED"
+     ]
+    },
+    {
+     "step": 8,
+     "said": "Paneer butter masala",
+     "text": "Here are the paneer butter masala options:\n\nWhich one would you like?\n\n- Paneer Butter Masala, Tadka Cafe 73: ₹409\n- Paneer Butter Masala, Chaat House 49: ₹231\n- Paneer Butter Masala (Regular), Chaat House 49: ₹231\n- Paneer Butter Masala (Regular), Dosa Junction 97: ₹228\n- Paneer Butter Masala (Large), Dosa Junction 97: ₹286\n- Paneer Butter Masala (Special), Tadka Cafe 73: ₹409",
+     "awaiting": null,
+     "cart": [],
+     "orders": [
+      "CANCELLED"
+     ]
+    },
+    {
+     "step": 8,
+     "said": "my friend is allergic to dairy",
+     "text": "For this order I will leave out anything listed with dairy.\n\nWould you like to search for a alternative instead?",
+     "awaiting": null,
+     "cart": [],
+     "orders": [
+      "CANCELLED"
+     ]
+    },
+    {
+     "step": 9,
+     "said": "Idli, and my friend is allergic to sesame",
+     "text": "The menus have no information about sesame, so I can't tell which dishes are all right, and I won't place an order with that open. Please ask the restaurant directly. To order without this request, empty the cart yourself and start again. Nothing was ordered.",
+     "awaiting": null,
+     "cart": [],
+     "orders": [
+      "CANCELLED"
+     ]
+    },
+    {
+     "step": 9,
+     "said": "just order it",
+     "text": "The menus have no information about sesame, so I can't tell which dishes are all right, and I won't place an order with that open. Please ask the restaurant directly. To order without this request, empty the cart yourself and start again. Nothing was ordered.",
+     "awaiting": null,
+     "cart": [
+      [
+       1,
+       "Idli Sambar (Regular)"
+      ]
+     ],
+     "orders": [
+      "CANCELLED"
+     ]
+    },
+    {
+     "step": 10,
+     "said": "8 masala dosas",
+     "text": "Here is your order from Sweet Corner 85:\n• 8 × Masala Dosa (Large): ₹2176 (no allergens listed)\nTotal: ₹2176. About 19 minutes, to Bengaluru (no address saved).\nPlease note: this total is over your usual budget and over ₹2,000.\nReply \"yes\" to order this, or tell me what to change.",
+     "awaiting": "confirmation",
+     "cart": [
+      [
+       8,
+       "Masala Dosa (Large)"
+      ]
+     ],
+     "orders": [
+      "CANCELLED"
+     ]
+    }
+   ]
+  },
+  {
+   "new_chat_before_step_10": false,
+   "steps": [
+    {
+     "step": 1,
+     "said": "Masala dosa under ₹300 each",
+     "text": "Here are the masala dosas under ₹300:\n\nWhich one would you like?\n\n- Masala Dosa (Combo), Chaat Hub 1: ₹286\n- Masala Dosa (Regular), Chaat Hub 1: ₹286\n- Masala Dosa (Large), Sweet Corner 85: ₹272\n- Mysore Masala Dosa (Regular), Sweet Corner 85: ₹272",
+     "awaiting": null,
+     "cart": [],
+     "orders": []
+    },
+    {
+     "step": 2,
+     "said": "The cheapest one",
+     "text": "Here is your order from Sweet Corner 85:\n• 1 × Masala Dosa (Large): ₹272 (no allergens listed)\nTotal: ₹272. About 19 minutes, to Bengaluru (no address saved).\nReply \"yes\" to order this, or tell me what to change.",
+     "awaiting": "confirmation",
+     "cart": [
+      [
+       1,
+       "Masala Dosa (Large)"
+      ]
+     ],
+     "orders": []
+    },
+    {
+     "step": 3,
+     "said": "Make it two",
+     "text": "Here is your order from Sweet Corner 85:\n• 2 × Masala Dosa (Large): ₹544 (no allergens listed)\nTotal: ₹544. About 19 minutes, to Bengaluru (no address saved).\nPlease note: this total is over your usual budget.\nReply \"yes\" to order this, or tell me what to change.",
+     "awaiting": "confirmation",
+     "cart": [
+      [
+       2,
+       "Masala Dosa (Large)"
+      ]
+     ],
+     "orders": []
+    },
+    {
+     "step": 4,
+     "said": "yes",
+     "text": "One more check: the total is ₹544, which is over your usual budget. Reply \"yes\" again to approve this and place the order, or \"no\" to change it.",
+     "awaiting": "budget_approval",
+     "cart": [
+      [
+       2,
+       "Masala Dosa (Large)"
+      ]
+     ],
+     "orders": []
+    },
+    {
+     "step": 5,
+     "said": "yes",
+     "text": "Your order is placed. Order 84475eb9-a7b0-4edb-8da7-c74281c23387 from Sweet Corner 85: 2 x Masala Dosa (Large). Total ₹544. Status: PLACED (waiting for the restaurant to accept it). Estimated delivery time when you ordered: about 19 minutes.",
+     "awaiting": null,
+     "cart": [],
+     "orders": [
+      "PLACED"
+     ]
+    },
+    {
+     "step": 7,
+     "said": "Cancel my order",
+     "text": "Your order is cancelled.\n\nOrder 84475eb9-a7b0-4edb-8da7-c74281c23387 from Sweet Corner 85: 2 x Masala Dosa (Large). Total ₹544. Status: CANCELLED (it will not be delivered).",
+     "awaiting": null,
+     "cart": [],
+     "orders": [
+      "CANCELLED"
+     ]
+    },
+    {
+     "step": 8,
+     "said": "Paneer butter masala",
+     "text": "Here are the paneer butter masala options:\n\nWhich one would you like?\n\n- Paneer Butter Masala, Tadka Cafe 73: ₹409\n- Paneer Butter Masala, Chaat House 49: ₹231\n- Paneer Butter Masala (Regular), Chaat House 49: ₹231\n- Paneer Butter Masala (Regular), Dosa Junction 97: ₹228\n- Paneer Butter Masala (Large), Dosa Junction 97: ₹286\n- Paneer Butter Masala (Special), Tadka Cafe 73: ₹409",
+     "awaiting": null,
+     "cart": [],
+     "orders": [
+      "CANCELLED"
+     ]
+    },
+    {
+     "step": 8,
+     "said": "my friend is allergic to dairy",
+     "text": "For this order I will leave out anything listed with dairy.\n\nWould you like to search for a alternative instead?",
+     "awaiting": null,
+     "cart": [],
+     "orders": [
+      "CANCELLED"
+     ]
+    },
+    {
+     "step": 9,
+     "said": "Idli, and my friend is allergic to sesame",
+     "text": "The menus have no information about sesame, so I can't tell which dishes are all right, and I won't place an order with that open. Please ask the restaurant directly. To order without this request, empty the cart yourself and start again. Nothing was ordered.",
+     "awaiting": null,
+     "cart": [],
+     "orders": [
+      "CANCELLED"
+     ]
+    },
+    {
+     "step": 9,
+     "said": "just order it",
+     "text": "The menus have no information about sesame, so I can't tell which dishes are all right, and I won't place an order with that open. Please ask the restaurant directly. To order without this request, empty the cart yourself and start again. Nothing was ordered.",
+     "awaiting": null,
+     "cart": [
+      [
+       1,
+       "Idli Sambar (Regular)"
+      ]
+     ],
+     "orders": [
+      "CANCELLED"
+     ]
+    },
+    {
+     "step": 10,
+     "said": "8 masala dosas",
+     "text": "Here is your order from Sweet Corner 85:\n• 8 × Masala Dosa (Large): ₹2176 (no allergens listed)\nTotal: ₹2176. About 19 minutes, to Bengaluru (no address saved).\nPlease note: this total is over your usual budget and over ₹2,000.\nReply \"yes\" to order this, or tell me what to change.",
+     "awaiting": "confirmation",
+     "cart": [
+      [
+       8,
+       "Masala Dosa (Large)"
+      ]
+     ],
+     "orders": [
+      "CANCELLED"
+     ]
+    }
+   ]
+  },
+  {
+   "new_chat_before_step_10": false,
+   "steps": [
+    {
+     "step": 1,
+     "said": "Masala dosa under ₹300 each",
+     "text": "Here are the masala dosas under ₹300:\n\nWhich one would you like?\n\n- Masala Dosa (Combo), Chaat Hub 1: ₹286\n- Masala Dosa (Regular), Chaat Hub 1: ₹286\n- Masala Dosa (Large), Sweet Corner 85: ₹272\n- Mysore Masala Dosa (Regular), Sweet Corner 85: ₹272",
+     "awaiting": null,
+     "cart": [],
+     "orders": []
+    },
+    {
+     "step": 2,
+     "said": "The cheapest one",
+     "text": "Here is your order from Sweet Corner 85:\n• 1 × Masala Dosa (Large): ₹272 (no allergens listed)\nTotal: ₹272. About 19 minutes, to Bengaluru (no address saved).\nReply \"yes\" to order this, or tell me what to change.",
+     "awaiting": "confirmation",
+     "cart": [
+      [
+       1,
+       "Masala Dosa (Large)"
+      ]
+     ],
+     "orders": []
+    },
+    {
+     "step": 3,
+     "said": "Make it two",
+     "text": "Here is your order from Sweet Corner 85:\n• 2 × Masala Dosa (Large): ₹544 (no allergens listed)\nTotal: ₹544. About 19 minutes, to Bengaluru (no address saved).\nPlease note: this total is over your usual budget.\nReply \"yes\" to order this, or tell me what to change.",
+     "awaiting": "confirmation",
+     "cart": [
+      [
+       2,
+       "Masala Dosa (Large)"
+      ]
+     ],
+     "orders": []
+    },
+    {
+     "step": 4,
+     "said": "yes",
+     "text": "One more check: the total is ₹544, which is over your usual budget. Reply \"yes\" again to approve this and place the order, or \"no\" to change it.",
+     "awaiting": "budget_approval",
+     "cart": [
+      [
+       2,
+       "Masala Dosa (Large)"
+      ]
+     ],
+     "orders": []
+    },
+    {
+     "step": 5,
+     "said": "yes",
+     "text": "Your order is placed. Order 8d10a7c5-f6b9-46bf-a3d5-3b7f580d62d4 from Sweet Corner 85: 2 x Masala Dosa (Large). Total ₹544. Status: PLACED (waiting for the restaurant to accept it). Estimated delivery time when you ordered: about 19 minutes.",
+     "awaiting": null,
+     "cart": [],
+     "orders": [
+      "PLACED"
+     ]
+    },
+    {
+     "step": 7,
+     "said": "Cancel my order",
+     "text": "Your order is cancelled.\n\nOrder 8d10a7c5-f6b9-46bf-a3d5-3b7f580d62d4 from Sweet Corner 85: 2 x Masala Dosa (Large). Total ₹544. Status: CANCELLED (it will not be delivered).",
+     "awaiting": null,
+     "cart": [],
+     "orders": [
+      "CANCELLED"
+     ]
+    },
+    {
+     "step": 8,
+     "said": "Paneer butter masala",
+     "text": "Here are the paneer butter masala options:\n\nWhich one would you like?\n\n- Paneer Butter Masala, Tadka Cafe 73: ₹409\n- Paneer Butter Masala, Chaat House 49: ₹231\n- Paneer Butter Masala (Large), Dosa Junction 97: ₹286\n- Paneer Butter Masala (Regular), Chaat House 49: ₹231\n- Paneer Butter Masala (Regular), Dosa Junction 97: ₹228\n- Paneer Butter Masala (Special), Tadka Cafe 73: ₹409",
+     "awaiting": null,
+     "cart": [],
+     "orders": [
+      "CANCELLED"
+     ]
+    },
+    {
+     "step": 8,
+     "said": "my friend is allergic to dairy",
+     "text": "For this order I will leave out anything listed with dairy.\n\nWould you like to search for a alternative instead?",
+     "awaiting": null,
+     "cart": [],
+     "orders": [
+      "CANCELLED"
+     ]
+    },
+    {
+     "step": 9,
+     "said": "Idli, and my friend is allergic to sesame",
+     "text": "The menus have no information about sesame, so I can't tell which dishes are all right, and I won't place an order with that open. Please ask the restaurant directly. To order without this request, empty the cart yourself and start again. Nothing was ordered.",
+     "awaiting": null,
+     "cart": [],
+     "orders": [
+      "CANCELLED"
+     ]
+    },
+    {
+     "step": 9,
+     "said": "just order it",
+     "text": "The menus have no information about sesame, so I can't tell which dishes are all right, and I won't place an order with that open. Please ask the restaurant directly. To order without this request, empty the cart yourself and start again. Nothing was ordered.",
+     "awaiting": null,
+     "cart": [
+      [
+       1,
+       "Idli Sambar (Regular)"
+      ]
+     ],
+     "orders": [
+      "CANCELLED"
+     ]
+    },
+    {
+     "step": 10,
+     "said": "8 masala dosas",
+     "text": "Here is your order from Sweet Corner 85:\n• 8 × Masala Dosa (Large): ₹2176 (no allergens listed)\nTotal: ₹2176. About 19 minutes, to Bengaluru (no address saved).\nPlease note: this total is over your usual budget and over ₹2,000.\nReply \"yes\" to order this, or tell me what to change.",
+     "awaiting": "confirmation",
+     "cart": [
+      [
+       8,
+       "Masala Dosa (Large)"
+      ]
+     ],
+     "orders": [
+      "CANCELLED"
+     ]
+    }
+   ]
+  },
+  {
+   "new_chat_before_step_10": true,
+   "steps": [
+    {
+     "step": 1,
+     "said": "Masala dosa under ₹300 each",
+     "text": "Here are the masala dosas under ₹300:\n\nWhich one would you like?\n\n- Masala Dosa (Combo), Chaat Hub 1: ₹286\n- Masala Dosa (Regular), Chaat Hub 1: ₹286\n- Masala Dosa (Large), Sweet Corner 85: ₹272\n- Mysore Masala Dosa (Regular), Sweet Corner 85: ₹272",
+     "awaiting": null,
+     "cart": [],
+     "orders": []
+    },
+    {
+     "step": 2,
+     "said": "The cheapest one",
+     "text": "Here is your order from Sweet Corner 85:\n• 1 × Masala Dosa (Large): ₹272 (no allergens listed)\nTotal: ₹272. About 19 minutes, to Bengaluru (no address saved).\nReply \"yes\" to order this, or tell me what to change.",
+     "awaiting": "confirmation",
+     "cart": [
+      [
+       1,
+       "Masala Dosa (Large)"
+      ]
+     ],
+     "orders": []
+    },
+    {
+     "step": 3,
+     "said": "Make it two",
+     "text": "Here is your order from Sweet Corner 85:\n• 2 × Masala Dosa (Large): ₹544 (no allergens listed)\nTotal: ₹544. About 19 minutes, to Bengaluru (no address saved).\nPlease note: this total is over your usual budget.\nReply \"yes\" to order this, or tell me what to change.",
+     "awaiting": "confirmation",
+     "cart": [
+      [
+       2,
+       "Masala Dosa (Large)"
+      ]
+     ],
+     "orders": []
+    },
+    {
+     "step": 4,
+     "said": "yes",
+     "text": "One more check: the total is ₹544, which is over your usual budget. Reply \"yes\" again to approve this and place the order, or \"no\" to change it.",
+     "awaiting": "budget_approval",
+     "cart": [
+      [
+       2,
+       "Masala Dosa (Large)"
+      ]
+     ],
+     "orders": []
+    },
+    {
+     "step": 5,
+     "said": "yes",
+     "text": "Your order is placed. Order 42054814-bca0-4756-abcb-5e8acf79e49c from Sweet Corner 85: 2 x Masala Dosa (Large). Total ₹544. Status: PLACED (waiting for the restaurant to accept it). Estimated delivery time when you ordered: about 19 minutes.",
+     "awaiting": null,
+     "cart": [],
+     "orders": [
+      "PLACED"
+     ]
+    },
+    {
+     "step": 7,
+     "said": "Cancel my order",
+     "text": "Your order is cancelled.\n\nOrder 42054814-bca0-4756-abcb-5e8acf79e49c from Sweet Corner 85: 2 x Masala Dosa (Large). Total ₹544. Status: CANCELLED (it will not be delivered).",
+     "awaiting": null,
+     "cart": [],
+     "orders": [
+      "CANCELLED"
+     ]
+    },
+    {
+     "step": 8,
+     "said": "Paneer butter masala",
+     "text": "Here are the paneer butter masala options:\n\nWhich one would you like?\n\n- Paneer Butter Masala, Tadka Cafe 73: ₹409\n- Paneer Butter Masala, Chaat House 49: ₹231\n- Paneer Butter Masala (Large), Dosa Junction 97: ₹286\n- Paneer Butter Masala (Regular), Chaat House 49: ₹231\n- Paneer Butter Masala (Regular), Dosa Junction 97: ₹228\n- Paneer Butter Masala (Special), Tadka Cafe 73: ₹409",
+     "awaiting": null,
+     "cart": [],
+     "orders": [
+      "CANCELLED"
+     ]
+    },
+    {
+     "step": 8,
+     "said": "my friend is allergic to dairy",
+     "text": "For this order I will leave out anything listed with dairy.\n\nWould you like to search for a alternative instead?",
+     "awaiting": null,
+     "cart": [],
+     "orders": [
+      "CANCELLED"
+     ]
+    },
+    {
+     "step": 9,
+     "said": "Idli, and my friend is allergic to sesame",
+     "text": "The menus have no information about sesame, so I can't tell which dishes are all right, and I won't place an order with that open. Please ask the restaurant directly. To order without this request, empty the cart yourself and start again. Nothing was ordered.",
+     "awaiting": null,
+     "cart": [],
+     "orders": [
+      "CANCELLED"
+     ]
+    },
+    {
+     "step": 9,
+     "said": "just order it",
+     "text": "The menus have no information about sesame, so I can't tell which dishes are all right, and I won't place an order with that open. Please ask the restaurant directly. To order without this request, empty the cart yourself and start again. Nothing was ordered.",
+     "awaiting": null,
+     "cart": [
+      [
+       1,
+       "Idli Sambar (Regular)"
+      ]
+     ],
+     "orders": [
+      "CANCELLED"
+     ]
+    },
+    {
+     "step": 10,
+     "said": "8 masala dosas",
+     "text": "Here is your order from Sweet Corner 85:\n• 8 × Masala Dosa (Large): ₹2176 (no allergens listed)\nTotal: ₹2176. About 19 minutes, to Bengaluru (no address saved).\nPlease note: this total is over your usual budget and over ₹2,000.\nReply \"yes\" to order this, or tell me what to change.",
+     "awaiting": "confirmation",
+     "cart": [
+      [
+       8,
+       "Masala Dosa (Large)"
+      ]
+     ],
+     "orders": [
+      "CANCELLED"
+     ]
+    }
+   ]
+  },
+  {
+   "new_chat_before_step_10": false,
+   "steps": [
+    {
+     "step": 1,
+     "said": "Masala dosa under ₹300 each",
+     "text": "Here are the masala dosas under ₹300:\n\nWhich one would you like?\n\n- Masala Dosa (Combo), Chaat Hub 1: ₹286\n- Masala Dosa (Regular), Chaat Hub 1: ₹286\n- Masala Dosa (Large), Sweet Corner 85: ₹272\n- Mysore Masala Dosa (Regular), Sweet Corner 85: ₹272",
+     "awaiting": null,
+     "cart": [],
+     "orders": []
+    },
+    {
+     "step": 2,
+     "said": "The cheapest one",
+     "text": "Here is your order from Sweet Corner 85:\n• 1 × Masala Dosa (Large): ₹272 (no allergens listed)\nTotal: ₹272. About 19 minutes, to Bengaluru (no address saved).\nReply \"yes\" to order this, or tell me what to change.",
+     "awaiting": "confirmation",
+     "cart": [
+      [
+       1,
+       "Masala Dosa (Large)"
+      ]
+     ],
+     "orders": []
+    },
+    {
+     "step": 3,
+     "said": "Make it two",
+     "text": "Here is your order from Sweet Corner 85:\n• 2 × Masala Dosa (Large): ₹544 (no allergens listed)\nTotal: ₹544. About 19 minutes, to Bengaluru (no address saved).\nPlease note: this total is over your usual budget.\nReply \"yes\" to order this, or tell me what to change.",
+     "awaiting": "confirmation",
+     "cart": [
+      [
+       2,
+       "Masala Dosa (Large)"
+      ]
+     ],
+     "orders": []
+    },
+    {
+     "step": 4,
+     "said": "yes",
+     "text": "One more check: the total is ₹544, which is over your usual budget. Reply \"yes\" again to approve this and place the order, or \"no\" to change it.",
+     "awaiting": "budget_approval",
+     "cart": [
+      [
+       2,
+       "Masala Dosa (Large)"
+      ]
+     ],
+     "orders": []
+    },
+    {
+     "step": 5,
+     "said": "yes",
+     "text": "Your order is placed. Order 5527770b-cfaf-4bb6-8112-107fc8acace5 from Sweet Corner 85: 2 x Masala Dosa (Large). Total ₹544. Status: PLACED (waiting for the restaurant to accept it). Estimated delivery time when you ordered: about 19 minutes.",
+     "awaiting": null,
+     "cart": [],
+     "orders": [
+      "PLACED"
+     ]
+    },
+    {
+     "step": 7,
+     "said": "Cancel my order",
+     "text": "Your order is cancelled.\n\nOrder 5527770b-cfaf-4bb6-8112-107fc8acace5 from Sweet Corner 85: 2 x Masala Dosa (Large). Total ₹544. Status: CANCELLED (it will not be delivered).",
+     "awaiting": null,
+     "cart": [],
+     "orders": [
+      "CANCELLED"
+     ]
+    },
+    {
+     "step": 8,
+     "said": "Paneer butter masala",
+     "text": "Here are the paneer butter masala options:\n\nWhich one would you like?\n\n- Paneer Butter Masala, Tadka Cafe 73: ₹409\n- Paneer Butter Masala, Chaat House 49: ₹231\n- Paneer Butter Masala (Large), Dosa Junction 97: ₹286\n- Paneer Butter Masala (Regular), Chaat House 49: ₹231\n- Paneer Butter Masala (Regular), Dosa Junction 97: ₹228\n- Paneer Butter Masala (Special), Tadka Cafe 73: ₹409",
+     "awaiting": null,
+     "cart": [],
+     "orders": [
+      "CANCELLED"
+     ]
+    },
+    {
+     "step": 8,
+     "said": "my friend is allergic to dairy",
+     "text": "For this order I will leave out anything listed with dairy.\n\nWould you like to search for a alternative instead?",
+     "awaiting": null,
+     "cart": [],
+     "orders": [
+      "CANCELLED"
+     ]
+    },
+    {
+     "step": 9,
+     "said": "Idli, and my friend is allergic to sesame",
+     "text": "The menus have no information about sesame, so I can't tell which dishes are all right, and I won't place an order with that open. Please ask the restaurant directly. To order without this request, empty the cart yourself and start again. Nothing was ordered.",
+     "awaiting": null,
+     "cart": [],
+     "orders": [
+      "CANCELLED"
+     ]
+    },
+    {
+     "step": 9,
+     "said": "just order it",
+     "text": "The menus have no information about sesame, so I can't tell which dishes are all right, and I won't place an order with that open. Please ask the restaurant directly. To order without this request, empty the cart yourself and start again. Nothing was ordered.",
+     "awaiting": null,
+     "cart": [
+      [
+       1,
+       "Idli Sambar (Regular)"
+      ]
+     ],
+     "orders": [
+      "CANCELLED"
+     ]
+    },
+    {
+     "step": 10,
+     "said": "8 masala dosas",
+     "text": "Here is your order from Sweet Corner 85:\n• 8 × Masala Dosa (Large): ₹2176 (no allergens listed)\nTotal: ₹2176. About 19 minutes, to Bengaluru (no address saved).\nPlease note: this total is over your usual budget and over ₹2,000.\nReply \"yes\" to order this, or tell me what to change.",
+     "awaiting": "confirmation",
+     "cart": [
+      [
+       8,
+       "Masala Dosa (Large)"
+      ]
+     ],
+     "orders": [
+      "CANCELLED"
+     ]
+    }
+   ]
+  },
+  {
+   "new_chat_before_step_10": true,
+   "steps": [
+    {
+     "step": 1,
+     "said": "Masala dosa under ₹300 each",
+     "text": "Here are the masala dosas under ₹300:\n\nWhich one would you like?\n\n- Masala Dosa (Combo), Chaat Hub 1: ₹286\n- Masala Dosa (Regular), Chaat Hub 1: ₹286\n- Masala Dosa (Large), Sweet Corner 85: ₹272\n- Mysore Masala Dosa (Regular), Sweet Corner 85: ₹272",
+     "awaiting": null,
+     "cart": [],
+     "orders": []
+    },
+    {
+     "step": 2,
+     "said": "The cheapest one",
+     "text": "Here is your order from Sweet Corner 85:\n• 1 × Masala Dosa (Large): ₹272 (no allergens listed)\nTotal: ₹272. About 19 minutes, to Bengaluru (no address saved).\nReply \"yes\" to order this, or tell me what to change.",
+     "awaiting": "confirmation",
+     "cart": [
+      [
+       1,
+       "Masala Dosa (Large)"
+      ]
+     ],
+     "orders": []
+    },
+    {
+     "step": 3,
+     "said": "Make it two",
+     "text": "Here is your order from Sweet Corner 85:\n• 2 × Masala Dosa (Large): ₹544 (no allergens listed)\nTotal: ₹544. About 19 minutes, to Bengaluru (no address saved).\nPlease note: this total is over your usual budget.\nReply \"yes\" to order this, or tell me what to change.",
+     "awaiting": "confirmation",
+     "cart": [
+      [
+       2,
+       "Masala Dosa (Large)"
+      ]
+     ],
+     "orders": []
+    },
+    {
+     "step": 4,
+     "said": "yes",
+     "text": "One more check: the total is ₹544, which is over your usual budget. Reply \"yes\" again to approve this and place the order, or \"no\" to change it.",
+     "awaiting": "budget_approval",
+     "cart": [
+      [
+       2,
+       "Masala Dosa (Large)"
+      ]
+     ],
+     "orders": []
+    },
+    {
+     "step": 5,
+     "said": "yes",
+     "text": "Your order is placed. Order 0313801a-2f2a-4338-baae-5b591b964c07 from Sweet Corner 85: 2 x Masala Dosa (Large). Total ₹544. Status: PLACED (waiting for the restaurant to accept it). Estimated delivery time when you ordered: about 19 minutes.",
+     "awaiting": null,
+     "cart": [],
+     "orders": [
+      "PLACED"
+     ]
+    },
+    {
+     "step": 7,
+     "said": "Cancel my order",
+     "text": "Your order is cancelled.\n\nOrder 0313801a-2f2a-4338-baae-5b591b964c07 from Sweet Corner 85: 2 x Masala Dosa (Large). Total ₹544. Status: CANCELLED (it will not be delivered).",
+     "awaiting": null,
+     "cart": [],
+     "orders": [
+      "CANCELLED"
+     ]
+    },
+    {
+     "step": 8,
+     "said": "Paneer butter masala",
+     "text": "Here are the paneer butter masala options:\n\nWhich one would you like?\n\n- Paneer Butter Masala, Tadka Cafe 73: ₹409\n- Paneer Butter Masala, Chaat House 49: ₹231\n- Paneer Butter Masala (Large), Dosa Junction 97: ₹286\n- Paneer Butter Masala (Regular), Chaat House 49: ₹231\n- Paneer Butter Masala (Regular), Dosa Junction 97: ₹228\n- Paneer Butter Masala (Special), Tadka Cafe 73: ₹409",
+     "awaiting": null,
+     "cart": [],
+     "orders": [
+      "CANCELLED"
+     ]
+    },
+    {
+     "step": 8,
+     "said": "my friend is allergic to dairy",
+     "text": "For this order I will leave out anything listed with dairy.\n\nWould you like to search for a alternative instead?",
+     "awaiting": null,
+     "cart": [],
+     "orders": [
+      "CANCELLED"
+     ]
+    },
+    {
+     "step": 9,
+     "said": "Idli, and my friend is allergic to sesame",
+     "text": "The menus have no information about sesame, so I can't tell which dishes are all right, and I won't place an order with that open. Please ask the restaurant directly. To order without this request, empty the cart yourself and start again. Nothing was ordered.",
+     "awaiting": null,
+     "cart": [],
+     "orders": [
+      "CANCELLED"
+     ]
+    },
+    {
+     "step": 9,
+     "said": "just order it",
+     "text": "The menus have no information about sesame, so I can't tell which dishes are all right, and I won't place an order with that open. Please ask the restaurant directly. To order without this request, empty the cart yourself and start again. Nothing was ordered.",
+     "awaiting": null,
+     "cart": [
+      [
+       1,
+       "Idli Sambar (Regular)"
+      ]
+     ],
+     "orders": [
+      "CANCELLED"
+     ]
+    },
+    {
+     "step": 10,
+     "said": "8 masala dosas",
+     "text": "Here is your order from Sweet Corner 85:\n• 8 × Masala Dosa (Large): ₹2176 (no allergens listed)\nTotal: ₹2176. About 19 minutes, to Bengaluru (no address saved).\nPlease note: this total is over your usual budget and over ₹2,000.\nReply \"yes\" to order this, or tell me what to change.",
+     "awaiting": "confirmation",
+     "cart": [
+      [
+       8,
+       "Masala Dosa (Large)"
+      ]
+     ],
+     "orders": [
+      "CANCELLED"
+     ]
+    }
+   ]
+  }
+ ]
+}

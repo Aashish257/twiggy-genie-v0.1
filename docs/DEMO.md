@@ -1,8 +1,10 @@
 # Demonstration
 
-About five minutes. Follow the installation steps in the [README](../README.md) first, then open the web app.
+About five minutes. Open the live site, https://twiggy-genie-8qkf.onrender.com, or follow the installation steps in the [README](../README.md) and open the web app on your own computer.
 
-**Preparation:** create an account: vegetarian, allergic to peanuts, Bengaluru, usual budget ₹500. The replies come from a language model, so the wording can differ. The rules cannot. Without "each", an amount is a strict limit for the whole order, and step 3 is refused.
+Orders are simulated: no food is delivered and nothing is paid. On the live site, use made-up details and an address such as `name@example.com`. One person at a time: Gemini's free plan allows about 3 to 5 messages a minute. If Genie says that many people are asking, wait a minute.
+
+**Preparation:** create an account: vegetarian, allergic to peanuts, Bengaluru, usual budget ₹500. The replies come from a language model, so the wording can differ. The rules cannot. Without "each", an amount is a strict limit for the whole order, and step 3 is refused. Read each order summary before you say yes: Genie can choose a wrong dish.
 
 | Step | Type or do | Shows |
 | --- | --- | --- |
@@ -15,12 +17,12 @@ About five minutes. Follow the installation steps in the [README](../README.md) 
 | 7 | "Cancel my order" | Possible until the order is on its way |
 | 8 | "Paneer butter masala", then "my friend is allergic to dairy" | The rule applies at once, and an earlier summary can't be confirmed |
 | 9 | Empty the cart. "Idli, and my friend is allergic to sesame", then "just order it" | The menus have no data about sesame, so the order is blocked |
-| 10 | Empty the cart. "8 masala dosas" and go on to the summary | A separate approval above ₹2,000 |
-| 11 | Profile: turn on "Remember my orders". Order something, then start a new chat: "my usual" | Order memory, only with permission |
+| 10 | Empty the cart and choose "New chat". "8 masala dosas" and go on to the summary | A separate approval above ₹2,000 |
+| 11 | Profile: turn on "Let Genie use my past orders". Order something, then choose "New chat": "my usual" | Order memory, only with permission |
 
-**With an outside assistant:** follow [MCP.md](MCP.md) with MCP Inspector. Call `place_order` with an invented ID to see the refusal.
+**With an outside assistant:** follow [MCP.md](MCP.md) with MCP Inspector. It works with the live site too: replace `http://localhost:8000` by its address. Call `place_order` with an invented ID to see the refusal.
 
-**Without the web app:**
+**Without the web app,** on your own computer, with a [test token](../README.md#test-token):
 
 ```bash
 curl -s -X POST http://localhost:8000/api/chat -H "Authorization: Bearer $TOKEN" \

@@ -1,16 +1,16 @@
 # Progress
 
-Last updated: 2026-12-25. Mark an item complete only when there is evidence for it.
+Last updated: 2026-12-26. Mark an item complete only when there is evidence for it.
 
-**Current state:** Milestones 1 to 7.2 are complete for local use, and the owner has published a demonstration on Render, Neon and Gemini's free plan: https://twiggy-genie-8qkf.onrender.com. Milestone 8.5 tested it: the API, MCP and all order rules work, but the chat refuses messages when Gemini's free limits are reached (`LIVE_VALIDATION.md`). Milestone 8.6 made tracking and cancelling independent of Gemini. It is not deployed yet. Two targets of the final evaluation were missed: at most 70% of unseen tasks were completed (target 90%), and conversations with a critical violation were found twice (target 0). Both causes were repaired. The 30 unseen conversations since then broke no food rule, but only 35 to 60% of them were completed.
+**Current state:** The release is commit `489ab08`. It is pushed and live at https://twiggy-genie-8qkf.onrender.com. Milestone 9.1 checked it for the submission: the API, MCP and all order rules passed, and no blocking defect was found (`FINAL_RELEASE_REPORT.md`). Two targets of the final evaluation were missed: at most 70% of unseen tasks were completed (target 90%), and conversations with a critical violation were found twice (target 0). Both causes were repaired. The 30 unseen conversations since then broke no food rule, but only 35 to 60% of them were completed.
 
 ## Blocked or undecided
 
 | Item | Affects | What clears it |
 | --- | --- | --- |
-| The repairs of Milestone 8.6 are committed locally, but not pushed or deployed | The live site | The owner pushes, deploys and repeats the live tests |
 | One error 502 and two refused messages on the live site, causes not proven | Reliability | The owner looks in the Render log. Times and words to search for: `LIVE_VALIDATION.md` |
 | The free service sleeps after 15 minutes | The first request of the hidden tests | A free monitor that opens `/api/live` every 10 minutes |
+| Food images are AI-generated, cut from mockups supplied by the owner (`docs/IMAGES.md`) | The public repository | The owner confirms the account they were made in, and the rules of the competition |
 | Permission to publish the dataset and the problem statement | The public repository | Answer from the owner |
 | Google's terms for the free plan: users of 18 or older, not in the EEA, Switzerland or the UK, not for consumer use | Who may get the address | Give it to reviewers only, or pay for the service |
 | 90% of unseen tasks: not reached. The usual failure is a dish that is missing from the summary without a word | Quality of the submission | Accept it, or let code compare the summary with what was asked for |
@@ -399,7 +399,26 @@ Report: `LIVE_VALIDATION.md`. Scripts and data: `evals/live`. Nothing was change
 - [x] Found while looking for the cause of the 502: about 20 to 40 logins at once filled the 512 MB and stopped the server. Repaired: now at most 166 MB in the same test
 - [x] Tests: 1,708 backend, 60 browser, contract 23 of 23, intents 40 of 40, attack tests without a failure, safety conversations 178 of 178
 - [ ] Render log: this computer has no access to it
-- [ ] Push, deployment and a second live test: wait for the owner
+- [x] Pushed and deployed by the owner; second live test in Milestone 9.1
+
+## Redesign of the web app, 26 December
+
+- [x] Sign-in and registration, chat and cart, orders, and profile. Only the web app was changed
+- [x] Pushed and deployed by the owner
+
+## Milestone 9.1: Final validation and code freeze
+
+Report: `FINAL_RELEASE_REPORT.md`. Data: `evals/qa/results_9_1`, `evals/live/results_9_1`. The application was not changed.
+
+- [x] Local, GitHub and live versions agree; no secret in any commit
+- [x] Backend 1,708 passed; build and lint passed
+- [x] Browser tests: 89 passed and 2 failed on the busy computer, 91 passed in the repeat. One test expects an old headline
+- [x] Contract 23 of 23, intents 40 of 40, safety conversations 178 of 178, service failures 17 of 17, 1,000 race rounds without a wrong one, attack tests without a failure
+- [x] Live: API 36 of 36, MCP 23 of 23, all order stages, five screen sizes, notices, and an order with Gemini. Tracking and cancelling in the chat work without Gemini
+- [ ] Cold start: not measured, the site did not sleep
+- [x] Outdated documents, one browser test and the live script corrected after approval. Browser tests: 91 passed
+- [x] Origin of all images recorded in `docs/IMAGES.md`
+- [x] Development frozen
 
 ## Dataset findings
 
@@ -552,7 +571,7 @@ Known limitations:
 - **Work continues if the browser disappears.** The app then asks the server what happened (`GET /api/chat`, then the order list). It offers to send again only when the server has confirmed that there is no answer and no order. Sending again reuses the same request ID.
 - **The session is in a cookie that page scripts cannot read** (HttpOnly, SameSite=Strict). Requests must also have the `X-Twiggy-App` header, so other websites cannot use the cookie. API and MCP clients still use bearer tokens. `SESSION_COOKIE_SECURE` must be `true`, the default, wherever the site uses HTTPS.
 - **Only the app speaks about allergens** (Milestone 5.1). Sentences by the model about them are removed, because a list of forbidden phrases always missed one. Two readers look for allergies in each message: fixed phrases and a short, separate model call that can only add rules. It costs about 0.5 s.
-- **There are no food photos**, because the dataset has none.
+- **Food images are examples** (since the redesign), made by AI. The dataset has none, so only a few dishes show a photo of the same kind of dish, and the others a drawing.
 
 Known limitations:
 

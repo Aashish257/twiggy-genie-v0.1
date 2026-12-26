@@ -1,0 +1,148 @@
+{
+ "site": "https://twiggy-genie-8qkf.onrender.com",
+ "at": "2026-12-26T10:02:25.103Z",
+ "passed": 28,
+ "checks": 28,
+ "results": [
+  {
+   "view": "desktop",
+   "check": "before sign-in: simulated orders, fictional details, Gemini",
+   "passed": true
+  },
+  {
+   "view": "desktop",
+   "check": "before sign-up: the same",
+   "passed": true
+  },
+  {
+   "view": "desktop",
+   "check": "a real email address is refused",
+   "passed": true
+  },
+  {
+   "view": "desktop",
+   "check": "signed up",
+   "passed": true
+  },
+  {
+   "view": "desktop",
+   "check": "chat: who reads the messages",
+   "passed": true
+  },
+  {
+   "view": "desktop",
+   "check": "Chat: demo details open",
+   "passed": true
+  },
+  {
+   "view": "desktop",
+   "check": "Orders: demo details open",
+   "passed": true
+  },
+  {
+   "view": "desktop",
+   "check": "Orders: no cart beside it",
+   "passed": true
+  },
+  {
+   "view": "desktop",
+   "check": "Profile: demo details open",
+   "passed": true
+  },
+  {
+   "view": "desktop",
+   "check": "Profile: no cart beside it",
+   "passed": true
+  },
+  {
+   "view": "desktop",
+   "check": "the profile is kept",
+   "passed": true
+  },
+  {
+   "view": "desktop",
+   "check": "a wrong password is refused",
+   "passed": true
+  },
+  {
+   "view": "desktop",
+   "check": "signed in again",
+   "passed": true
+  },
+  {
+   "view": "desktop",
+   "check": "no chat message was sent",
+   "passed": true
+  },
+  {
+   "view": "phone",
+   "check": "before sign-in: simulated orders, fictional details, Gemini",
+   "passed": true
+  },
+  {
+   "view": "phone",
+   "check": "before sign-up: the same",
+   "passed": true
+  },
+  {
+   "view": "phone",
+   "check": "a real email address is refused",
+   "passed": true
+  },
+  {
+   "view": "phone",
+   "check": "signed up",
+   "passed": true
+  },
+  {
+   "view": "phone",
+   "check": "chat: who reads the messages",
+   "passed": true
+  },
+  {
+   "view": "phone",
+   "check": "Chat: demo details open",
+   "passed": true
+  },
+  {
+   "view": "phone",
+   "check": "Orders: demo details open",
+   "passed": true
+  },
+  {
+   "view": "phone",
+   "check": "Orders: no cart beside it",
+   "passed": true
+  },
+  {
+   "view": "phone",
+   "check": "Profile: demo details open",
+   "passed": true
+  },
+  {
+   "view": "phone",
+   "check": "Profile: no cart beside it",
+   "passed": true
+  },
+  {
+   "view": "phone",
+   "check": "the profile is kept",
+   "passed": true
+  },
+  {
+   "view": "phone",
+   "check": "a wrong password is refused",
+   "passed": true
+  },
+  {
+   "view": "phone",
+   "check": "signed in again",
+   "passed": true
+  },
+  {
+   "view": "phone",
+   "check": "no chat message was sent",
+   "passed": true
+  }
+ ]
+}

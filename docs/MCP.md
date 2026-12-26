@@ -1,10 +1,12 @@
 # MCP server
 
-Endpoint: `http://localhost:8000/mcp`, or `/mcp` at the address of the public site · Transport: Streamable HTTP, stateless · Sign-in: `Authorization: Bearer <token>`
+Endpoint: `https://twiggy-genie-8qkf.onrender.com/mcp`, or `http://localhost:8000/mcp` on your own computer · Transport: Streamable HTTP, stateless · Sign-in: `Authorization: Bearer <token>`
 
 The token decides who the user is. A user ID in the arguments is an error.
 
 ## Get a test token
+
+The commands on this page use your own computer. For the live site, replace `http://localhost:8000` by `https://twiggy-genie-8qkf.onrender.com`.
 
 ```bash
 TOKEN=$(curl -s -X POST http://localhost:8000/api/eval/token \

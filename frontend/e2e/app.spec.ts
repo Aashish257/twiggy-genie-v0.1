@@ -220,7 +220,7 @@ test('while the server stays away, the app only offers to check', async ({ page,
   network.restore()
   await notice.getByRole('button', { name: 'Check again' }).click()
   // After such a long time the restaurant may have accepted it already.
-  await expect(page.getByRole('heading', { name: /Order placed|accepted your order/ })).toBeVisible()
+  await expect(page.getByRole('heading', { name: /^(Order placed|Accepted) · simulated$/ })).toBeVisible()
   expect(await user.orders()).toHaveLength(1)
 })
 

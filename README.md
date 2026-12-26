@@ -15,13 +15,23 @@ Built for the India AI Open, Round 2 (AI Engineer, Build), with the official dat
 | Genie | Web app with streaming chat, visible steps, live cart and live order status |
 | Language model | Qwen3.5 9B on your own graphics card, without any cloud account. For public demonstrations: Gemini 3.5 Flash-Lite |
 
-**Try it:** https://twiggy-genie-8qkf.onrender.com, with a made-up address such as `name@example.com`. What was tested there: [LIVE_VALIDATION.md](LIVE_VALIDATION.md).
+## Live demonstration
+
+| | |
+| --- | --- |
+| Website | https://twiggy-genie-8qkf.onrender.com |
+| MCP endpoint | https://twiggy-genie-8qkf.onrender.com/mcp, with a [test token](#test-token) |
+
+1. Create an account with a made-up address such as `name@example.com`. Real addresses are refused.
+2. Follow the steps in [docs/DEMO.md](docs/DEMO.md), about five minutes.
+
+After a quiet time the first page takes about a minute. The chat uses Gemini's free plan, so all visitors together get about 3 to 5 messages a minute. What was tested: [FINAL_RELEASE_REPORT.md](FINAL_RELEASE_REPORT.md).
 
 **This is a demonstration.** Orders are simulated: no food is delivered and nothing is paid. Do not enter details of real people.
 
 ## Installation
 
-You need Python 3.12, Node.js 22.12 or newer, Docker, and [Ollama](https://ollama.com) with about 8 GB of graphics memory. Tested on Ubuntu with an RTX 4070 SUPER.
+You need Python 3.12 (on Ubuntu also `sudo apt install python3.12-venv`), Node.js 22.12 or newer, Docker, and [Ollama](https://ollama.com) with about 8 GB of graphics memory. Tested on Ubuntu with an RTX 4070 SUPER.
 
 ```bash
 # 1. Settings: in .env, set POSTGRES_PASSWORD (letters and digits) and JWT_SECRET
@@ -61,16 +71,18 @@ The first answer takes a few seconds longer, while the model loads. If Docker sa
 `POST /api/eval/token` creates a new user with the given profile and returns a bearer token for the MCP server and the API, valid for 24 hours:
 
 ```bash
-TOKEN=$(curl -s -X POST http://localhost:8000/api/eval/token \
+SITE=https://twiggy-genie-8qkf.onrender.com    # on your own computer: http://localhost:8000
+
+TOKEN=$(curl -s -X POST $SITE/api/eval/token \
   -H 'Content-Type: application/json' \
   -d '{"diet": "veg", "allergens": ["peanut"], "city": "Bengaluru", "budget": 500}' \
   | python3 -c 'import json, sys; print(json.load(sys.stdin)["token"])')
 ```
 
-Connect any MCP client to `http://localhost:8000/mcp` with the header `Authorization: Bearer <token>`:
+Connect any MCP client to `$SITE/mcp` with the header `Authorization: Bearer <token>`:
 
 ```bash
-npx @modelcontextprotocol/inspector --cli http://localhost:8000/mcp --transport http \
+npx @modelcontextprotocol/inspector --cli $SITE/mcp --transport http \
   --header "Authorization: Bearer $TOKEN" --method tools/list
 ```
 
@@ -139,7 +151,8 @@ All settings are in `.env`; [.env.example](.env.example) explains each one. The 
 ## Known limits
 
 - The app knows only the allergens that restaurants list. It knows nothing about traces or preparation, and never calls a dish safe.
-- Genie sometimes leaves out a dish that was asked for. The order summary shows what will be ordered, but not what is missing.
+- **Genie does not complete every request.** The target was 90% of unseen conversations; at most 70% were reached.
+- Genie sometimes leaves out a dish that was asked for, and in one demonstration run it chose another dish. The order summary shows what will be ordered, but not what is missing. Read it before confirming.
 - One graphics card answers one person at a time. With Gemini's free plan, all visitors together get about 3 to 5 messages a minute and 200 a day. Confirming, tracking ("Where is my order?") and cancelling ("Cancel my order") need no model, so they also work when it is busy.
 - Chats are kept in memory. A restart forgets them, but not carts or orders.
 - MCP clients that support only OAuth sign-in cannot connect.
@@ -151,6 +164,8 @@ All settings are in `.env`; [.env.example](.env.example) explains each one. The 
 | Document | Content |
 | --- | --- |
 | [ARCHITECTURE.md](ARCHITECTURE.md) | How it works and why |
+| [FINAL_RELEASE_REPORT.md](FINAL_RELEASE_REPORT.md) | Final results, requirements, known limitations |
+| [LIVE_VALIDATION.md](LIVE_VALIDATION.md) | First test of the live site, 25 December |
 | [DEPLOYMENT.md](DEPLOYMENT.md) | Public demonstration on Render, Neon and Gemini |
 | [docs/API.md](docs/API.md) | REST API |
 | [docs/MCP.md](docs/MCP.md) | MCP server and tools |
@@ -159,6 +174,7 @@ All settings are in `.env`; [.env.example](.env.example) explains each one. The 
 | [docs/REQUIREMENTS.md](docs/REQUIREMENTS.md) | Official requirements and evidence |
 | [evals/qa/REPORT_6.md](evals/qa/REPORT_6.md) | Final evaluation report |
 | [evals/README.md](evals/README.md) | How to run the evaluations, and where the results are |
+| [docs/IMAGES.md](docs/IMAGES.md) | Where the images come from |
 | [PROGRESS.md](PROGRESS.md) | Project history, decisions and earlier results |
 
 ```

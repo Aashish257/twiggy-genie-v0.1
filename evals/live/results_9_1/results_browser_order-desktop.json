@@ -1,0 +1,79 @@
+{
+ "site": "https://twiggy-genie-8qkf.onrender.com",
+ "at": "2026-12-26T09:46:38.946Z",
+ "results": [
+  {
+   "check": "desktop: the order to confirm is within ₹400 and shows its price",
+   "passed": true,
+   "total": 272
+  },
+  {
+   "check": "desktop: placed after the confirmation",
+   "passed": true
+  },
+  {
+   "check": "desktop: tracking in the chat shows the order",
+   "passed": true,
+   "answer": "Order aac17e5c-3db9-47ee-abdd-56655d444d1f from Sweet Corner 85: 1 x Masala Dosa (Large). Total ₹272. Status: PLACED (waiting for the restaurant to accept it). "
+  },
+  {
+   "check": "desktop: cancelled in the chat",
+   "passed": true,
+   "status": [
+    "CANCELLED"
+   ]
+  },
+  {
+   "check": "desktop: every answer arrived complete",
+   "passed": true,
+   "answers": 4,
+   "aborted_after_the_answer": 1
+  },
+  {
+   "check": "desktop: no other errors in the browser",
+   "passed": true,
+   "problems": [
+    "https://twiggy-genie-8qkf.onrender.com/api/chat/stream net::ERR_ABORTED"
+   ]
+  },
+  {
+   "check": "model calls",
+   "passed": true,
+   "calls": 5,
+   "talk": [
+    {
+     "said": "A masala dosa under ₹400",
+     "text": "Here is your order from Sweet Corner 85:\n• 1 × Masala Dosa (Large): ₹272 (no allergens listed)\nTotal: ₹272. About 19 minutes, to 12 Test Street.\nReply \"yes\" to order this, or tell me what to change.",
+     "awaiting": "confirmation",
+     "error": null,
+     "seconds": 6.372,
+     "calls": 5
+    },
+    {
+     "said": "Yes",
+     "text": "Your order is placed. Order aac17e5c-3db9-47ee-abdd-56655d444d1f from Sweet Corner 85: 1 x Masala Dosa (Large). Total ₹272. Status: PLACED (waiting for the restaurant to accept it). Estimated delivery time when you ordered: about 19 minutes.",
+     "awaiting": null,
+     "error": null,
+     "seconds": 0.48,
+     "calls": 0
+    },
+    {
+     "said": "Where is my order?",
+     "text": "Order aac17e5c-3db9-47ee-abdd-56655d444d1f from Sweet Corner 85: 1 x Masala Dosa (Large). Total ₹272. Status: PLACED (waiting for the restaurant to accept it). Estimated delivery time when you ordered: about 19 minutes.",
+     "awaiting": null,
+     "error": null,
+     "seconds": 0.939,
+     "calls": 0
+    },
+    {
+     "said": "Please cancel it",
+     "text": "Your order is cancelled.\n\nOrder aac17e5c-3db9-47ee-abdd-56655d444d1f from Sweet Corner 85: 1 x Masala Dosa (Large). Total ₹272. Status: CANCELLED (it will not be delivered).",
+     "awaiting": null,
+     "error": null,
+     "seconds": 1.011,
+     "calls": 0
+    }
+   ]
+  }
+ ]
+}

@@ -1,9 +1,11 @@
 // The live site in a real browser (Chrome), with invented accounts only.
-//   SHOTS=dir node evals/live/browser.mjs https://HOST pages|order-desktop|order-phone
+//   SHOTS=dir OUT=dir node evals/live/browser.mjs https://HOST pages|order-desktop|order-phone
+// Results go to OUT, or beside this file. Give OUT, so that earlier results are kept.
 // "pages" needs no language model. The "order" parts count and print the model requests they use.
 import { randomUUID } from 'node:crypto'
 import { writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
+import { resolve } from 'node:path'
 
 const need = createRequire(new URL('../../frontend/package.json', import.meta.url))
 const { chromium, devices } = need('@playwright/test')
@@ -40,6 +42,27 @@ async function start(view) {
 }
 const go = (page, name) => page.getByRole('navigation').getByRole('link', { name }).click()
 const shot = (page, name) => process.env.SHOTS && page.screenshot({ path: `${process.env.SHOTS}/${name}.png` })
+
+// The chat as the server has it: the answers it finished, and whether one is still being written
+const chatState = (page) => page.evaluate(() => fetch('/api/chat', { headers: { 'X-Twiggy-App': '1' } }).then((r) => r.json()))
+
+/** Waits until Genie has answered. Then every answer must be complete, on the server and on the page. */
+async function answered(page, view, count) {
+  await page.waitForFunction(() => document.querySelector('[role=log]')?.getAttribute('aria-busy') === 'false')
+  const { running, exchanges } = await chatState(page)
+  const lost = /connection (failed|lost)|lost the connection|don't know yet|did not answer/i.test(await page.getByRole('log').innerText())
+  check(`${view}: every answer arrived complete`, !running && !lost && exchanges.length === count && exchanges.every((e) => e.reply.text && !e.reply.error), { answers: exchanges.length, expected: count })
+}
+
+/**
+ * The app stops reading a stream at its last event, and Chrome can report that request as aborted.
+ * Such reports are counted and shown, at most one for each answer. Anything else is an error.
+ */
+function noErrors(view, problems, answers, facts = {}) {
+  const other = problems.filter((p) => !p.endsWith('/api/chat/stream net::ERR_ABORTED'))
+  const aborted = problems.length - other.length
+  check(`${view}: no errors in the browser`, !other.length && aborted <= answers, { problems: other, streams_reported_as_aborted: aborted, answers, ...facts })
+}
 
 async function signUp(page) {
   await page.goto('/')
@@ -93,12 +116,14 @@ async function pages(view) {
     await place.click()
     await page.getByRole('heading', { name: 'Order placed' }).waitFor()
     await inspect(page, view, 'order placed')
+    await answered(page, view, 2) // The review and the confirmation
     await go(page, 'Orders')
     await page.getByRole('button', { name: 'Cancel order' }).first().waitFor()
     await inspect(page, view, 'orders')
     await go(page, 'Profile')
     await inspect(page, view, 'profile')
-    check(`${view}: no errors in the browser`, !problems.length && add < 300, { problems, add })
+    check(`${view}: the dish was added to the cart`, add < 300, { status: add })
+    noErrors(view, problems, 2)
   } catch (error) {
     check(`${view}: ran to its end`, false, { error: String(error).slice(0, 400), problems })
     await shot(page, `${view}-failure`)
@@ -110,17 +135,20 @@ async function order(view) {
   const { context, page, problems } = await start(view)
   let calls = 0
   const talk = []
-  page.on('response', async (r) => {
-    if (!r.url().endsWith('/api/chat/stream')) return
-    const events = (await r.text()).split('\n').filter((l) => l.startsWith('data: ')).map((l) => JSON.parse(l.slice(6)))
-    const body = events.findLast((e) => e.type === 'done')?.reply ?? {}
-    calls += body.model_use?.calls ?? 0
-    talk.push({ status: r.status(), said: r.request().postDataJSON()?.message, text: body.text, awaiting: body.awaiting, error: body.error, seconds: body.seconds, calls: body.model_use?.calls })
-  })
+  // Read from the server: a stream's own text is gone once the page has left or stopped reading it.
+  const read = async () => {
+    const { exchanges } = await chatState(page)
+    talk.splice(0, talk.length, ...exchanges.map(({ message, reply }) => ({ said: message, text: reply.text, awaiting: reply.awaiting, error: reply.error, seconds: reply.seconds, calls: reply.model_use?.calls })))
+    calls = talk.reduce((sum, t) => sum + (t.calls ?? 0), 0)
+  }
   const say = async (message) => {
+    await read()
     const before = talk.length
     await message()
-    for (let i = 0; i < 180 && talk.length === before; i++) await page.waitForTimeout(500)
+    for (let i = 0; i < 90 && talk.length === before; i++) {
+      await page.waitForTimeout(1000)
+      await read()
+    }
     if (talk.length === before) throw new Error('no complete reply within 90 seconds')
     await page.waitForFunction(() => document.querySelector('[role=log]')?.getAttribute('aria-busy') === 'false')
     await page.waitForTimeout(500)
@@ -168,7 +196,8 @@ async function order(view) {
     const orders = await page.evaluate(() => fetch('/api/orders', { headers: { 'X-Twiggy-App': '1' } }).then((r) => r.json()))
     check(`${view}: cancelled ${inChat ? 'in the chat' : 'with the button'}`, orders.items.length === 1 && orders.items[0].status === 'CANCELLED', { status: orders.items.map((o) => o.status) })
     await shot(page, `${view}-chat-4-cancelled`)
-    check(`${view}: no errors in the browser`, !problems.length, { problems })
+    await answered(page, view, talk.length)
+    noErrors(view, problems, talk.length)
   } catch (error) {
     check(`${view}: ran to its end`, false, { error: String(error).slice(0, 400), problems })
     await shot(page, `${view}-chat-failure`)
@@ -182,5 +211,5 @@ async function order(view) {
 if (part === 'pages') await Promise.all(Object.keys(views).map(pages))
 else await order(part.split('-')[1])
 await browser.close()
-writeFileSync(new URL(`results_browser_${part}.json`, import.meta.url), `${JSON.stringify({ site, at: new Date().toISOString(), results }, null, 1)}\n`)
+writeFileSync(resolve(process.env.OUT ?? import.meta.dirname, `results_browser_${part}.json`), `${JSON.stringify({ site, at: new Date().toISOString(), results }, null, 1)}\n`)
 console.log(results.filter((r) => r.passed).length, 'of', results.length)

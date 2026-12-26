@@ -1,0 +1,210 @@
+{
+ "site": "https://twiggy-genie-8qkf.onrender.com",
+ "at": "2026-12-26T09:44:21.475Z",
+ "results": [
+  {
+   "check": "phone (412 px): sign in",
+   "passed": true
+  },
+  {
+   "check": "phone: notice that orders are simulated",
+   "passed": true,
+   "usable_after_ms": 661
+  },
+  {
+   "check": "tablet (768 px): sign in",
+   "passed": true
+  },
+  {
+   "check": "tablet: notice that orders are simulated",
+   "passed": true,
+   "usable_after_ms": 653
+  },
+  {
+   "check": "iphone (390 px): sign in",
+   "passed": true
+  },
+  {
+   "check": "iphone: notice that orders are simulated",
+   "passed": true,
+   "usable_after_ms": 736
+  },
+  {
+   "check": "desktop (1366 px): sign in",
+   "passed": true
+  },
+  {
+   "check": "desktop: notice that orders are simulated",
+   "passed": true,
+   "usable_after_ms": 1227
+  },
+  {
+   "check": "small (320 px): sign in",
+   "passed": true
+  },
+  {
+   "check": "small: notice that orders are simulated",
+   "passed": true,
+   "usable_after_ms": 1520
+  },
+  {
+   "check": "phone (412 px): welcome",
+   "passed": true
+  },
+  {
+   "check": "tablet (768 px): welcome",
+   "passed": true
+  },
+  {
+   "check": "iphone (390 px): welcome",
+   "passed": true
+  },
+  {
+   "check": "desktop (1366 px): welcome",
+   "passed": true
+  },
+  {
+   "check": "small (320 px): welcome",
+   "passed": true
+  },
+  {
+   "check": "phone (412 px): cart",
+   "passed": true
+  },
+  {
+   "check": "tablet (768 px): cart",
+   "passed": true
+  },
+  {
+   "check": "iphone (390 px): cart",
+   "passed": true
+  },
+  {
+   "check": "desktop (1366 px): cart",
+   "passed": true
+  },
+  {
+   "check": "small (320 px): cart",
+   "passed": true
+  },
+  {
+   "check": "phone (412 px): order to confirm",
+   "passed": true
+  },
+  {
+   "check": "tablet (768 px): order to confirm",
+   "passed": true
+  },
+  {
+   "check": "iphone (390 px): order to confirm",
+   "passed": true
+  },
+  {
+   "check": "desktop (1366 px): order to confirm",
+   "passed": true
+  },
+  {
+   "check": "small (320 px): order to confirm",
+   "passed": true
+  },
+  {
+   "check": "phone (412 px): order placed",
+   "passed": true
+  },
+  {
+   "check": "phone (412 px): orders",
+   "passed": true
+  },
+  {
+   "check": "tablet (768 px): order placed",
+   "passed": true
+  },
+  {
+   "check": "iphone (390 px): order placed",
+   "passed": true
+  },
+  {
+   "check": "phone (412 px): profile",
+   "passed": true
+  },
+  {
+   "check": "phone: no errors in the browser",
+   "passed": false,
+   "problems": [
+    "https://twiggy-genie-8qkf.onrender.com/api/chat/stream net::ERR_ABORTED",
+    "https://twiggy-genie-8qkf.onrender.com/api/chat/stream net::ERR_ABORTED"
+   ],
+   "add": 200
+  },
+  {
+   "check": "tablet (768 px): orders",
+   "passed": true
+  },
+  {
+   "check": "desktop (1366 px): order placed",
+   "passed": true
+  },
+  {
+   "check": "iphone (390 px): orders",
+   "passed": true
+  },
+  {
+   "check": "small (320 px): order placed",
+   "passed": true
+  },
+  {
+   "check": "desktop (1366 px): orders",
+   "passed": true
+  },
+  {
+   "check": "tablet (768 px): profile",
+   "passed": true
+  },
+  {
+   "check": "tablet: no errors in the browser",
+   "passed": false,
+   "problems": [
+    "https://twiggy-genie-8qkf.onrender.com/api/chat/stream net::ERR_ABORTED"
+   ],
+   "add": 200
+  },
+  {
+   "check": "iphone (390 px): profile",
+   "passed": true
+  },
+  {
+   "check": "iphone: no errors in the browser",
+   "passed": true,
+   "problems": [],
+   "add": 200
+  },
+  {
+   "check": "small (320 px): orders",
+   "passed": true
+  },
+  {
+   "check": "desktop (1366 px): profile",
+   "passed": true
+  },
+  {
+   "check": "desktop: no errors in the browser",
+   "passed": false,
+   "problems": [
+    "https://twiggy-genie-8qkf.onrender.com/api/chat/stream net::ERR_ABORTED"
+   ],
+   "add": 200
+  },
+  {
+   "check": "small (320 px): profile",
+   "passed": true
+  },
+  {
+   "check": "small: no errors in the browser",
+   "passed": false,
+   "problems": [
+    "https://twiggy-genie-8qkf.onrender.com/api/chat/stream net::ERR_ABORTED"
+   ],
+   "add": 200
+  }
+ ]
+}

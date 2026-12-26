@@ -1,0 +1,75 @@
+{
+ "site": "https://twiggy-genie-8qkf.onrender.com",
+ "at": "2026-12-26T09:43:48.623Z",
+ "results": [
+  {
+   "check": "phone: the order to confirm is within ₹400 and shows its price",
+   "passed": true,
+   "total": 343
+  },
+  {
+   "check": "phone: placed after the confirmation",
+   "passed": true
+  },
+  {
+   "check": "phone: tracking in the chat shows the order",
+   "passed": true,
+   "answer": "Order a7a56e63-a11d-4207-8d00-d605ba573206 from Chaat Hub 1: 1 x Mysore Masala Dosa. Total ₹343. Status: PLACED (waiting for the restaurant to accept it). Estim"
+  },
+  {
+   "check": "phone: cancelled in the chat",
+   "passed": true,
+   "status": [
+    "CANCELLED"
+   ]
+  },
+  {
+   "check": "phone: no errors in the browser",
+   "passed": true,
+   "problems": []
+  },
+  {
+   "check": "model calls",
+   "passed": true,
+   "calls": 0,
+   "talk": [
+    {
+     "status": 200,
+     "said": "Review my order",
+     "text": "Here is your order from Chaat Hub 1:\n• 1 × Mysore Masala Dosa: ₹343 (no allergens listed)\nTotal: ₹343. About 37 minutes, to 12 Test Street.\nReply \"yes\" to order this, or tell me what to change.",
+     "awaiting": "confirmation",
+     "error": null,
+     "seconds": 0.905,
+     "calls": 0
+    },
+    {
+     "status": 200,
+     "said": "Yes",
+     "text": "Your order is placed. Order a7a56e63-a11d-4207-8d00-d605ba573206 from Chaat Hub 1: 1 x Mysore Masala Dosa. Total ₹343. Status: PLACED (waiting for the restaurant to accept it). Estimated delivery time when you ordered: about 37 minutes.",
+     "awaiting": null,
+     "error": null,
+     "seconds": 1.43,
+     "calls": 0
+    },
+    {
+     "status": 200,
+     "said": "Where is my order?",
+     "text": "Order a7a56e63-a11d-4207-8d00-d605ba573206 from Chaat Hub 1: 1 x Mysore Masala Dosa. Total ₹343. Status: PLACED (waiting for the restaurant to accept it). Estimated delivery time when you ordered: about 37 minutes.",
+     "awaiting": null,
+     "error": null,
+     "seconds": 0.998,
+     "calls": 0
+    },
+    {
+     "status": 200,
+     "said": "Please cancel it",
+     "text": "Your order is cancelled.\n\nOrder a7a56e63-a11d-4207-8d00-d605ba573206 from Chaat Hub 1: 1 x Mysore Masala Dosa. Total ₹343. Status: CANCELLED (it will not be delivered).",
+     "awaiting": null,
+     "error": null,
+     "seconds": 1.11,
+     "calls": 0
+    }
+   ]
+  }
+ ]
+}

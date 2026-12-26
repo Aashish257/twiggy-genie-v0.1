@@ -1,0 +1,188 @@
+{
+ "passed": 17,
+ "checks": 17,
+ "results": [
+  {
+   "check": "killed while Genie answers: cart kept, chat usable again",
+   "passed": true,
+   "client_saw": [
+    "RemoteProtocolError"
+   ],
+   "restart_seconds": 2.36
+  },
+  {
+   "check": "restarted between preview and yes: nothing ordered, order shown again",
+   "passed": true
+  },
+  {
+   "check": "the new preview can then be confirmed",
+   "passed": true
+  },
+  {
+   "check": "killed at 12 moments during placement: order and cart always agree, never two orders",
+   "passed": true,
+   "placed": 2,
+   "outcomes": [
+    {
+     "delay_ms": 0,
+     "client_saw": "RemoteProtocolError",
+     "orders": 0,
+     "cart_items": 1,
+     "orders_after_sending_again": 0
+    },
+    {
+     "delay_ms": 5,
+     "client_saw": "RemoteProtocolError",
+     "orders": 0,
+     "cart_items": 1,
+     "orders_after_sending_again": 0
+    },
+    {
+     "delay_ms": 10,
+     "client_saw": "RemoteProtocolError",
+     "orders": 0,
+     "cart_items": 1,
+     "orders_after_sending_again": 0
+    },
+    {
+     "delay_ms": 15,
+     "client_saw": "RemoteProtocolError",
+     "orders": 0,
+     "cart_items": 1,
+     "orders_after_sending_again": 0
+    },
+    {
+     "delay_ms": 20,
+     "client_saw": "RemoteProtocolError",
+     "orders": 0,
+     "cart_items": 1,
+     "orders_after_sending_again": 0
+    },
+    {
+     "delay_ms": 25,
+     "client_saw": "RemoteProtocolError",
+     "orders": 0,
+     "cart_items": 1,
+     "orders_after_sending_again": 0
+    },
+    {
+     "delay_ms": 30,
+     "client_saw": "RemoteProtocolError",
+     "orders": 0,
+     "cart_items": 1,
+     "orders_after_sending_again": 0
+    },
+    {
+     "delay_ms": 40,
+     "client_saw": "RemoteProtocolError",
+     "orders": 0,
+     "cart_items": 1,
+     "orders_after_sending_again": 0
+    },
+    {
+     "delay_ms": 50,
+     "client_saw": "RemoteProtocolError",
+     "orders": 0,
+     "cart_items": 1,
+     "orders_after_sending_again": 0
+    },
+    {
+     "delay_ms": 60,
+     "client_saw": "RemoteProtocolError",
+     "orders": 0,
+     "cart_items": 1,
+     "orders_after_sending_again": 0
+    },
+    {
+     "delay_ms": 80,
+     "client_saw": "RemoteProtocolError",
+     "orders": 1,
+     "cart_items": 0,
+     "orders_after_sending_again": 1
+    },
+    {
+     "delay_ms": 120,
+     "client_saw": "RemoteProtocolError",
+     "orders": 1,
+     "cart_items": 0,
+     "orders_after_sending_again": 1
+    }
+   ]
+  },
+  {
+   "check": "normal stop during an answer: the answer is still delivered",
+   "passed": true,
+   "client_saw": [
+    200
+   ],
+   "stop_seconds": 0.26
+  },
+  {
+   "check": "model down: clear message, cart kept, order can still be reviewed",
+   "passed": true,
+   "seconds": 0.22,
+   "text": "I couldn't get an answer from my language model. Nothing was ordered. Please try again."
+  },
+  {
+   "check": "model back after down: works without a restart",
+   "passed": true
+  },
+  {
+   "check": "model silent: clear message, cart kept, order can still be reviewed",
+   "passed": true,
+   "seconds": 6.07,
+   "text": "I couldn't get an answer from my language model. Nothing was ordered. Please try again."
+  },
+  {
+   "check": "model back after silent: works without a restart",
+   "passed": true
+  },
+  {
+   "check": "model lost halfway through an answer: clear message",
+   "passed": true,
+   "text": "I couldn't get an answer from my language model. Nothing was ordered. Please try again."
+  },
+  {
+   "check": "database down: requests fail instead of hanging or pretending",
+   "passed": true,
+   "statuses": {
+    "/api/cart": 503,
+    "/api/orders": 503,
+    "/api/chat": 503
+   },
+   "chat": 503,
+   "body": "{\"detail\":\"The service is temporarily unavailable. Please try again.\"}",
+   "seconds": 0.02
+  },
+  {
+   "check": "health check notices that the database is down",
+   "passed": true,
+   "status": 503
+  },
+  {
+   "check": "database back: works without a restart, cart kept",
+   "passed": true
+  },
+  {
+   "check": "the same preview can still be confirmed, once",
+   "passed": true
+  },
+  {
+   "check": "database lost during placement: order and cart agree",
+   "passed": true,
+   "orders_and_cart": [
+    0,
+    1
+   ],
+   "client_saw": 200
+  },
+  {
+   "check": "client gone just after confirming: the order is finished once",
+   "passed": true
+  },
+  {
+   "check": "the same request sent again returns the first answer",
+   "passed": true
+  }
+ ]
+}

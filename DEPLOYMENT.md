@@ -1,6 +1,15 @@
 # Deployment
 
-Twiggy Genie as a public demonstration on free plans: GitHub, Render, Neon and the Gemini API. **Nothing is deployed yet.** Everything below was prepared and checked on a local computer.
+Twiggy Genie runs as a public demonstration on free plans: GitHub, Render, Neon and the Gemini API.
+
+| | |
+| --- | --- |
+| Website | https://twiggy-genie-8qkf.onrender.com |
+| MCP endpoint | https://twiggy-genie-8qkf.onrender.com/mcp |
+| Health | https://twiggy-genie-8qkf.onrender.com/api/health |
+| Application version | Commit `489ab08`, deployed on 26 December 2026 |
+
+What was checked there: [FINAL_RELEASE_REPORT.md](FINAL_RELEASE_REPORT.md). The steps below set up a copy of your own.
 
 ```mermaid
 flowchart LR
@@ -17,7 +26,7 @@ One address serves everything, so there are no cross-origin rules and the sessio
 
 ## Rules for this demonstration
 
-- **Orders are simulated.** No food, no payment. The site says so on every page, on the order summary and on every order.
+- **Orders are simulated.** No food, no payment. The site says so at the top of every page, on the order summary and on every order.
 - **No real customer data.** Sign-up accepts only `@example.com`, `@example.net` and `@example.org`, which nobody can own. The other fields cannot be checked, so the site asks for made-up details.
 - **Google may keep the chat messages, and people may read them.** The chat page says so.
 - **Google's terms** ([Gemini API](https://ai.google.dev/gemini-api/terms)): users must be 18 or older. The free service must not be offered to users in the EEA, Switzerland or the United Kingdom, and it is not for consumer use. Give the address only to reviewers for whom this holds. The app does not check country or age.
@@ -28,7 +37,7 @@ One address serves everything, so there are no cross-origin rules and the sessio
 | Service | Limit | Effect |
 | --- | --- | --- |
 | [Render](https://render.com/docs/free) | 512 MB, 0.1 CPU | The app uses about 150 MB |
-| | Sleeps after 15 minutes without visitors | **The first request then takes one to two minutes.** The app itself needs 32 to 37 seconds to start, measured at 0.1 CPU |
+| | Sleeps after 15 minutes without visitors | **The first request then takes about a minute.** This is an estimate: the start on Render was never measured. On a local computer with 0.1 CPU the app needs 32 to 37 seconds |
 | | 750 hours a month, one instance | Enough for one service |
 | | Files are lost at every restart | The daily count of Gemini requests is therefore in the database. Chats are forgotten, carts and orders are not |
 | [Neon](https://neon.com/docs/introduction/plans) | 100 compute hours, 1 GB | At the smallest size about 400 hours a month. It sleeps after 5 minutes and wakes in less than a second |
@@ -88,7 +97,7 @@ for i in $(seq 12); do curl -s -o /dev/null -w "%{http_code} " -X POST $SITE/api
   -d '{"email": "nobody@example.com", "password": "wrong-password"}'; done; echo
 ```
 
-Right: ten times 401, then 429, or an error 403 from Cloudflare. Then try the same from another network, such as a phone: it must begin with 401 again. If there are twelve times 401, visitors can forge the header: empty `CLIENT_IP_HEADER` in Render. All visitors then share one limit, which is strict but safe.
+Right: ten times 401, then 429, or an error 403 from Cloudflare. On our site the forged header gets 403 (25 December). Then try the same from another network, such as a phone, which was not done for our site: it must begin with 401 again. If there are twelve times 401, visitors can forge the header: empty `CLIENT_IP_HEADER` in Render. All visitors then share one limit, which is strict but safe.
 
 Finally, open the site, create an account and place one order through the chat.
 

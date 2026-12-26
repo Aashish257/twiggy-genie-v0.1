@@ -1,0 +1,261 @@
+{
+ "site": "https://twiggy-genie-8qkf.onrender.com",
+ "at": "2026-12-26T10:09:18.699Z",
+ "results": [
+  {
+   "check": "iphone (390 px): sign in",
+   "passed": true
+  },
+  {
+   "check": "iphone: notice that orders are simulated",
+   "passed": true,
+   "usable_after_ms": 391
+  },
+  {
+   "check": "small (320 px): sign in",
+   "passed": true
+  },
+  {
+   "check": "small: notice that orders are simulated",
+   "passed": true,
+   "usable_after_ms": 825
+  },
+  {
+   "check": "tablet (768 px): sign in",
+   "passed": true
+  },
+  {
+   "check": "tablet: notice that orders are simulated",
+   "passed": true,
+   "usable_after_ms": 1066
+  },
+  {
+   "check": "desktop (1366 px): sign in",
+   "passed": true
+  },
+  {
+   "check": "phone (412 px): sign in",
+   "passed": true
+  },
+  {
+   "check": "desktop: notice that orders are simulated",
+   "passed": true,
+   "usable_after_ms": 1992
+  },
+  {
+   "check": "phone: notice that orders are simulated",
+   "passed": true,
+   "usable_after_ms": 1984
+  },
+  {
+   "check": "iphone (390 px): welcome",
+   "passed": true
+  },
+  {
+   "check": "tablet (768 px): welcome",
+   "passed": true
+  },
+  {
+   "check": "small (320 px): welcome",
+   "passed": true
+  },
+  {
+   "check": "desktop (1366 px): welcome",
+   "passed": true
+  },
+  {
+   "check": "iphone (390 px): cart",
+   "passed": true
+  },
+  {
+   "check": "phone (412 px): welcome",
+   "passed": true
+  },
+  {
+   "check": "tablet (768 px): cart",
+   "passed": true
+  },
+  {
+   "check": "small (320 px): cart",
+   "passed": true
+  },
+  {
+   "check": "desktop (1366 px): cart",
+   "passed": true
+  },
+  {
+   "check": "phone (412 px): cart",
+   "passed": true
+  },
+  {
+   "check": "iphone (390 px): order to confirm",
+   "passed": true
+  },
+  {
+   "check": "tablet (768 px): order to confirm",
+   "passed": true
+  },
+  {
+   "check": "small (320 px): order to confirm",
+   "passed": true
+  },
+  {
+   "check": "desktop (1366 px): order to confirm",
+   "passed": true
+  },
+  {
+   "check": "phone (412 px): order to confirm",
+   "passed": true
+  },
+  {
+   "check": "iphone (390 px): order placed",
+   "passed": true
+  },
+  {
+   "check": "tablet (768 px): order placed",
+   "passed": true
+  },
+  {
+   "check": "iphone: every answer arrived complete",
+   "passed": true,
+   "answers": 2,
+   "expected": 2
+  },
+  {
+   "check": "tablet: every answer arrived complete",
+   "passed": true,
+   "answers": 2,
+   "expected": 2
+  },
+  {
+   "check": "iphone (390 px): orders",
+   "passed": true
+  },
+  {
+   "check": "small (320 px): order placed",
+   "passed": true
+  },
+  {
+   "check": "tablet (768 px): orders",
+   "passed": true
+  },
+  {
+   "check": "iphone (390 px): profile",
+   "passed": true
+  },
+  {
+   "check": "iphone: the dish was added to the cart",
+   "passed": true,
+   "status": 200
+  },
+  {
+   "check": "iphone: no errors in the browser",
+   "passed": true,
+   "problems": [],
+   "streams_reported_as_aborted": 0,
+   "answers": 2
+  },
+  {
+   "check": "tablet (768 px): profile",
+   "passed": true
+  },
+  {
+   "check": "tablet: the dish was added to the cart",
+   "passed": true,
+   "status": 200
+  },
+  {
+   "check": "tablet: no errors in the browser",
+   "passed": true,
+   "problems": [],
+   "streams_reported_as_aborted": 0,
+   "answers": 2
+  },
+  {
+   "check": "small: every answer arrived complete",
+   "passed": true,
+   "answers": 2,
+   "expected": 2
+  },
+  {
+   "check": "small (320 px): orders",
+   "passed": true
+  },
+  {
+   "check": "small (320 px): profile",
+   "passed": true
+  },
+  {
+   "check": "small: the dish was added to the cart",
+   "passed": true,
+   "status": 200
+  },
+  {
+   "check": "small: no errors in the browser",
+   "passed": true,
+   "problems": [],
+   "streams_reported_as_aborted": 0,
+   "answers": 2
+  },
+  {
+   "check": "desktop (1366 px): order placed",
+   "passed": true
+  },
+  {
+   "check": "desktop: every answer arrived complete",
+   "passed": true,
+   "answers": 2,
+   "expected": 2
+  },
+  {
+   "check": "phone (412 px): order placed",
+   "passed": true
+  },
+  {
+   "check": "desktop (1366 px): orders",
+   "passed": true
+  },
+  {
+   "check": "phone: every answer arrived complete",
+   "passed": true,
+   "answers": 2,
+   "expected": 2
+  },
+  {
+   "check": "desktop (1366 px): profile",
+   "passed": true
+  },
+  {
+   "check": "desktop: the dish was added to the cart",
+   "passed": true,
+   "status": 200
+  },
+  {
+   "check": "desktop: no errors in the browser",
+   "passed": true,
+   "problems": [],
+   "streams_reported_as_aborted": 0,
+   "answers": 2
+  },
+  {
+   "check": "phone (412 px): orders",
+   "passed": true
+  },
+  {
+   "check": "phone (412 px): profile",
+   "passed": true
+  },
+  {
+   "check": "phone: the dish was added to the cart",
+   "passed": true,
+   "status": 200
+  },
+  {
+   "check": "phone: no errors in the browser",
+   "passed": true,
+   "problems": [],
+   "streams_reported_as_aborted": 0,
+   "answers": 2
+  }
+ ]
+}
